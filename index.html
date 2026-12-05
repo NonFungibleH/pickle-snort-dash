@@ -109,7 +109,7 @@ const GH=600,GROUND=540,JW=62,SPACING=250;
 let W=400,H=600,K=1,dpr=1,LW=400;
 let state='menu',t=0,last=0,muted=false,ac=null;
 let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,cough,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,banner=null,cat=null,catCd=6,family=null,bestAtStart=0,hp=3,hurtT=0,power=0,lastSay='',kids=null,kidCd=6;
-let best=0,lastRunMs=0,famCardOn=false;function diff(){const m=MODES[mode],s=score*(mode==='easy'?.6:1);return{speed:Math.min(260,Math.min(m.spd0+s*.8,m.spdMax)+Math.max(0,s-35)*.35),gap:m.gap-Math.min(32,s*.45),swing:120+Math.min(60,s*.9),spacing:250-Math.min(40,s*.5),gull:.15+Math.min(.15,s*.002)}}
+let best=0,lastRunMs=0,famCardOn=false;function diff(){const m=MODES[mode];const s=score*(mode==='easy'?.55:1);const p1=Math.min(s,60),p2=Math.max(0,s-60);return{speed:Math.min(310,m.spd0+p1*1.4+p2*.5),gap:Math.max(100,m.gap-p1*1.1-p2*.3),swing:Math.min(200,115+p1*1.4+p2*.4),spacing:Math.max(175,250-p1*.9-p2*.2),gull:Math.min(.4,.15+s*.003)}}
 const MODES={easy:{hearts:5,gap:205,spd0:150,spdMax:172},std:{hearts:3,gap:175,spd0:165,spdMax:195}};
 let mode='std';try{if(localStorage.getItem('pickleMode')==='easy')mode='easy'}catch(e){}
 function bestKey(){return mode==='easy'?'pickleFlapBestEasy':'pickleFlapBest'}
@@ -393,7 +393,7 @@ function drawPerson(x,y,H,o){
  if(o.style==='long'||o.style==='straight'){ctx.fillStyle=o.hair;rr(-r*1.2,hy-r*1.05,r*2.4,r*(o.style==='long'?3.8:2.9),r);ctx.fill()}
  ctx.fillStyle=o.coat;rr(-w/2,-H*.72,w,H*.4,8);ctx.fill();ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(-.7,-H*.7,1.4,H*.37);ell(0,-H*.715,w*.2,2.2,'rgba(0,0,0,.1)');ctx.fillStyle='rgba(255,255,255,.12)';rr(-w/2+2,-H*.7,4,H*.34,2);ctx.fill();
  ctx.save();ctx.translate(-w*.45,-H*.66);ctx.rotate(.15);ctx.fillStyle=o.coat;rr(-3.5,0,7,H*.3,3.5);ctx.fill();circ(0,H*.3,3.6,'#f1c9a5');
- if(o.lead){ctx.strokeStyle='#ff5fa2';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(0,H*.3);ctx.quadraticCurveTo(-10,H*.5,-4,H*.66);ctx.stroke()}ctx.restore();
+ if(o.lead){ctx.strokeStyle='#ff5fa2';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(0,H*.3);ctx.quadraticCurveTo(-10,H*.5,-4,H*.66);ctx.stroke();ctx.save();ctx.translate(-8,H*.62);ctx.rotate(-.15);ctx.scale(.42,.42);drawPickle(0,0,0,1,false,false);ctx.restore()}ctx.restore();
  ctx.save();ctx.translate(w*.45,-H*.66);ctx.rotate(-2.5+Math.sin(t*11+x)*.45);ctx.fillStyle=o.coat;rr(-3.5,0,7,H*.3,3.5);ctx.fill();circ(0,H*.3,3.6,'#f1c9a5');ctx.restore();
  circ(0,hy,r,'#f1c9a5');circ(-r*.55,hy+r*.35,r*.2,'rgba(255,120,120,.35)');circ(r*.55,hy+r*.35,r*.2,'rgba(255,120,120,.35)');
  ctx.fillStyle=o.hair;
@@ -629,6 +629,7 @@ function drawPickle(x,y,rot,flapT,wz,dead){
  ctx.strokeStyle='#5a4638';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(16,12);ctx.quadraticCurveTo(23,15,30,9);ctx.stroke();
  ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(26,6);ctx.lineTo(38,3);ctx.moveTo(26,8);ctx.lineTo(37,9);ctx.stroke();
  ctx.save();ctx.translate(2,-25);ctx.rotate(up?-.95:.12);ell(9,3,12,7.5,EAR,.4);ell(9,4,7,4,'#4a372b',.4);ctx.restore();
+ if(hurtT>0&&!dead){ctx.save();ctx.translate(2,-26);ctx.rotate(-.2);ctx.fillStyle='#f5d9a0';rr(-8,-3,16,6,2.5);ctx.fill();ctx.fillStyle='#ffb0c0';ctx.fillRect(-3,-1.8,6,3.6);circ(-1,0,.8,'#ff88a8');circ(1,0,.8,'#ff88a8');ctx.restore()}
  ctx.restore();
 }
 function draw(){
@@ -665,8 +666,8 @@ async function lbLoad(){try{const {ok,j}=await lbFetch();if(ok&&Array.isArray(j.
 function lbAfterRun(){lbSent=false;$('lbMsg').textContent='';$('save').disabled=false;$('lbForm').querySelector('.ini').classList.remove('hide');
  let last='';try{last=localStorage.getItem('pickleInitials')||''}catch(e){}$('ini').value=last;
  const show=lbOn&&score>0;$('lbForm').classList.toggle('hide',!show);$('lbOver').classList.toggle('hide',!lbOn);if(lbOn)lbRender()}
-async function lbSave(){if(lbSent)return;const ini=$('ini').value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,3);
- if(!ini){$('lbMsg').textContent='Type 1 to 3 letters';return}
+async function lbSave(){if(lbSent)return;const ini=$('ini').value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,6);
+ if(!ini){$('lbMsg').textContent='Type 1 to 6 letters';return}
  $('save').disabled=true;$('lbMsg').textContent='Saving...';
  try{const {ok,j}=await lbFetch({method:'POST',body:JSON.stringify({mode,initials:ini,score,duration:(lastRunMs/1000)})});
   if(ok){lbSent=true;lbMine=j.id;lbTop=j.top||lbTop;try{localStorage.setItem('pickleInitials',ini)}catch(e){}$('lbMsg').textContent=j.rank?`You're number ${j.rank}!`:'Saved!';$('lbForm').querySelector('.ini').classList.add('hide');lbRender()}
