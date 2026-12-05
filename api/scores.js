@@ -2,7 +2,8 @@ import { Redis } from '@upstash/redis';
 import { makeHandler } from '../lib/leaderboard.js';
 
 function fromRedisUrl(raw) {
-  try { const u = new URL(raw); return { url: `https://${u.hostname}`, token: u.password }; } catch { return null; }
+  const m = raw.match(/^rediss?:\/\/[^:]*:([^@]+)@([^:/]+)/);
+  return m ? { url: `https://${m[2]}`, token: m[1] } : null;
 }
 const _r = fromRedisUrl(process.env.REDIS_URL || '');
 const redis = new Redis({
