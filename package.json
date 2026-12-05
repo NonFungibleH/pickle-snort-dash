@@ -2,5 +2,7 @@
   "name": "pickle-snort-dash",
   "private": true,
   "type": "module",
-  "dependencies": {}
+  "dependencies": {
+    "redis": "^4.7.0"
+  }
 }

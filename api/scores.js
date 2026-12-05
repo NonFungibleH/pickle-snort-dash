@@ -1,38 +1,24 @@
+import { createClient } from 'redis';
 import { makeHandler } from '../lib/leaderboard.js';
 
-// Parse REDIS_URL (rediss://default:TOKEN@hostname:port) into Upstash REST credentials.
-const [, _tok, _host] = (process.env.REDIS_URL || '').match(/^rediss?:\/\/[^:]*:([^@]+)@([^:/]+)/) || [];
-const REST_URL = _host ? `https://${_host}` : null;
-const REST_TOKEN = _tok ? decodeURIComponent(_tok) : null;
-
-async function call(...args) {
-  if (!REST_URL) throw new Error('No Redis URL configured');
-  const r = await fetch(REST_URL, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${REST_TOKEN}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(args),
-  });
-  const { result, error } = await r.json();
-  if (error) throw new Error(error);
-  return result;
+let _c;
+async function rc() {
+  if (!_c) _c = createClient({ url: process.env.REDIS_URL });
+  if (!_c.isOpen) await _c.connect();
+  return _c;
 }
 
+// Adapter: wraps redis v4 client to match the interface lib/leaderboard.js expects.
 const redis = {
-  zrange: (key, start, stop, opts = {}) => {
-    const a = ['ZRANGE', key, String(start), String(stop)];
-    if (opts.rev) a.push('REV');
-    if (opts.withScores) a.push('WITHSCORES');
-    return call(...a);
+  zrange: async (key, start, stop, opts = {}) => {
+    const c = await rc();
+    if (!opts.withScores) return c.zRange(key, start, stop, { REV: !!opts.rev });
+    return (await c.zRangeWithScores(key, start, stop, { REV: !!opts.rev })).flatMap(r => [r.value, r.score]);
   },
-  zadd: (key, { score, member }) => call('ZADD', key, String(score), member),
-  zremrangebyrank: (key, start, stop) => call('ZREMRANGEBYRANK', key, String(start), String(stop)),
-  zrevrank: (key, member) => call('ZREVRANK', key, member),
-  set: (key, value, opts = {}) => {
-    const a = ['SET', key, String(value)];
-    if (opts.nx) a.push('NX');
-    if (opts.ex) a.push('EX', String(opts.ex));
-    return call(...a);
-  },
+  zadd: async (key, { score, member }) => (await rc()).zAdd(key, [{ score, value: member }]),
+  zremrangebyrank: async (key, start, stop) => (await rc()).zRemRangeByRank(key, start, stop),
+  zrevrank: async (key, member) => (await rc()).zRevRank(key, member),
+  set: async (key, value, opts = {}) => (await rc()).set(key, String(value), { NX: opts.nx || false, EX: opts.ex }),
 };
 
 export default makeHandler(redis);
