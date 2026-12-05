@@ -1,0 +1,8 @@
+{
+  "name": "pickles-snort-dash",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@upstash/redis": "^1.34.0"
+  }
+}
