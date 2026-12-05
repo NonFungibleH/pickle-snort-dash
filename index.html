@@ -99,7 +99,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <li><canvas data-i="gull"></canvas><span>Steer clear of the <b>seagulls</b></span></li>
 </ul><button class="go" id="go2">Let's go!</button></div></div>
 <div class="ov hide" id="over"><div class="card"><h2 id="ovT">Bonk!</h2><div class="big" id="ovS">0</div>
-<div class="row"><span id="ovB">Best 0</span><span id="ovP">0 pickles</span></div><div class="medal hide" id="ovM"></div><div id="ovF" class="hide"><canvas id="famC" width="320" height="260" style="position:static;inset:auto;width:160px;height:130px;display:block;margin:0 auto 10px"></canvas><p class="small" style="margin:0 0 14px">New best! So proud of you! 🐾</p></div><div id="ovA" class="hide"><canvas id="catC" width="240" height="200" style="position:static;inset:auto;width:120px;height:100px;display:block;margin:0 auto"></canvas><p class="small" style="margin:0 0 14px">Not impressed.</p></div><div class="lbw hide" id="lbForm"><p class="small" style="margin:0 0 8px">Put your initials on the board</p><div class="ini"><input id="ini" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your name (up to 6 letters)"><button class="go sm" id="save">Save</button></div><p class="small" id="lbMsg" style="margin:0 0 10px" aria-live="polite"></p></div><ol class="lb hide" id="lbOver"></ol><div><button class="go" id="again">Again</button></div></div></div>
+<div class="row"><span id="ovB">Best 0</span><span id="ovP">0 pickles</span></div><div class="medal hide" id="ovM"></div><div id="ovF" class="hide"><canvas id="famC" width="320" height="260" style="position:static;inset:auto;width:160px;height:130px;display:block;margin:0 auto 10px"></canvas><p class="small" style="margin:0 0 14px">New best! So proud of you! 🐾</p></div><div id="ovA" class="hide"><canvas id="catC" width="320" height="260" style="position:static;inset:auto;width:160px;height:130px;display:block;margin:0 auto"></canvas><p class="small" id="catMsg" style="margin:0 0 14px">Not impressed.</p></div><div class="lbw hide" id="lbForm"><p class="small" style="margin:0 0 8px">Put your initials on the board</p><div class="ini"><input id="ini" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your name (up to 6 letters)"><button class="go sm" id="save">Save</button></div><p class="small" id="lbMsg" style="margin:0 0 10px" aria-live="polite"></p></div><ol class="lb hide" id="lbOver"></ol><div><button class="go" id="again">Again</button></div></div></div>
 </main>
 <script>
 {
@@ -109,7 +109,7 @@ const GH=600,GROUND=540,JW=62,SPACING=250;
 let W=400,H=600,K=1,dpr=1,LW=400;
 let state='menu',t=0,last=0,muted=false,ac=null;
 let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,cough,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,banner=null,cat=null,catCd=6,family=null,bestAtStart=0,hp=3,hurtT=0,power=0,lastSay='',kids=null,kidCd=6;
-let best=0,lastRunMs=0,famCardOn=false;function diff(){const m=MODES[mode];const s=score*(mode==='easy'?.55:1);const p1=Math.min(s,60),p2=Math.max(0,s-60);return{speed:Math.min(310,m.spd0+p1*1.4+p2*.5),gap:Math.max(100,m.gap-p1*1.1-p2*.3),swing:Math.min(200,115+p1*1.4+p2*.4),spacing:Math.max(175,250-p1*.9-p2*.2),gull:Math.min(.4,.15+s*.003)}}
+let best=0,lastRunMs=0,famCardOn=false,catSmug=false;function diff(){const m=MODES[mode];const s=score*(mode==='easy'?.55:1);const p1=Math.min(s,60),p2=Math.max(0,s-60);return{speed:Math.min(310,m.spd0+p1*1.4+p2*.5),gap:Math.max(100,m.gap-p1*1.1-p2*.3),swing:Math.min(200,115+p1*1.4+p2*.4),spacing:Math.max(175,250-p1*.9-p2*.2),gull:Math.min(.4,.15+s*.003)}}
 const MODES={easy:{hearts:5,gap:205,spd0:150,spdMax:172},std:{hearts:3,gap:175,spd0:165,spdMax:195}};
 let mode='std';try{if(localStorage.getItem('pickleMode')==='easy')mode='easy'}catch(e){}
 function bestKey(){return mode==='easy'?'pickleFlapBestEasy':'pickleFlapBest'}
@@ -119,7 +119,7 @@ function resize(){const r=stage.getBoundingClientRect();dpr=Math.min(window.devi
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 const hash=i=>{const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v)};
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mod=(a,b)=>((a%b)+b)%b;
-function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];zone=0;prevZone=0;zBlend=1;banner=null;cat=null;catCd=8+(Math.random()*7|0);family=null;bestAtStart=best;hp=MODES[mode].hearts;hurtT=0;power=0;kids=null;kidCd=10+(Math.random()*7|0);score=0;pickles=0;wheeze=0;cough=0;speed=170;shake=0;flash=0;deadT=0}
+function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];zone=0;prevZone=0;zBlend=1;banner=null;cat=null;catCd=8+(Math.random()*7|0);family=null;bestAtStart=best;hp=MODES[mode].hearts;hurtT=0;power=0;kids=null;kidCd=10+(Math.random()*7|0);score=0;pickles=0;wheeze=0;cough=0;speed=170;shake=0;flash=0;deadT=0}
 reset();
 
 /* ---------- sound ---------- */
@@ -197,11 +197,11 @@ function newJar(x){const D=diff(),gh=D.gap,lo=70+gh/2,hi=GROUND-60-gh/2;const pr
  if(score>=20&&Math.random()<D.gull){const side=gy<GH*.45?1:-1;gulls.push({x:x+JW+D.spacing/2,y:clamp(gy+side*rnd(80,110),70,GROUND-90),ph:rnd(0,6)})}
  return{x,gy,gh,passed:false}}
 function hurt(){hp--;if(hp<=0){die();return true}hurtT=1.6;shake=.25;sfx.bonk();P.vy=-380;txt('Ouch!',P.x+30,P.y-40,'#ff8fb8',26);return false}
-function die(){if(state!=='play')return;family=null;kids=null;cat=null;power=0;lastRunMs=performance.now()-runStart;state='dead';shake=.35;flash=1;deadT=0;sfx.bonk();P.vy=-260;
+function die(){if(state!=='play')return;family=null;kids=null;cat=null;power=0;lastRunMs=performance.now()-runStart;state='dead';shake=.35;flash=1;deadT=0;sfx.bonk();P.vy=-340;P.rotV=18;
  const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),String(best))}catch(e){}}
  $('ovT').textContent=nb&&score>0?'New best!':['Bonk!','Splat!','Oof!','Snrrk!'][Math.random()*4|0];
  $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').textContent=pickles+(pickles===1?' pickle':' pickles');
- const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<5&&!famEnd;$('ovA').classList.toggle('hide',!smug);if(smug)drawCatCard();
+ const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<10&&!famEnd;catSmug=smug;$('ovA').classList.toggle('hide',!smug);if(smug){const cm=score===0?'Not a single jar.':score<3?'My nap was more impressive.':score<6?'Not impressed.':score<8?'Could be worse. Marginally.':'Bold of you to call that flying.';try{$('catMsg').textContent=cm}catch(e){}drawCatCard()}
  const m=score>=40?'Top dog':score>=20?'Snort star':score>=10?'Good pup':'';$('ovM').textContent=m;$('ovM').classList.toggle('hide',!m);
  lbAfterRun();setTimeout(()=>{if(state==='dead')$('over').classList.remove('hide')},800)}
 function showHow(){A();$('menu').classList.add('hide');$('howto').classList.remove('hide');drawIcons()}
@@ -212,7 +212,7 @@ function drawIcons(){for(const c of document.querySelectorAll('.how2 canvas')){c
  else if(i==='pk'){k.setTransform(2,0,0,2,0,0);drawPk({x:17,y:30});drawTreat({x:40,y:30})}
  else{k.setTransform(2,0,0,2,0,0);drawGull({x:28,y:30,ph:0})}
  ctx=old}}
-function play(){famCardOn=false;A();$('howto').classList.add('hide');if(lbOn)lbLoad();$('menu').classList.add('hide');$('over').classList.add('hide');reset();state='ready'}
+function play(){famCardOn=false;catSmug=false;A();$('howto').classList.add('hide');if(lbOn)lbLoad();$('menu').classList.add('hide');$('over').classList.add('hide');reset();state='ready'}
 function hitRect(cx,cy,r,x1,y1,x2,y2){const nx=clamp(cx,x1,x2),ny=clamp(cy,y1,y2);return(cx-nx)**2+(cy-ny)**2<r*r}
 
 function update(dt){
@@ -243,7 +243,7 @@ function update(dt){
 }
 function step(dt){
  if(state==='ready'||state==='menu'){scrollX+=170*dt;P.y=GH*.42+Math.sin(t*5)*9;P.rot=Math.sin(t*5)*.06;P.flapT=(t%0.55)}
- if(state==='dead'){deadT+=dt;P.vy=Math.min(800,P.vy+1700*dt);P.y+=P.vy*dt;P.rot+=(1.5-P.rot)*Math.min(1,dt*6);if(P.y+20>GROUND){P.y=GROUND-20;P.vy=0}}
+ if(state==='dead'){deadT+=dt;P.vy=Math.min(800,P.vy+1700*dt);P.y+=P.vy*dt;P.rotV=Math.max(0,P.rotV-7*dt);P.rot+=P.rotV*dt;if(P.y+20>=GROUND){P.y=GROUND-20;if(P.vy>80&&deadT<1.5){P.vy*=-.28;puff(4,true)}else P.vy=0}}
  for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.life-=dt}
  parts=parts.filter(p=>p.life>0);
  for(const m of texts){m.y-=50*dt;m.life-=dt}
@@ -384,7 +384,7 @@ function drawCat(x,y,s,pose){
  if(pose==='lick')ell(-10,-36,2.4,3,'#ff8fa3');
  ctx.restore();
 }
-function drawCatCard(){const c=$('catC'),k=c.getContext('2d'),old=ctx;ctx=k;k.setTransform(2,0,0,2,0,0);k.clearRect(0,0,120,100);drawCat(60,96,1.25,'lick');ctx=old}
+function drawCatCard(){const c=$('catC'),k=c.getContext('2d'),old=ctx;ctx=k;k.setTransform(2,0,0,2,0,0);k.clearRect(0,0,160,130);drawCat(80,118,1.5,'lick');ctx=old}
 
 /* the family nod: faceless figures, recognisable by hair; only on a new best */
 function drawPerson(x,y,H,o){
@@ -640,6 +640,7 @@ function draw(){
  for(const p of parts){ctx.fillStyle=`rgba(${p.c},${Math.max(0,p.life/p.max)})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
  if(state==='play'&&power>0){const on=power>1.2||Math.floor(t*10)%2;if(on){circ(P.x+4,P.y,40+Math.sin(t*10)*3,'rgba(255,214,90,.28)');circ(P.x+4,P.y,30,'rgba(255,236,150,.3)');ctx.strokeStyle='#ffd23f';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.arc(P.x+4,P.y,38,-Math.PI/2,-Math.PI/2+Math.PI*2*power/5);ctx.stroke()}if(Math.random()<.5)parts.push({x:P.x-10+rnd(-10,10),y:P.y+rnd(-14,14),vx:-speed*.5,vy:rnd(-30,30),g:0,life:.5,max:.5,r:rnd(1.5,3.5),c:'255,214,90'})}
  if(state==='play'&&hurtT>0&&Math.floor(t*14)%2)ctx.globalAlpha=.35;drawPickle(P.x,P.y,P.rot,P.flapT,state==='play'&&(wheeze>55||cough>0),state==='dead');ctx.globalAlpha=1;
+ if(state==='dead'&&P.y>=GROUND-22&&deadT>.5){for(let k=0;k<3;k++){const a=t*4.5+k*2.094,sx=P.x+Math.cos(a)*28,sy=P.y-18+Math.sin(a)*7;ctx.save();ctx.translate(sx,sy);ctx.rotate(t*7+k*2.1);ctx.fillStyle='#ffe27a';ctx.beginPath();for(let j=0;j<8;j++){const rv=j%2?2.5:7.5,aa=j*Math.PI/4;j===0?ctx.moveTo(Math.cos(aa)*rv,Math.sin(aa)*rv):ctx.lineTo(Math.cos(aa)*rv,Math.sin(aa)*rv)}ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(180,100,0,.4)';ctx.lineWidth=.5;ctx.stroke();ctx.restore()}}
  for(const m of texts){ctx.globalAlpha=Math.min(1,m.life*2.5);outlined(m.s,m.x,m.y,m.sz,m.c,6)}ctx.globalAlpha=1;
  if(state==='play'||state==='dead'){outlined(String(score),LW/2,84,60,'#fff',9);drawHearts()}
  if(banner&&state==='play'){ctx.globalAlpha=Math.min(1,banner.life*1.5,(2.2-banner.life)*4);outlined(banner.s,LW/2,190,40,'#ffe27a',8);ctx.globalAlpha=1}
@@ -651,7 +652,7 @@ function draw(){
 function frame(ts){
  const dt=last?Math.min(.033,(ts-last)/1000):0;last=ts;t+=dt;
  if(state==='play')update(dt);
- step(dt);ambTick(dt);draw();if(famCardOn&&!$('over').classList.contains('hide'))drawFamilyCard();requestAnimationFrame(frame);
+ step(dt);ambTick(dt);draw();if(famCardOn&&!$('over').classList.contains('hide'))drawFamilyCard();if(catSmug&&!$('ovA').classList.contains('hide'))drawCatCard();requestAnimationFrame(frame);
 }
 
 /* ---------- leaderboard (works when deployed with /api/scores; hides itself elsewhere) ---------- */
