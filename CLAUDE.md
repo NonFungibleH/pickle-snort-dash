@@ -38,7 +38,25 @@ The game also runs as a static file with no API; the leaderboard just hides itse
 - **Pickle is the star.** Apricot fawn pug, black mask, dark velvet ears that flap like wings when snorting, pink collar with gold tag.
 - **The ginger tabby cat** is an occasional cameo only: pops up big in the bottom-right corner roughly every 25–35 points (first at 10–17) to bat a bone-shaped dog treat into Pickle's path; licks a paw on the game-over card with a dry one-liner if the score is under 10 and it isn't a new best. Never blocks or kills Pickle.
 - **New best:** the game-over card shows Pickle celebrating ("New best! Pickle is unstoppable!") in the cat's place.
-- **No names anywhere:** don't name the cat, the family, or any real places, in the UI or in code comments (scenery functions have generic names like `bgStones`, `bgClockTower`, `bgCliffs`). The scenery is a journey that players should recognise without being told. `ZONES` (22 areas, 140 points per loop) runs in three legs: the home coast at 5 points per area (beach, harbour, art deco airport, beach huts, burnt-out old pier, onion-domed palace, pier at night), then a trip round the country at 7 points per area (standing stones, tidal island castle, castle with a dragon flag, grand waterfront, red lattice tower, steel angel, castle on a rock, curved viaduct, river clock tower, white cliffs), then home again at 7 points per area (wide beach, fort, town, Regency terraces, chalk downs at sunset), then back to morning. Each area has its own sky palette, ground and ambience; `lm()` brings a landmark in from the right when its area starts.
+- **No names anywhere:** don't name the cat, the family, or any real places, in the UI or in code comments (scenery functions have generic names like `bgStones`, `bgClockTower`, `bgCliffs`). The scenery is a journey that players should recognise without being told. `ZONES` (37 places, 173 points per loop) is in seven regions, set by each place's `rg`:
+  - **0, the home coast,** 4 points per place: `beach`, `harbour`, `air`, `huts`, `oldpier`, `palace`, `nightpier`;
+  - **1–5, the trip round the country,** 5 points per place:
+    - 1: `stones`, `crescent`, `arch`, `village`, `isle`;
+    - 2: `dragon`, `mountain`, `lakes`, `tower`, `waterfront`;
+    - 3: `rockcastle`, `horses`, `bridge`, `loch`, `viaduct`;
+    - 4: `columns`, `cranes`, `wall`, `angel`, `abbey`;
+    - 5: `spires`, `skyline`, `bascule`, `clocktower`, `cliffs`;
+  - **6, home again,** 4 points per place: `wide`, `fort`, `town`, `regency`, `downs`.
+
+  After the downs it goes back to the morning beach. The trip starts at 28, home is at 153, and the full loop is 173.
+
+  Ids are fixed and saves will use them, so never rename one; find a place with `zoneIndex(id)`, not by its position.
+
+  Each place has its own sky (`SKY`, one entry per place), ground and ambience. `lm()` brings a landmark in from the right when its place starts.
+
+  Small British props for the foreground: `phoneBox`, `postBox`, `cab`, `chippy`, `bunting`. Use them in new scenes wherever they fit.
+
+  After adding a scene, search `index.html` for the real name of the place to check it's in neither the code nor its comments.
 - **Lives and modes:** **Standard** is one-hit, like Flappy Bird: any bump (jar, bird, ground) ends the run. **Easy** has 5 lives shown as pink paw prints top-left, a gap 28 wider, a difficulty ramp at 60% speed, and a bump costs a life with a short flashing shield. Hearts float in gaps from score 15 in Easy only. Mode is picked on the title screen and remembered; each mode has its own best score (`pickleBest1Hit`, `pickleFlapBestEasy`) and leaderboard (`pickle:lb:1hit` for Standard, `pickle:lb:easy` for Easy; the old 3-life board `pickle:lb` is left as it was). The API takes `?mode=easy` on GET and `mode` in the POST body.
 - **Screens:** title (logo, strapline, Easy/Standard switch, Play, Top pups) → How to play → game → (optional Continue card) → game-over card (score, medal, Again, share, initials entry, top 5).
 - **Remove ads (£2.99, native only):** a non-consumable `remove_ads` product bought through `@capgo/native-purchases` (StoreKit 2 / Play Billing, no server). Owning it switches off the banner and the full-screen ad on Again; the opt-in rewarded Continue stays. The phone remembers it in `pickleNoAds` so ads stay off offline. On launch `iapCheck()` asks the store and clears the flag after a refund, but leaves it alone if the store can't be reached. Android counts only `purchaseState === "1"`. Buy and Restore are in Settings; a small "Remove ads · £2.99" link sits on the game-over card after the first 3 games. No pop-ups, and hidden on the web. The price label comes from the store.
