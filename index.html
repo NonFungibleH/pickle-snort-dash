@@ -145,7 +145,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <li><canvas data-i="gull"></canvas><span>Steer clear of the <b>birds</b></span></li>
 </ul><button class="go" id="go2">Let's go!</button></div></div>
 <div class="ov hide" id="over"><div class="card"><h2 id="ovT">Bonk!</h2><div class="big" id="ovS">0</div>
-<div class="row"><span id="ovB">Best 0</span><span id="ovP">0 pickles</span></div><div class="medal hide" id="ovM"></div><p class="small hide" id="ovU" style="margin:0 0 10px;color:#b5651d;font-weight:800;opacity:1"></p>
+<div class="row"><span id="ovB">Best 0</span><span id="ovP">0 pickles</span></div><div class="medal hide" id="ovM"></div><p class="small hide" id="ovU" style="margin:0 0 10px;color:#b5651d;font-weight:800;opacity:1"></p><p class="small hide" id="ovC" style="margin:0 0 10px;font-weight:800;opacity:1"></p>
 <div class="acts"><button class="go" id="again">Again</button><button class="go sm icon hide" id="shareBtn" aria-label="Share your score">📤</button><button class="go sm icon" id="ovWard" aria-label="Open the wardrobe">🎩</button></div><button class="linkbtn hide" id="ovNoAds">Remove ads</button><p class="small" id="ovIapMsg" style="margin:0;font-weight:800"></p>
 <div id="ovF" class="hide"><canvas id="famC" width="320" height="260" style="position:static;inset:auto;width:120px;height:98px;display:block;margin:0 auto 6px"></canvas><p class="small" style="margin:0 0 12px">New best! Pickle is unstoppable! 🐾</p></div><div id="ovA" class="hide"><canvas id="catC" width="320" height="260" style="position:static;inset:auto;width:120px;height:98px;display:block;margin:0 auto"></canvas><p class="small" id="catMsg" style="margin:0 0 12px">Not impressed.</p></div>
 <div class="lbw hide" id="lbForm"><p class="small" style="margin:0 0 8px">Put your initials on the board</p><div class="ini"><input id="ini" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your name (up to 6 letters)"><button class="go sm" id="save">Save</button></div><p class="small" id="lbMsg" style="margin:0 0 10px" aria-live="polite"></p></div><ol class="lb hide" id="lbOver"></ol></div></div>
@@ -177,11 +177,12 @@ let best=0,lastRunMs=0,famCardOn=false,catSmug=false,continued=false;const zAt=[
 const G=(k,n,d)=>({k,n,d});
 /* journey goals: the score comes from where that part of the route starts, so it moves when the route changes */
 const R=(at,d)=>({k:'score',at,d,get n(){return reachAt(this.at)}});
+const PC=d=>({k:'cards',d,get n(){return ZONES.length}});
 const SHOP={hat:[{id:'party',n:'Party hat',p:25},{id:'bobble',n:'Bobble hat',p:50},{id:'beret',n:'Beret',p:60},{id:'sailor',n:'Sailor cap',p:75},{id:'flowers',n:'Flower crown',p:90},{id:'cowboy',n:'Cowboy hat',p:110},{id:'pirate',n:'Pirate hat',p:120},{id:'chef',n:"Chef's hat",p:140},{id:'tophat',n:'Top hat',p:160},{id:'beanie',n:'Gherkin beanie',p:180},{id:'viking',n:'Viking helmet',p:220},{id:'wizard',n:'Wizard hat',p:260},
   {id:'crown',n:'Crown',goal:G('score',30,'Score 30')},{id:'explorer',n:'Explorer hat',goal:R('trip','Head off on the trip')},{id:'propeller',n:'Propeller cap',goal:G('runPk',10,'10 pickles in a run')}],
  specs:[{id:'round',n:'Round specs',p:30},{id:'heartshades',n:'Heart shades',p:60},{id:'starshades',n:'Star shades',p:80},{id:'aviators',n:'Aviators',p:100},{id:'threed',n:'3D specs',p:120},{id:'monocle',n:'Monocle',p:150},{id:'goggles',n:'Flying goggles',goal:G('runTreat',3,'3 treats in a run')}],
  outfit:[{id:'jumper',n:'Striped jumper',p:80},{id:'raincoat',n:'Raincoat',p:120},{id:'hivis',n:'Hi-vis vest',p:140},{id:'lifejacket',n:'Life jacket',p:160},{id:'tutu',n:'Tutu',p:180},
-  {id:'cape',n:'Superhero cape',goal:R('home','Make it back home')},{id:'robe',n:'Royal robe',goal:R('loop','Go all the way round')},{id:'dino',n:'Dino onesie',goal:G('games',100,'Play 100 games')},{id:'gherkin',n:'Gherkin onesie',goal:G('earned',1000,'Collect 1000 pickles')}],
+  {id:'cape',n:'Superhero cape',goal:R('home','Make it back home')},{id:'robe',n:'Royal robe',goal:PC('Collect every postcard')},{id:'dino',n:'Dino onesie',goal:G('games',100,'Play 100 games')},{id:'gherkin',n:'Gherkin onesie',goal:G('earned',1000,'Collect 1000 pickles')}],
  collar:[{id:'pink',n:'Pink',p:0},{id:'blue',n:'Blue',p:15},{id:'green',n:'Green',p:15},{id:'gold',n:'Gold',p:60},{id:'bowtie',n:'Bow tie',p:70},{id:'bandana',n:'Red bandana',p:90},{id:'tartan',n:'Tartan',p:100},{id:'spotty',n:'Spotty bandana',goal:G('games',25,'Play 25 games')}],
  trail:[{id:'bubbles',n:'Bubbles',p:80},{id:'hearts',n:'Hearts',p:150},{id:'notes',n:'Music notes',p:180},{id:'flakes',n:'Snowflakes',p:200},{id:'confetti',n:'Confetti',p:220},{id:'rainbow',n:'Rainbow',p:300},{id:'goldspark',n:'Gold sparkle',goal:G('score',50,'Score 50')},{id:'stars',n:'Shooting stars',goal:G('score',75,'Score 75')}]};
 const WEAR0={hat:null,specs:null,outfit:null,collar:'pink',trail:null};let W8={bank:0,owned:new Set(['pink']),wear:{...WEAR0}};
@@ -198,7 +199,16 @@ function loadStats(){const s=jget('pickleStats',{}),num=v=>Math.max(0,parseInt(v
  let spent=0;if(fresh)for(const c in SHOP)for(const it of SHOP[c])if(it.p&&W8.owned.has(it.id))spent+=it.p;
  ST={top:Math.max(num(o.top),b),earned:fresh?W8.bank+spent:num(o.earned),runPk:num(o.runPk),runTreat:num(o.runTreat)};saveStats()}
 function saveStats(){try{localStorage.setItem('pickleStats',JSON.stringify(ST))}catch(e){}}
-function goalHave(g){let games=0;try{games=+localStorage.getItem('pickleGames')||0}catch(e){}return g.k==='games'?games:g.k==='earned'?ST.earned:g.k==='runPk'?ST.runPk:g.k==='runTreat'?ST.runTreat:ST.top}
+/* postcards: one per place, keyed by the fixed place id; captions joke about the picture and never say where it is */
+const CARD_CAP={"beach":"Sand in places sand shouldn't be.","harbour":"So many boats. Not one for me.","air":"Very stylish. Nobody let me fly a plane.","huts":"Tried every little door. All locked.","oldpier":"This pier has seen better days.","palace":"Someone built a palace out of onions.","nightpier":"Too many lights. Not enough snacks.","stones":"Big rocks in a ring. Nobody knows why.","crescent":"Posh houses. Lovely lawn. Not allowed on it.","arch":"The sea made a door and swam through it.","village":"Steep hill. Smelled chips. Worth it.","isle":"A castle on an island. Wet paws.","dragon":"A dragon on the flag. Didn't see one.","mountain":"A train that climbs mountains. Show-off.","lakes":"Sat in a rowing boat. Very tiring.","tower":"A red tower by the sea. Couldn't see the top.","waterfront":"Fancy buildings. The gulls liked them too.","rockcastle":"A castle on a rock. Hard to sniff.","horses":"Two giant horses. I won the staring contest.","bridge":"A very red bridge. Trains go over. I flew.","loch":"Something in the water. Probably a log.","viaduct":"Steam train, hairy cows. Very dramatic.","columns":"Stepping stones for a giant. Took them anyway.","cranes":"Big yellow cranes. Not the bird kind.","wall":"Someone built a very long wall. Hopped it.","angel":"Big metal wings. Mine are ears. Still works.","abbey":"Spooky ruins up top. Chips down below.","spires":"Pointy towers and boats pushed with poles.","skyline":"One of these buildings looks like a pickle.","bascule":"The bridge opened just for me. Probably.","clocktower":"Big clock. Still late.","cliffs":"White cliffs. Nearly home. Ears tired.","wide":"Home beach. Smells right.","fort":"A round fort. Didn't stop me.","town":"Busy streets. Everyone stared at the flying pug.","regency":"Cream houses all in a row. Very fancy.","downs":"Sunset on the hills. Best view yet."};
+let CARDS=new Set(),runCards=0;
+function saveCards(){try{localStorage.setItem('pickleCards',JSON.stringify([...CARDS]))}catch(e){}}
+/* first load: players who have played before get every place up to their best score */
+function loadCards(){let had=false;try{had=localStorage.getItem('pickleCards')!==null}catch(e){}const a=jget('pickleCards',[]);CARDS=new Set(Array.isArray(a)?a.filter(x=>typeof x==='string'):[]);
+ if(!had){let g=0;try{g=+localStorage.getItem('pickleGames')||0}catch(e){}if(g>0||ST.top>0){ZONES.forEach((z,i)=>{if(ZSTART[i]<=ST.top)CARDS.add(z.id)});saveCards()}}}
+function winCard(id){if(CARDS.has(id))return false;CARDS.add(id);saveCards();return true}
+function cardCount(){return ZONES.reduce((n,z)=>n+(CARDS.has(z.id)?1:0),0)}
+function goalHave(g){let games=0;try{games=+localStorage.getItem('pickleGames')||0}catch(e){}return g.k==='cards'?cardCount():g.k==='games'?games:g.k==='earned'?ST.earned:g.k==='runPk'?ST.runPk:g.k==='runTreat'?ST.runTreat:ST.top}
 function goalProgress(it){const n=it.goal.n;return{have:Math.min(n,goalHave(it.goal)),n}}
 function goalUnlocks(){const out=[];for(const c in SHOP)for(const it of SHOP[c])if(it.goal&&!W8.owned.has(it.id)&&goalHave(it.goal)>=it.goal.n){W8.owned.add(it.id);out.push(it.n)}if(out.length)saveWard();return out}
 const shopItem=(c,id)=>(SHOP[c]||[]).find(i=>i.id===id);
@@ -222,7 +232,7 @@ function resize(){const r=stage.getBoundingClientRect();dpr=Math.min(window.devi
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 const hash=i=>{const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v)};
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mod=(a,b)=>((a%b)+b)%b;
-function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];zone=0;prevZone=0;zBlend=1;cat=null;catCd=10+(Math.random()*8|0);hp=MODES[mode].hearts;hurtT=0;power=0;runTreats=0;score=0;pickles=0;wheeze=0;speed=165;continued=false;zAt[0]=scrollX;shake=0;flash=0;deadT=0}
+function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];zone=0;prevZone=0;zBlend=1;cat=null;catCd=10+(Math.random()*8|0);hp=MODES[mode].hearts;hurtT=0;power=0;runTreats=0;runCards=0;score=0;pickles=0;wheeze=0;speed=165;continued=false;zAt[0]=scrollX;shake=0;flash=0;deadT=0}
 reset();
 
 /* ---------- sound ---------- */
@@ -285,10 +295,10 @@ const sfx={
 };
 
 /* ---------- actions ---------- */
-function txt(s,x,y,c='#fff',sz=26){texts.push({s,x,y,c,sz,life:.8})}
+function txt(s,x,y,c='#fff',sz=26,life=.8){texts.push({s,x,y,c,sz,life})}
 function puff(n,weak){const a=P.rot,nx=P.x+Math.cos(a)*30-Math.sin(a)*-2,ny=P.y+Math.sin(a)*30;for(let i=0;i<n;i++)parts.push({x:nx,y:ny,vx:rnd(-40,60)-speed*.3,vy:rnd(30,110),g:-40,life:.5,max:.5,r:rnd(4,weak?6:10),c:'255,255,255'})}
 function flap(){
- if(state==='ready'||state==='resume'){if(state==='ready')runStart=performance.now();state='play';if(!jars.length)jars.push(newJar(LW+140))}
+ if(state==='ready'||state==='resume'){if(state==='ready'){runStart=performance.now();if(winCard(ZONES[0].id)){runCards++;txt('📮 New postcard!',LW/2,140,'#fff',24,1.6)}}state='play';if(!jars.length)jars.push(newJar(LW+140))}
  if(state!=='play')return;
  P.vy=-430;P.flapT=0;wheeze=Math.min(100,wheeze+12);trailPuff();
  sfx.snort(false);puff(6,false);
@@ -303,7 +313,7 @@ function die(){if(state!=='play')return;cat=null;power=0;lastRunMs=performance.n
  setTimeout(()=>{if(state!=='dead')return;if(ads&&rewardReady&&!continued&&score>=3)showCont();else endRun()},800)}
 function endRun(){const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),String(best))}catch(e){}try{const gc=(parseInt(localStorage.getItem('pickleGc')||0)+1);localStorage.setItem('pickleGc',gc);if(gc===3||gc===10||gc===25)requestReview()}catch(e){}}
  try{localStorage.setItem('pickleGames',String((+localStorage.getItem('pickleGames')||0)+1))}catch(e){}
-  const tot=bankRun(pickles);ST.top=Math.max(ST.top,score);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();const un=newLooks.concat(goalUnlocks());newLooks=[];updIap();$('ovIapMsg').textContent='';$('ovU').textContent=un.length===1?un[0]+' unlocked!':un.length===2?un[0]+' and '+un[1]+' unlocked!':un.length+' new looks unlocked!';$('ovU').classList.toggle('hide',!un.length);updBank();
+  const tot=bankRun(pickles);ST.top=Math.max(ST.top,score);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();const un=newLooks.concat(goalUnlocks());newLooks=[];updIap();$('ovIapMsg').textContent='';$('ovU').textContent=un.length===1?un[0]+' unlocked!':un.length===2?un[0]+' and '+un[1]+' unlocked!':un.length+' new looks unlocked!';$('ovU').classList.toggle('hide',!un.length);$('ovC').textContent='📮 '+runCards+(runCards===1?' new postcard':' new postcards');$('ovC').classList.toggle('hide',!runCards);updBank();
  $('ovT').textContent=nb&&score>0?'New best!':['Bonk!','Splat!','Oof!','Snrrk!'][Math.random()*4|0];
  $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').textContent='+'+pickles+(pickles===1?' pickle':' pickles')+' · '+tot+' saved';
  const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<10&&!famEnd;catSmug=smug;$('ovA').classList.toggle('hide',!smug);if(smug){const cm=score===0?'Not a single jar.':score<3?'My nap was more impressive.':score<6?'Not impressed.':score<8?'Could be worse. Marginally.':'Bold of you to call that flying.';try{$('catMsg').textContent=cm}catch(e){}drawCatCard()}
@@ -331,7 +341,7 @@ function update(dt){
  P.rot+=(clamp(P.vy/850,-.45,1.2)-P.rot)*Math.min(1,dt*12);
  scrollX+=speed*dt;
  if(jars[jars.length-1].x<LW+40-D.spacing)jars.push(newJar(jars[jars.length-1].x+D.spacing));
- for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat){cat={t:0,done:false,state:'sit'};catCd=25+(Math.random()*11|0);sfx.meow()}const z=zoneFor(score);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone()}}}
+ for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat){cat={t:0,done:false,state:'sit'};catCd=25+(Math.random()*11|0);sfx.meow()}const z=zoneFor(score);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(winCard(ZONES[z].id)){runCards++;txt('📮 New postcard!',LW/2,140,'#fff',24,1.6)}}}}
  jars=jars.filter(j=>j.x>-120);
  for(const p of pks){if(p.rise&&p.tx!=null){p.x+=(p.tx-p.x)*Math.min(1,dt*4);p.y+=(p.ty-p.y)*Math.min(1,dt*4);if(Math.abs(p.tx-p.x)<3){p.rise=false;p.tx=null}continue}p.x-=speed*dt;if(p.rise){p.y+=(p.ty-p.y)*Math.min(1,dt*6);if(Math.abs(p.ty-p.y)<1)p.rise=false}}
  
@@ -1364,7 +1374,7 @@ let _rState='';
 $('resetBest').addEventListener('click',()=>{if(_rState==='pending'){try{localStorage.removeItem('pickleBest1Hit');localStorage.removeItem('pickleFlapBestEasy')}catch(e){}best=0;$('best1').textContent='';$('resetMsg').textContent='Done — fresh start! 🐾';_rState='';$('resetBest').textContent='Reset best score';setTimeout(()=>{$('resetMsg').textContent=''},2500)}else{_rState='pending';$('resetBest').textContent='Tap again to confirm';$('resetMsg').textContent='This clears your high score permanently.';setTimeout(()=>{if(_rState==='pending'){_rState='';$('resetBest').textContent='Reset best score';$('resetMsg').textContent=''}},3000)}});
 function setMode(m){mode=m;try{localStorage.setItem('pickleMode',m)}catch(e){}for(const b of document.querySelectorAll('#modes button')){const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}loadBest();$('best1').textContent=best>0?`Best: ${best}`:'';lbTop=[];lbLoad()}
 for(const b of document.querySelectorAll('#modes button'))b.addEventListener('click',()=>setMode(b.dataset.m));
-loadWard();loadStats();newLooks=goalUnlocks();updBank();setMode(mode);
+loadWard();loadStats();loadCards();newLooks=goalUnlocks();updBank();setMode(mode);
 requestAnimationFrame(frame);
 }
 </script>
