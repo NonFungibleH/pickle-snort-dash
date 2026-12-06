@@ -103,7 +103,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #start{animation:pulse 2.1s ease-in-out infinite}
 #start:active{animation:none}
 .go.how3{font-size:16px;padding:10px 22px;min-height:44px;background:transparent;border:2px solid rgba(255,255,255,.5);box-shadow:none;margin-top:8px}
-.go.how3:active{transform:translateY(2px);background:rgba(255,255,255,.12);box-shadow:none}
+#menu .mrow{gap:6px}#menu .go.how3{font-size:14px;padding:10px 8px}.go.how3:active{transform:translateY(2px);background:rgba(255,255,255,.12);box-shadow:none}
 .gear-btn{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);color:#fff;display:grid;place-items:center;border:0;cursor:pointer;font-size:22px;line-height:1}
 .gear-btn:active{transform:scale(.92)}
 .tog{position:relative;width:52px;height:30px;border-radius:999px;background:rgba(0,0,0,.18);transition:background .18s;flex:none;border:0;cursor:pointer}
@@ -359,7 +359,7 @@ function update(dt){
   if(at>2.6)cat=null}
  for(const g of gulls)g.x-=speed*dt;gulls=gulls.filter(g=>g.x>-60);
  if(thief){thief.t+=dt;thief.x+=150*dt;thief.y=47+Math.sin(thief.t*1.5+thief.ph)*6;if(thief.drop&&!thief.let&&thief.x>=P.x+40){thief.let=true;toy={x:thief.x+18,y:thief.y,t:0}}if(thief.x>LW+60)thief=null}
- if(toy){toy.t+=dt;const tx=P.x+30,ty=P.y+13,k=Math.min(1,dt*(2+toy.t*8));toy.x+=(tx-toy.x)*k;toy.y+=(ty-toy.y)*k;if(toy.t>=1.5||Math.hypot(tx-toy.x,ty-toy.y)<10)catchToy()}
+ if(toy){toy.t+=dt;const rc=Math.cos(P.rot),rs=Math.sin(P.rot),tx=P.x+rc*30-rs*13,ty=P.y+rs*30+rc*13,k=Math.min(1,dt*(2+toy.t*8));toy.x+=(tx-toy.x)*k;toy.y+=(ty-toy.y)*k;if(toy.t>=1.5||Math.hypot(tx-toy.x,ty-toy.y)<10)catchToy()}
  const cx=P.x+5,cy=P.y,r=14;
  if(hurtT<=0&&power<=0)for(const j of jars){if(hitJar(j,cx,cy,r)){if(hurt())return;break}}
  if(hurtT<=0&&power<=0)for(const g of gulls){if(Math.hypot(g.x-cx,g.y+Math.sin(t*3+g.ph)*6-cy)<19){txt('SQUAWK!',g.x,g.y-24,'#fff',26);if(hurt())return;break}}
@@ -1395,7 +1395,7 @@ function openAlbum(){albOpen=true;$('album').classList.remove('hide');$('menu').
 function closeAlbum(){albOpen=false;$('album').classList.add('hide');if(state==='menu')$('menu').classList.remove('hide');syncBanner()}
 $('albBtn').addEventListener('click',openAlbum);
 /* ---------- comics: only before the first game, after the first trip home, or from the album; never during a run ---------- */
-let comicOpen=false,comicName='intro',comicI=0,comicAfter=null;const comicShots={};
+let comicOpen=false,comicName='intro',comicI=0,comicAfter=null,comicReadyAt=0;const comicShots={};
 function cdraw(k,fn){const o=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,640,480);k.setTransform(2,0,0,2,0,0);try{fn()}finally{ctx=o}}
 function cbg(z){if(!comicShots[z])comicShots[z]=sceneShot(z,640,480);ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(comicShots[z],0,0);ctx.setTransform(2,0,0,2,0,0)}
 function cpug(x,y,s,rot,toyOn){ctx.save();ctx.translate(x,y);ctx.scale(s,s);drawPickle(0,0,rot,t%.55,false,false);if(toyOn)drawToy(30,13,.75,.15);ctx.restore()}
@@ -1418,11 +1418,12 @@ const COMICS={intro:[
  ending:[
  {s:'Got it back!',d:k=>cdraw(k,()=>{cbg(zoneIndex('downs'));cpug(160,122+Math.sin(t*5)*4,1.25,Math.sin(t*4)*.08,true);chearts(160,86)})},
  {s:'Home at last. The cat is not impressed.',d:k=>cdraw(k,cHome)}]};
-function showPanel(){$('comicT').textContent=COMICS[comicName][comicI].s;if(comicI>0)sfx.pick();if(comicName==='ending'&&comicI===COMICS.ending.length-1)sfx.cheer()}
+/* each page ignores taps for half a second, so reflex taps after a crash or a double-tap on Play can't rush past it (Skip always works) */
+function showPanel(){comicReadyAt=performance.now()+500;$('comicT').textContent=COMICS[comicName][comicI].s;if(comicI>0)sfx.pick();if(comicName==='ending'&&comicI===COMICS.ending.length-1)sfx.cheer()}
 function drawComic(){COMICS[comicName][comicI].d($('comicC').getContext('2d'))}
 function openComic(name,after){comicOpen=true;comicName=name;comicI=0;comicAfter=after;for(const id of ['menu','album','howto','over'])$(id).classList.add('hide');$('comic').classList.remove('hide');showPanel();drawComic();syncBanner()}
 function closeComic(skipped){if(!comicOpen)return;comicOpen=false;$('comic').classList.add('hide');const a=comicAfter;comicAfter=null;if(a)a(skipped);syncBanner()}
-function comicNext(){if(!comicOpen)return;if(++comicI>=COMICS[comicName].length)closeComic(false);else showPanel()}
+function comicNext(){if(!comicOpen||performance.now()<comicReadyAt)return;if(++comicI>=COMICS[comicName].length)closeComic(false);else showPanel()}
 /* the opening comic plays once, the first time Play is tapped; after that Play goes straight to the game */
 function playFromMenu(){let seen=false;try{seen=localStorage.getItem('pickleIntro')==='1'}catch(e){}if(seen){play();return}try{localStorage.setItem('pickleIntro','1')}catch(e){}A();openComic('intro',sk=>{play();if(!sk)flap()})}
 $('comic').addEventListener('click',()=>{A();comicNext()});$('comicSkip').addEventListener('click',e=>{e.stopPropagation();closeComic(true)});
