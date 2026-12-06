@@ -51,7 +51,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .card h2{font:400 clamp(36px,10vw,46px)/1.02 'Lilita One',sans-serif;margin:0 0 10px;color:var(--g);text-wrap:balance}
 .card p{margin:0 0 14px;font-size:16px;text-wrap:pretty}
 .big{font:400 56px/1 'Lilita One',sans-serif;color:#22381a;margin:4px 0}
-.row{display:flex;justify-content:center;gap:18px;font-weight:800;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;font-weight:800;margin-bottom:14px}
 .row span{white-space:nowrap}
 .medal{display:inline-block;background:#ffe27a;color:#6b4a00;border-radius:999px;padding:4px 14px;font-weight:800;margin-bottom:14px}
 .go{font:400 24px 'Lilita One',sans-serif;background:var(--p);color:#fff;border-radius:16px;padding:14px 40px;min-height:56px;box-shadow:0 5px 0 #c8456a}
@@ -145,8 +145,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <li><canvas data-i="gull"></canvas><span>Steer clear of the <b>birds</b></span></li>
 </ul><button class="go" id="go2">Let's go!</button></div></div>
 <div class="ov hide" id="over"><div class="card"><h2 id="ovT">Bonk!</h2><div class="big" id="ovS">0</div>
-<div class="row"><span id="ovB">Best 0</span><span id="ovP">0 pickles</span></div><div class="medal hide" id="ovM"></div><p class="small hide" id="ovU" style="margin:0 0 10px;color:#ffe27a;font-weight:800"></p>
-<div class="acts"><button class="go" id="again">Again</button><button class="go sm icon hide" id="shareBtn" aria-label="Share your score">📤</button></div>
+<div class="row"><span id="ovB">Best 0</span><span id="ovP">0 pickles</span></div><div class="medal hide" id="ovM"></div><p class="small hide" id="ovU" style="margin:0 0 10px;color:#b5651d;font-weight:800;opacity:1"></p>
+<div class="acts"><button class="go" id="again">Again</button><button class="go sm icon hide" id="shareBtn" aria-label="Share your score">📤</button><button class="go sm icon" id="ovWard" aria-label="Open the wardrobe">🎩</button></div>
 <div id="ovF" class="hide"><canvas id="famC" width="320" height="260" style="position:static;inset:auto;width:120px;height:98px;display:block;margin:0 auto 6px"></canvas><p class="small" style="margin:0 0 12px">New best! Pickle is unstoppable! 🐾</p></div><div id="ovA" class="hide"><canvas id="catC" width="320" height="260" style="position:static;inset:auto;width:120px;height:98px;display:block;margin:0 auto"></canvas><p class="small" id="catMsg" style="margin:0 0 12px">Not impressed.</p></div>
 <div class="lbw hide" id="lbForm"><p class="small" style="margin:0 0 8px">Put your initials on the board</p><div class="ini"><input id="ini" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your name (up to 6 letters)"><button class="go sm" id="save">Save</button></div><p class="small" id="lbMsg" style="margin:0 0 10px" aria-live="polite"></p></div><ol class="lb hide" id="lbOver"></ol></div></div>
 <div class="ov hide" id="cont"><div class="card"><h2>Keep going?</h2><div class="big" id="contS">0</div><p>Watch a short video and Pickle carries on from here.</p><button class="go" id="contYes">▶ Continue</button><div class="cbar"><i id="contBar"></i></div><button class="linkbtn" id="contNo">No thanks</button></div></div>
@@ -1004,14 +1004,14 @@ async function shareScore(){const url='https://pickles-snort-dash.vercel.app',te
  try{const data=shareCard().toDataURL('image/png');
   if(IS_NATIVE){const FS=CAP('Filesystem'),S=CAP('Share');if(FS&&S){const r=await FS.writeFile({path:'pickle-score.png',data:data.split(',')[1],directory:'CACHE'});tried=true;await S.share({text,url,files:[r.uri],dialogTitle:"Pickle's Dash"});return}}
   else if(navigator.canShare){const b=await (await fetch(data)).blob(),f=new File([b],'pickle-score.png',{type:'image/png'});if(navigator.canShare({files:[f]})){tried=true;await navigator.share({files:[f],text:text+' '+url});return}}
- }catch(e){if(tried)return}
+ }catch(e){if(tried&&(e&&e.name==='AbortError'||/cancel/i.test(e&&e.message||'')))return}
  if(!(await nativeShare(text,url))&&navigator.share){try{await navigator.share({text,url})}catch(e){}}}
 $('shareBtn').addEventListener('click',shareScore);
 $('privBtn').addEventListener('click',async()=>{try{await CAP('AdMob')?.showPrivacyOptionsForm()}catch(e){}});
 function openSett(){$('settings').classList.remove('hide');$('menu').classList.add('hide');$('settSfx').setAttribute('aria-checked',String(sfxOn));$('settMus').setAttribute('aria-checked',String(musicOn));$('settHap').setAttribute('aria-checked',String(hapticOn));if(navigator.vibrate||IS_NATIVE)$('haptRow').style.display=''}
-let wardOpen=false,wardTab='hat',wardP=[],wardPT=0;
-function openWard(){wardOpen=true;$('ward').classList.remove('hide');$('menu').classList.add('hide');renderWard(wardTab)}
-function closeWard(){wardOpen=false;$('ward').classList.add('hide');updBank();if(state==='menu')$('menu').classList.remove('hide')}
+let wardFrom='menu',wardOpen=false,wardTab='hat',wardP=[],wardPT=0;
+function openWard(){wardFrom=state==='menu'?'menu':'over';wardOpen=true;$('ward').classList.remove('hide');$('menu').classList.add('hide');$('over').classList.add('hide');renderWard(wardTab);syncBanner()}
+function closeWard(){wardOpen=false;$('ward').classList.add('hide');updBank();if(wardFrom==='over'&&state==='dead')$('over').classList.remove('hide');else if(state==='menu')$('menu').classList.remove('hide');syncBanner()}
 function drawWardPug(dt){const c=$('wardPug'),k=c.getContext('2d'),old=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,360,240);k.setTransform(2.4,0,0,2.4,0,0);
  wardPT-=dt;const tr=wearing('trail');if(tr&&wardPT<=0){wardPT=.6;wardP.push(...trailParts(tr,92,52))}for(const p of wardP){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.life-=dt}wardP=wardP.filter(p=>p.life>0);for(const p of wardP)partShape(p);
  drawPickle(92,52+Math.sin(t*5)*2.5,Math.sin(t*5)*.06,t%.55,false,false);ctx=old}
@@ -1026,7 +1026,7 @@ function renderWard(tab){wardTab=tab;$('wardBank').textContent='🥒 '+W8.bank+'
 function wardTap(id){const own=W8.owned.has(id);if(own){wear(wardTab,id);sfx.pick();haptic(12);renderWard(wardTab);return}
  const r=buy(wardTab,id);if(r==='bought'){sfx.pick();haptic(15);renderWard(wardTab);return}
  const b=document.querySelector('.wtile[data-id="'+id+'"]');if(b){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}haptic(30)}
-$('wardBtn').addEventListener('click',openWard);$('wardDone').addEventListener('click',closeWard);
+$('wardBtn').addEventListener('click',openWard);$('ovWard').addEventListener('click',openWard);$('wardDone').addEventListener('click',closeWard);
 $('wardTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)renderWard(b.dataset.c)});
 $('wardGrid').addEventListener('click',e=>{const b=e.target.closest('.wtile');if(b)wardTap(b.dataset.id)});
 function closeSett(){$('settings').classList.add('hide');if(state==='menu')$('menu').classList.remove('hide')}
