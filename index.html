@@ -946,6 +946,14 @@ const ADS={test:true,
 const UNIT=ADS[window.Capacitor?.getPlatform?.()==='ios'?'ios':'and'];
 const INTER_EVERY=3,INTER_GAP=90e3,INTER_AFTER_GAMES=3; // every 3rd restart, 90s apart, never in a player's first 3 games
 let ads=null,rewardReady=false,rewardEarned=false,interReady=false,lastFullAd=Date.now(),sinceInter=0,adBusy=false,bannerMade=false,bannerUp=false,bannerH=0,contT=null;
+let IAP=CAP('NativePurchases'),noAds=false,iapPrice='£2.99';try{noAds=localStorage.getItem('pickleNoAds')==='1'}catch(e){}
+const NOADS_ID='remove_ads';
+function ownsNoAds(ps){return(ps||[]).some(p=>p&&p.productIdentifier===NOADS_ID&&(p.purchaseState==null||String(p.purchaseState)==='1'))}
+function setNoAds(v){noAds=!!v;try{if(noAds)localStorage.setItem('pickleNoAds','1');else localStorage.removeItem('pickleNoAds')}catch(e){}syncBanner();updIap()}
+async function iapCheck(){if(!IAP)return;let r;try{r=await IAP.getPurchases({productType:'inapp',onlyCurrentEntitlements:true})}catch(e){return}setNoAds(ownsNoAds(r&&r.purchases))}
+async function iapBoot(){if(!IAP)return;try{const b=await IAP.isBillingSupported();if(!b||!b.isBillingSupported)IAP=null}catch(e){IAP=null}if(!IAP){updIap();return}
+ try{const r=await IAP.getProducts({productIdentifiers:[NOADS_ID],productType:'inapp'}),p=r&&r.products&&r.products[0];if(p&&p.priceString)iapPrice=p.priceString}catch(e){}updIap();await iapCheck()}
+function updIap(){}
 async function adsBoot(){const M=CAP('AdMob');if(!M)return;
  try{await M.initialize({initializeForTesting:ADS.test,maxAdContentRating:'ParentalGuidance'});
   let ci=await M.requestConsentInfo();
@@ -966,7 +974,7 @@ async function fullAd(show,closeEvents){let done,off=[];const closed=new Promise
  if(ac)ac.suspend();let ok=true;try{await show();await closed}catch(e){ok=false}
  for(const h of off){try{(await h).remove()}catch(e){}}
  if(ac)ac.resume();lastFullAd=Date.now();return ok}
-async function syncBanner(){if(!ads)return;const want=state==='menu'||(state==='dead'&&!$('over').classList.contains('hide'));if(want===bannerUp)return;bannerUp=want;setAdH();
+async function syncBanner(){if(!ads)return;const want=!noAds&&(state==='menu'||(state==='dead'&&!$('over').classList.contains('hide')));if(want===bannerUp)return;bannerUp=want;setAdH();
  try{if(!want)await ads.hideBanner();else if(bannerMade)await ads.resumeBanner();else{bannerMade=true;await ads.showBanner({adId:UNIT.banner,adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:ADS.test})}}catch(e){}}
 function showCont(){$('contS').textContent=score;$('cont').classList.remove('hide');const b=$('contBar');b.style.transition='none';b.style.transform='scaleX(1)';void b.offsetWidth;b.style.transition='transform 5s linear';b.style.transform='scaleX(0)';contT=setTimeout(declineCont,5000)}
 function declineCont(){clearTimeout(contT);if($('cont').classList.contains('hide'))return;$('cont').classList.add('hide');endRun()}
@@ -974,10 +982,10 @@ async function acceptCont(){if(adBusy||$('cont').classList.contains('hide'))retu
  const ok=await fullAd(()=>ads.showRewardVideoAd().then(r=>{if(r&&r.type!=null)rewardEarned=true}),['onRewardedVideoAdDismissed','onRewardedVideoAdFailedToShow']);
  adBusy=false;loadReward();if(ok&&rewardEarned)revive();else endRun()}
 async function again(){if(adBusy)return;sinceInter++;let games=0;try{games=+localStorage.getItem('pickleGames')||0}catch(e){}
- if(ads&&interReady&&games>=INTER_AFTER_GAMES&&sinceInter>=INTER_EVERY&&Date.now()-lastFullAd>=INTER_GAP){adBusy=true;interReady=false;sinceInter=0;
+ if(ads&&!noAds&&interReady&&games>=INTER_AFTER_GAMES&&sinceInter>=INTER_EVERY&&Date.now()-lastFullAd>=INTER_GAP){adBusy=true;interReady=false;sinceInter=0;
   await fullAd(()=>ads.showInterstitial(),['interstitialAdDismissed','interstitialAdFailedToShow']);adBusy=false;loadInter()}
  play()}
-adsBoot();
+adsBoot();iapBoot();
 
 /* ---------- input ---------- */
 stage.addEventListener('pointerdown',e=>{if(e.target!==cv)return;e.preventDefault();A();flap()});
