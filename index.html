@@ -113,7 +113,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .srow{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(60,100,40,.12)}
 .srow:last-of-type{border-bottom:0}
 .srow.hide{display:none}.mrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-#ward{padding-top:72px}#ward .card{max-height:calc(100dvh - 96px - var(--ad-h))}.wcard{display:flex;flex-direction:column;max-width:380px;padding:16px 14px 14px;overflow:hidden!important}.wcard .wh{font-size:30px;margin:0}
+#ward,#album{padding-top:72px}#album .card{max-height:calc(100dvh - 96px - var(--ad-h))}.agrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:start;gap:8px;margin:10px 0 10px;overflow:auto;min-height:0;flex:1 1 auto;padding:2px}.atile{display:flex;flex-direction:column;gap:4px;padding:5px 5px 7px;border-radius:12px;background:#fff;border:2px solid #e6dcc6;box-shadow:0 2px 0 rgba(0,0,0,.08)}.atile .apic{position:static;inset:auto;width:100%;height:auto;aspect-ratio:3/2;border-radius:7px;display:block}.acap{font:800 13px/1.25 Nunito,sans-serif;color:#22381a}.atile.lock{aspect-ratio:3/2.4;place-items:center;display:grid;background:#f3ead6;border-style:dashed;font:400 40px 'Lilita One',sans-serif;color:#c9b88f}.arow{margin-bottom:8px}.arow .go.sm{font-size:17px;min-height:44px;padding:8px 14px}#ward .card{max-height:calc(100dvh - 96px - var(--ad-h))}.wcard{display:flex;flex-direction:column;max-width:380px;padding:16px 14px 14px;overflow:hidden!important}.wcard .wh{font-size:30px;margin:0}
 #wardPug{width:150px;height:100px;margin:0 auto;display:block;flex:none}.wbank{margin:0 0 8px;font-weight:800}
 .wtabs{background:#22381a;align-self:center;flex:none;max-width:100%}.wtabs button{padding:10px clamp(6px,2.2vw,14px);font-size:clamp(13px,3.9vw,15px)}.wtabs button.on{background:var(--p)}
 .wgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:start;gap:8px;margin:10px 0 12px;overflow:auto;min-height:0;flex:1 1 auto;padding:2px}
@@ -134,7 +134,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <button class="gear-btn" id="settBtn" aria-label="Open settings">⚙️</button>
 <header class="logo"><div class="l1">Pickle's Dash</div><div class="strap">Tiny legs. Mighty snorts.</div></header>
 <canvas id="menuPug" width="320" height="320" style="position:static;inset:auto;width:160px;height:160px;display:block;margin:0 auto 4px"></canvas>
-<div class="bottom"><div class="modes" id="modes"><button data-m="easy" aria-pressed="false">Easy</button><button data-m="std" aria-pressed="false">Standard</button></div><br><button class="go big" id="start">Play</button><p class="small best"><span id="best1"></span><span id="menuBank"></span></p><div class="mrow"><button class="go how3" id="howBtn">? How to play</button><button class="go how3" id="wardBtn">🎩 Wardrobe</button></div>
+<div class="bottom"><div class="modes" id="modes"><button data-m="easy" aria-pressed="false">Easy</button><button data-m="std" aria-pressed="false">Standard</button></div><br><button class="go big" id="start">Play</button><p class="small best"><span id="best1"></span><span id="menuBank"></span></p><div class="mrow"><button class="go how3" id="howBtn">? How to play</button><button class="go how3" id="wardBtn">🎩 Wardrobe</button><button class="go how3" id="albBtn">📮 Postcards</button></div>
 <div class="lbw mini hide" id="lbMenuWrap"><h3 id="lbH">Top pups</h3><ol class="lb" id="lbMenu"></ol></div></div></div>
 <div class="ov hide" id="howto"><div class="card"><h2>How to play</h2>
 <ul class="how2">
@@ -153,6 +153,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="ov hide" id="ward"><div class="card wcard"><h2 class="wh">Wardrobe</h2><canvas id="wardPug" width="360" height="240"></canvas><p class="wbank" id="wardBank">🥒 0 saved</p>
 <div class="modes wtabs" id="wardTabs"><button data-c="hat">Hats</button><button data-c="specs">Specs</button><button data-c="outfit">Outfits</button><button data-c="collar">Collars</button><button data-c="trail">Trails</button></div>
 <div class="wgrid" id="wardGrid"></div><button class="go" id="wardDone">Done</button></div></div>
+<div class="ov hide" id="album"><div class="card wcard"><h2 class="wh">Postcards</h2><p class="wbank" id="albCount"></p><div class="agrid" id="albGrid"></div><div class="mrow arow"><button class="go sm" id="albIntro">▶ The story</button><button class="go sm hide" id="albEnd">▶ The ending</button></div><button class="go" id="albDone">Done</button></div></div>
 <div class="ov hide" id="settings"><div class="card" style="max-width:340px;padding:24px 20px"><h2 style="margin:0 0 20px;font-size:22px">⚙️ Settings</h2>
 <div class="srow"><label>Sound effects</label><button class="tog" id="settSfx" role="switch" aria-checked="true" aria-label="Sound effects toggle"></button></div>
 <div class="srow"><label>Music</label><button class="tog" id="settMus" role="switch" aria-checked="true" aria-label="Music toggle"></button></div>
@@ -1315,7 +1316,7 @@ adsBoot();iapBoot();
 
 /* ---------- input ---------- */
 stage.addEventListener('pointerdown',e=>{if(e.target!==cv)return;e.preventDefault();A();flap()});
-addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter')lbSave();return}if(!['Space','ArrowUp','KeyW','Enter'].includes(e.code))return;e.preventDefault();if(e.repeat||!$('cont').classList.contains('hide')||!$('ward').classList.contains('hide'))return;A();
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter')lbSave();return}if(!['Space','ArrowUp','KeyW','Enter'].includes(e.code))return;e.preventDefault();if(e.repeat||!$('cont').classList.contains('hide')||!$('ward').classList.contains('hide')||albOpen)return;A();
  if(state==='menu')play();else if(state==='dead'){if(!$('over').classList.contains('hide'))again()}else flap()});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 /* leaving the app mid-run freezes Pickle in place; a tap carries on */
@@ -1364,6 +1365,21 @@ function wardTap(id){const own=W8.owned.has(id);if(own){wear(wardTab,id);sfx.pic
 $('wardBtn').addEventListener('click',openWard);$('ovWard').addEventListener('click',openWard);$('wardDone').addEventListener('click',closeWard);
 $('wardTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)renderWard(b.dataset.c)});
 $('wardGrid').addEventListener('click',e=>{const b=e.target.closest('.wtile');if(b)wardTap(b.dataset.id)});
+/* ---------- postcard album ---------- */
+let albOpen=false;const SHOT=document.createElement('canvas');
+/* a place drawn as it looks 420px in, at postcard shape: the scene is drawn as if the screen were wide enough for the crop, then everything is put back */
+function sceneShot(z,w,h){const BH=340,BW=Math.round(BH*w/h),old=ctx,sx=scrollX,tt=t,za=zAt[z],lw=LW;SHOT.width=BW;SHOT.height=GH;const k=SHOT.getContext('2d');ctx=k;LW=BW;scrollX=10000;t=3;zAt[z]=scrollX-420;
+ try{k.setTransform(1,0,0,1,0,0);bgZ(z);groundZ(z)}finally{ctx=old;LW=lw;scrollX=sx;t=tt;zAt[z]=za}
+ const out=document.createElement('canvas');out.width=w;out.height=h;out.getContext('2d').drawImage(SHOT,0,GROUND-300,BW,BH,0,0,w,h);return out}
+function renderAlbum(){const g=$('albGrid');g.textContent='';$('albCount').textContent=cardCount()+' / '+ZONES.length+' collected';
+ ZONES.forEach((Z,i)=>{const b=document.createElement('div');b.className='atile';b.dataset.id=Z.id;
+  if(CARDS.has(Z.id)){const c=sceneShot(i,300,200);c.className='apic';const p=document.createElement('span');p.className='acap';p.textContent=CARD_CAP[Z.id];b.setAttribute('aria-label','Postcard: '+CARD_CAP[Z.id]);b.append(c,p)}
+  else{b.classList.add('lock');b.textContent='?';b.setAttribute('aria-label','Postcard not found yet')}g.append(b)});
+ let home=false;try{home=localStorage.getItem('pickleHome')==='1'}catch(e){}$('albEnd').classList.toggle('hide',!home)}
+function openAlbum(){albOpen=true;$('album').classList.remove('hide');$('menu').classList.add('hide');renderAlbum();$('albGrid').scrollTop=0;syncBanner()}
+function closeAlbum(){albOpen=false;$('album').classList.add('hide');if(state==='menu')$('menu').classList.remove('hide');syncBanner()}
+$('albBtn').addEventListener('click',openAlbum);$('albDone').addEventListener('click',closeAlbum);
+
 function closeSett(){$('settings').classList.add('hide');if(state==='menu')$('menu').classList.remove('hide')}
 $('settBtn').addEventListener('click',openSett);
 $('settClose').addEventListener('click',closeSett);
