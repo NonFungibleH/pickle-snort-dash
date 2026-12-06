@@ -175,11 +175,13 @@ let state='menu',t=0,last=0,muted=false,ac=null;
 let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,cat=null,catCd=6,hp=3,hurtT=0,power=0;
 let best=0,lastRunMs=0,famCardOn=false,catSmug=false,continued=false;const zAt=[];
 const G=(k,n,d)=>({k,n,d});
+/* journey goals: the score comes from where that part of the route starts, so it moves when the route changes */
+const R=(at,d)=>({k:'score',at,d,get n(){return reachAt(this.at)}});
 const SHOP={hat:[{id:'party',n:'Party hat',p:25},{id:'bobble',n:'Bobble hat',p:50},{id:'beret',n:'Beret',p:60},{id:'sailor',n:'Sailor cap',p:75},{id:'flowers',n:'Flower crown',p:90},{id:'cowboy',n:'Cowboy hat',p:110},{id:'pirate',n:'Pirate hat',p:120},{id:'chef',n:"Chef's hat",p:140},{id:'tophat',n:'Top hat',p:160},{id:'beanie',n:'Gherkin beanie',p:180},{id:'viking',n:'Viking helmet',p:220},{id:'wizard',n:'Wizard hat',p:260},
-  {id:'crown',n:'Crown',goal:G('score',30,'Score 30')},{id:'explorer',n:'Explorer hat',goal:G('score',35,'Head off on the trip')},{id:'propeller',n:'Propeller cap',goal:G('runPk',10,'10 pickles in a run')}],
+  {id:'crown',n:'Crown',goal:G('score',30,'Score 30')},{id:'explorer',n:'Explorer hat',goal:R('trip','Head off on the trip')},{id:'propeller',n:'Propeller cap',goal:G('runPk',10,'10 pickles in a run')}],
  specs:[{id:'round',n:'Round specs',p:30},{id:'heartshades',n:'Heart shades',p:60},{id:'starshades',n:'Star shades',p:80},{id:'aviators',n:'Aviators',p:100},{id:'threed',n:'3D specs',p:120},{id:'monocle',n:'Monocle',p:150},{id:'goggles',n:'Flying goggles',goal:G('runTreat',3,'3 treats in a run')}],
  outfit:[{id:'jumper',n:'Striped jumper',p:80},{id:'raincoat',n:'Raincoat',p:120},{id:'hivis',n:'Hi-vis vest',p:140},{id:'lifejacket',n:'Life jacket',p:160},{id:'tutu',n:'Tutu',p:180},
-  {id:'cape',n:'Superhero cape',goal:G('score',105,'Make it back home')},{id:'robe',n:'Royal robe',goal:G('score',140,'Go all the way round')},{id:'dino',n:'Dino onesie',goal:G('games',100,'Play 100 games')},{id:'gherkin',n:'Gherkin onesie',goal:G('earned',1000,'Collect 1000 pickles')}],
+  {id:'cape',n:'Superhero cape',goal:R('home','Make it back home')},{id:'robe',n:'Royal robe',goal:R('loop','Go all the way round')},{id:'dino',n:'Dino onesie',goal:G('games',100,'Play 100 games')},{id:'gherkin',n:'Gherkin onesie',goal:G('earned',1000,'Collect 1000 pickles')}],
  collar:[{id:'pink',n:'Pink',p:0},{id:'blue',n:'Blue',p:15},{id:'green',n:'Green',p:15},{id:'gold',n:'Gold',p:60},{id:'bowtie',n:'Bow tie',p:70},{id:'bandana',n:'Red bandana',p:90},{id:'tartan',n:'Tartan',p:100},{id:'spotty',n:'Spotty bandana',goal:G('games',25,'Play 25 games')}],
  trail:[{id:'bubbles',n:'Bubbles',p:80},{id:'hearts',n:'Hearts',p:150},{id:'notes',n:'Music notes',p:180},{id:'flakes',n:'Snowflakes',p:200},{id:'confetti',n:'Confetti',p:220},{id:'rainbow',n:'Rainbow',p:300},{id:'goldspark',n:'Gold sparkle',goal:G('score',50,'Score 50')},{id:'stars',n:'Shooting stars',goal:G('score',75,'Score 75')}]};
 const WEAR0={hat:null,specs:null,outfit:null,collar:'pink',trail:null};let W8={bank:0,owned:new Set(['pink']),wear:{...WEAR0}};
@@ -380,7 +382,7 @@ const ZONES=[
  {bg:bgOldPier,gr:grBeach,len:5,a:[850,.45,1],br:4700,gull:1},
  {bg:bgPalace,gr:grFort,len:5,a:[1500,.14,0],br:3800,song:1,pigeon:1},
  {bg:bgNightPier,gr:grNight,len:5,a:[600,.35,1],br:2000,gull:1,clink:1},
- {bg:bgStones,gr:grGrass,len:7,a:[1700,.22,0],br:3600,song:1,pigeon:1},
+ {bg:bgStones,leg:'trip',gr:grGrass,len:7,a:[1700,.22,0],br:3600,song:1,pigeon:1},
  {bg:bgIsle,gr:grSand,len:7,a:[900,.45,1],br:5000,gull:1},
  {bg:bgDragonCastle,gr:grGrass,len:7,a:[1200,.2,0],br:4600,song:1,pigeon:1},
  {bg:bgWaterfront,gr:grQuay,len:7,a:[600,.3,1],br:4200,gull:1,clink:1},
@@ -390,12 +392,13 @@ const ZONES=[
  {bg:bgViaduct,gr:grHeather,len:7,a:[1100,.25,0],br:4600,song:1,pigeon:1},
  {bg:bgClockTower,gr:grPave,len:7,a:[450,.2,0],br:4400,pigeon:1},
  {bg:bgCliffs,gr:grBeach,len:7,a:[900,.5,1],br:5000,gull:1},
- {bg:bgWide,gr:grWide,len:7,a:[650,.38,1],br:4800,gull:1},
+ {bg:bgWide,leg:'home',gr:grWide,len:7,a:[650,.38,1],br:4800,gull:1},
  {bg:bgFort,gr:grFort,len:7,a:[900,.45,1],br:4600,gull:1},
  {bg:bgTown,gr:grTown,len:7,a:[350,.14,0],br:3400,song:1,pigeon:1},
  {bg:bgRegency,gr:grRail,len:7,a:[500,.24,0],br:4400,gull:1},
  {bg:bgDowns,gr:grDowns,len:7,a:[1700,.22,0],br:2200,song:1,pigeon:1}];
 const ZSTART=[];let ZLOOP=0;for(const Z of ZONES){ZSTART.push(ZLOOP);ZLOOP+=Z.len}
+const reachAt=at=>at==='loop'?ZLOOP:ZSTART[ZONES.findIndex(Z=>Z.leg===at)];
 const zoneFor=s=>{const m=s%ZLOOP;let i=ZONES.length-1;while(ZSTART[i]>m)i--;return i};
 function bgZ(z){ZONES[z].bg(z)}
 function groundZ(z){ZONES[z].gr()}
