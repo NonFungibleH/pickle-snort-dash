@@ -113,7 +113,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .srow{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(60,100,40,.12)}
 .srow:last-of-type{border-bottom:0}
 .srow.hide{display:none}.mrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-#ward,#album{padding-top:72px}#album .card{max-height:calc(100dvh - 96px - var(--ad-h))}.agrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:start;gap:8px;margin:10px 0 10px;overflow:auto;min-height:0;flex:1 1 auto;padding:2px}.atile{display:flex;flex-direction:column;gap:4px;padding:5px 5px 7px;border-radius:12px;background:#fff;border:2px solid #e6dcc6;box-shadow:0 2px 0 rgba(0,0,0,.08)}.atile .apic{position:static;inset:auto;width:100%;height:auto;aspect-ratio:3/2;border-radius:7px;display:block}.acap{font:800 13px/1.25 Nunito,sans-serif;color:#22381a}.atile.lock{aspect-ratio:3/2.4;place-items:center;display:grid;background:#f3ead6;border-style:dashed;font:400 40px 'Lilita One',sans-serif;color:#c9b88f}.arow{margin-bottom:8px}.arow .go.sm{font-size:17px;min-height:44px;padding:8px 14px}#ward .card{max-height:calc(100dvh - 96px - var(--ad-h))}.wcard{display:flex;flex-direction:column;max-width:380px;padding:16px 14px 14px;overflow:hidden!important}.wcard .wh{font-size:30px;margin:0}
+#ward,#album{padding-top:72px}.ccard{width:100%;max-width:360px;padding:14px 14px 10px;cursor:pointer}#comicC{position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:14px}#comicT{font:400 24px/1.15 'Lilita One',sans-serif;color:#22381a;margin:12px 0 0;min-height:56px}.chint{margin:10px 0 0}#album .card{max-height:calc(100dvh - 96px - var(--ad-h))}.agrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:start;gap:8px;margin:10px 0 10px;overflow:auto;min-height:0;flex:1 1 auto;padding:2px}.atile{display:flex;flex-direction:column;gap:4px;padding:5px 5px 7px;border-radius:12px;background:#fff;border:2px solid #e6dcc6;box-shadow:0 2px 0 rgba(0,0,0,.08)}.atile .apic{position:static;inset:auto;width:100%;height:auto;aspect-ratio:3/2;border-radius:7px;display:block}.acap{font:800 13px/1.25 Nunito,sans-serif;color:#22381a}.atile.lock{aspect-ratio:3/2.4;place-items:center;display:grid;background:#f3ead6;border-style:dashed;font:400 40px 'Lilita One',sans-serif;color:#c9b88f}.arow{margin-bottom:8px}.arow .go.sm{font-size:17px;min-height:44px;padding:8px 14px}#ward .card{max-height:calc(100dvh - 96px - var(--ad-h))}.wcard{display:flex;flex-direction:column;max-width:380px;padding:16px 14px 14px;overflow:hidden!important}.wcard .wh{font-size:30px;margin:0}
 #wardPug{width:150px;height:100px;margin:0 auto;display:block;flex:none}.wbank{margin:0 0 8px;font-weight:800}
 .wtabs{background:#22381a;align-self:center;flex:none;max-width:100%}.wtabs button{padding:10px clamp(6px,2.2vw,14px);font-size:clamp(13px,3.9vw,15px)}.wtabs button.on{background:var(--p)}
 .wgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:start;gap:8px;margin:10px 0 12px;overflow:auto;min-height:0;flex:1 1 auto;padding:2px}
@@ -153,6 +153,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="ov hide" id="ward"><div class="card wcard"><h2 class="wh">Wardrobe</h2><canvas id="wardPug" width="360" height="240"></canvas><p class="wbank" id="wardBank">🥒 0 saved</p>
 <div class="modes wtabs" id="wardTabs"><button data-c="hat">Hats</button><button data-c="specs">Specs</button><button data-c="outfit">Outfits</button><button data-c="collar">Collars</button><button data-c="trail">Trails</button></div>
 <div class="wgrid" id="wardGrid"></div><button class="go" id="wardDone">Done</button></div></div>
+<div class="ov hide" id="comic"><div class="card ccard"><canvas id="comicC" width="640" height="480"></canvas><p id="comicT"></p><p class="small chint">Tap to carry on</p><button class="linkbtn" id="comicSkip">Skip</button></div></div>
 <div class="ov hide" id="album"><div class="card wcard"><h2 class="wh">Postcards</h2><p class="wbank" id="albCount"></p><div class="agrid" id="albGrid"></div><div class="mrow arow"><button class="go sm" id="albIntro">▶ The story</button><button class="go sm hide" id="albEnd">▶ The ending</button></div><button class="go" id="albDone">Done</button></div></div>
 <div class="ov hide" id="settings"><div class="card" style="max-width:340px;padding:24px 20px"><h2 style="margin:0 0 20px;font-size:22px">⚙️ Settings</h2>
 <div class="srow"><label>Sound effects</label><button class="tog" id="settSfx" role="switch" aria-checked="true" aria-label="Sound effects toggle"></button></div>
@@ -321,7 +322,9 @@ function endRun(){const nb=score>best;if(nb){best=score;try{localStorage.setItem
  $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').textContent='+'+pickles+(pickles===1?' pickle':' pickles')+' · '+tot+' saved';
  const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<10&&!famEnd;catSmug=smug;$('ovA').classList.toggle('hide',!smug);if(smug){const cm=score===0?'Not a single jar.':score<3?'My nap was more impressive.':score<6?'Not impressed.':score<8?'Could be worse. Marginally.':'Bold of you to call that flying.';try{$('catMsg').textContent=cm}catch(e){}drawCatCard()}
  const m=score>=50?'Legend':score>=30?'Top dog':score>=20?'Snort star':score>=10?'Good pup':'';$('ovM').textContent=m;$('ovM').classList.toggle('hide',!m);
- lbAfterRun(nb);$('shareBtn').classList.toggle('hide',!(score>0&&(IS_NATIVE||navigator.share)));$('over').classList.remove('hide');syncBanner()}
+ lbAfterRun(nb);$('shareBtn').classList.toggle('hide',!(score>0&&(IS_NATIVE||navigator.share)));
+ /* the first time Pickle gets the toy home, the ending comic plays before the game-over card */
+ if(endingDue){endingDue=false;openComic('ending',()=>{$('over').classList.remove('hide');syncBanner()})}else{$('over').classList.remove('hide');syncBanner()}}
 function revive(){continued=true;state='resume';hp=1;hurtT=2;power=0;P.y=P.ry=GH*.42;P.vy=0;P.rot=0;P.rotV=0;flash=.6;
  jars=jars.filter(j=>j.x>P.x+240);gulls=gulls.filter(g=>g.x>P.x+240);pks=pks.filter(p=>p.x>P.x+60);txt('Keep going!',LW/2,GH*.28,'#ffe27a',34)}
 function showHow(){A();$('menu').classList.add('hide');$('howto').classList.remove('hide');drawIcons()}
@@ -1240,7 +1243,7 @@ function draw(){
 function frame(ts){
  const dt=last?Math.min(.033,(ts-last)/1000):0;last=ts;t+=dt;
  if(state==='play')update(dt);
- step(dt);ambTick(dt);draw();if(famCardOn&&!$('over').classList.contains('hide'))drawFamilyCard();if(catSmug&&!$('ovA').classList.contains('hide'))drawCatCard();if(state==='menu')drawMenuPug();if(wardOpen)drawWardPug(dt);requestAnimationFrame(frame);
+ step(dt);ambTick(dt);draw();if(famCardOn&&!$('over').classList.contains('hide'))drawFamilyCard();if(catSmug&&!$('ovA').classList.contains('hide'))drawCatCard();if(state==='menu')drawMenuPug();if(wardOpen)drawWardPug(dt);if(comicOpen)drawComic();requestAnimationFrame(frame);
 }
 
 /* ---------- leaderboard (works when deployed with /api/scores; hides itself elsewhere) ---------- */
@@ -1313,7 +1316,7 @@ async function fullAd(show,closeEvents){let done,off=[];const closed=new Promise
  if(ac)ac.suspend();let ok=true;try{await show();await closed}catch(e){ok=false}
  for(const h of off){try{(await h).remove()}catch(e){}}
  if(ac)ac.resume();lastFullAd=Date.now();return ok}
-async function syncBanner(){if(!ads)return;const want=!noAds&&(state==='menu'||(state==='dead'&&!$('over').classList.contains('hide')));if(want===bannerUp)return;bannerUp=want;setAdH();
+async function syncBanner(){if(!ads)return;const want=!noAds&&!comicOpen&&(state==='menu'||(state==='dead'&&!$('over').classList.contains('hide')));if(want===bannerUp)return;bannerUp=want;setAdH();
  try{if(!want)await ads.hideBanner();else if(bannerMade)await ads.resumeBanner();else{bannerMade=true;await ads.showBanner({adId:UNIT.banner,adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:ADS.test})}}catch(e){}}
 function showCont(){$('contS').textContent=score;$('cont').classList.remove('hide');const b=$('contBar');b.style.transition='none';b.style.transform='scaleX(1)';void b.offsetWidth;b.style.transition='transform 5s linear';b.style.transform='scaleX(0)';contT=setTimeout(declineCont,5000)}
 function declineCont(){clearTimeout(contT);if($('cont').classList.contains('hide'))return;$('cont').classList.add('hide');endRun()}
@@ -1328,12 +1331,12 @@ adsBoot();iapBoot();
 
 /* ---------- input ---------- */
 stage.addEventListener('pointerdown',e=>{if(e.target!==cv)return;e.preventDefault();A();flap()});
-addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter')lbSave();return}if(!['Space','ArrowUp','KeyW','Enter'].includes(e.code))return;e.preventDefault();if(e.repeat||!$('cont').classList.contains('hide')||!$('ward').classList.contains('hide')||albOpen)return;A();
- if(state==='menu')play();else if(state==='dead'){if(!$('over').classList.contains('hide'))again()}else flap()});
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter')lbSave();return}if(!['Space','ArrowUp','KeyW','Enter'].includes(e.code))return;e.preventDefault();if(comicOpen){if(!e.repeat)comicNext();return}if(e.repeat||!$('cont').classList.contains('hide')||!$('ward').classList.contains('hide')||albOpen)return;A();
+ if(state==='menu')playFromMenu();else if(state==='dead'){if(!$('over').classList.contains('hide'))again()}else flap()});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 /* leaving the app mid-run freezes Pickle in place; a tap carries on */
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play'){state='resume';P.ry=clamp(P.y,60,GROUND-90)}});
-$('start').addEventListener('click',play);$('go2').addEventListener('click',play);$('save').addEventListener('click',lbSave);$('howBtn').addEventListener('click',showHow);lbLoad();$('again').addEventListener('click',again);
+$('start').addEventListener('click',()=>playFromMenu());$('go2').addEventListener('click',()=>playFromMenu());$('save').addEventListener('click',lbSave);$('howBtn').addEventListener('click',showHow);lbLoad();$('again').addEventListener('click',again);
 $('contYes').addEventListener('click',acceptCont);$('contNo').addEventListener('click',declineCont);
 $('muM').addEventListener('click',()=>setMusic(!musicOn));$('muS').addEventListener('click',()=>setSfx(!sfxOn));setMusic(musicOn);setSfx(sfxOn);
 function shareCard(){const c=document.createElement('canvas');c.width=1080;c.height=1350;const k=c.getContext('2d'),SH=810;
@@ -1390,7 +1393,41 @@ function renderAlbum(){const g=$('albGrid');g.textContent='';$('albCount').textC
  let home=false;try{home=localStorage.getItem('pickleHome')==='1'}catch(e){}$('albEnd').classList.toggle('hide',!home)}
 function openAlbum(){albOpen=true;$('album').classList.remove('hide');$('menu').classList.add('hide');renderAlbum();$('albGrid').scrollTop=0;syncBanner()}
 function closeAlbum(){albOpen=false;$('album').classList.add('hide');if(state==='menu')$('menu').classList.remove('hide');syncBanner()}
-$('albBtn').addEventListener('click',openAlbum);$('albDone').addEventListener('click',closeAlbum);
+$('albBtn').addEventListener('click',openAlbum);
+/* ---------- comics: only before the first game, after the first trip home, or from the album; never during a run ---------- */
+let comicOpen=false,comicName='intro',comicI=0,comicAfter=null;const comicShots={};
+function cdraw(k,fn){const o=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,640,480);k.setTransform(2,0,0,2,0,0);try{fn()}finally{ctx=o}}
+function cbg(z){if(!comicShots[z])comicShots[z]=sceneShot(z,640,480);ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(comicShots[z],0,0);ctx.setTransform(2,0,0,2,0,0)}
+function cpug(x,y,s,rot,toyOn){ctx.save();ctx.translate(x,y);ctx.scale(s,s);drawPickle(0,0,rot,t%.55,false,false);if(toyOn)drawToy(30,13,.75,.15);ctx.restore()}
+function cgull(x,y,s,toyOn){ctx.save();ctx.translate(x,y);ctx.scale(-s,s);drawGull({x:0,y:0,ph:0,pg:false});ctx.restore();if(toyOn)drawToy(x+25*s,y+4*s+Math.sin(t*3)*6*s,.8*s,.35)}
+function chearts(x,y){for(let i=0;i<3;i++){const a=(t*.6+i/3)%1;ctx.globalAlpha=1-a;heartPath(ctx,x+(i-1)*28+Math.sin(t*2+i)*5,y-a*36,.75);ctx.fillStyle='#ff5fa2';ctx.fill()}ctx.globalAlpha=1}
+function cHome(){const g=ctx.createLinearGradient(0,0,0,240);g.addColorStop(0,'#ff8f6b');g.addColorStop(.55,'#ffc98a');g.addColorStop(1,'#ffe3a8');ctx.fillStyle=g;ctx.fillRect(0,0,320,240);circ(272,58,20,'rgba(255,240,176,.9)');
+ ctx.fillStyle='#7cb85a';ctx.fillRect(0,212,320,28);ctx.fillStyle='#d9c2a4';ctx.fillRect(44,72,232,142);ctx.fillStyle='#8a4b3a';ctx.beginPath();ctx.moveTo(30,76);ctx.lineTo(160,24);ctx.lineTo(290,76);ctx.fill();
+ for(const x of [82,238]){ctx.fillStyle='#ffe08a';rr(x-17,98,34,30,3);ctx.fill();ctx.fillStyle='#b58e6a';ctx.fillRect(x-1,98,2,30);ctx.fillRect(x-17,112,34,2)}
+ circ(160,168,48,'rgba(255,230,150,.35)');ctx.fillStyle='#ffe7a3';rr(132,118,56,96,4);ctx.fill();ctx.fillStyle='#e3cfa9';ctx.beginPath();ctx.moveTo(132,214);ctx.lineTo(188,214);ctx.lineTo(214,240);ctx.lineTo(106,240);ctx.fill();
+ /* the family: simple silhouettes in the lit doorway, waving; no faces */
+ const S='#5b4535',wv=Math.sin(t*7)*.45;ctx.fillStyle=S;circ(150,134,8,S);rr(141,143,18,52,7);ctx.fill();circ(175,156,6.5,S);rr(168,163,14,32,6);ctx.fill();
+ ctx.strokeStyle=S;ctx.lineCap='round';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(144,150);ctx.lineTo(144-12*Math.cos(1.1+wv),150-16*Math.sin(1.1+wv));ctx.stroke();ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(180,170);ctx.lineTo(180+10*Math.cos(1.1-wv),170-13*Math.sin(1.1-wv));ctx.stroke();
+ cpug(92,208,.8,0,true);chearts(92,178);drawCat(270,236,.8,'lick')}
+const COMICS={intro:[
+ {s:'A perfect day at the beach…',d:k=>cdraw(k,()=>{cbg(0);ctx.save();ctx.translate(160,216);ctx.scale(1,.42);for(let i=0;i<6;i++)for(let j=0;j<4;j++){ctx.fillStyle=(i+j)%2?'#fff':'#e5484d';ctx.fillRect(-72+i*24,-48+j*24,24,24)}ctx.restore();cpug(128,194,.95,Math.sin(t*2)*.04,false);drawToy(206,206+Math.sin(t*4)*1.5,1.3,-.15)})},
+ {s:'SQUAWK! The squeaky pickle!',d:k=>cdraw(k,()=>{cbg(0);for(let i=0;i<4;i++){const a=(t*.7+i/4)%1;ctx.globalAlpha=1-a;ell(120+i*30,90+a*90,4,1.6,'#fff',a*6+i);ctx.globalAlpha=1}cgull(176+Math.sin(t*1.3)*16,76+Math.cos(t*1.3)*6,2.6,true);cpug(70,202,.8,-.35,false)})},
+ {s:'One mighty snort…',d:k=>cdraw(k,()=>{cbg(0);for(let i=0;i<7;i++){const a=(t*1.4+i/7)%1;circ(118-i*9-a*30,186+i*4+a*16,5+a*9,`rgba(255,255,255,${.85*(1-a)})`)}
+  ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=2;ctx.lineCap='round';for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(96-i*6,96+i*22);ctx.lineTo(70-i*6,104+i*22);ctx.stroke()}cpug(160,128+Math.sin(t*6)*5,1.3,-.35,false)})},
+ {s:'Get it back!',d:k=>cdraw(k,()=>{cbg(zoneIndex('harbour'));cgull(262,48+Math.sin(t*2)*3,1,true);cpug(92,132+Math.sin(t*5)*4,1,-.15,false)})}],
+ ending:[
+ {s:'Got it back!',d:k=>cdraw(k,()=>{cbg(zoneIndex('downs'));cpug(160,122+Math.sin(t*5)*4,1.25,Math.sin(t*4)*.08,true);chearts(160,86)})},
+ {s:'Home at last. The cat is not impressed.',d:k=>cdraw(k,cHome)}]};
+function showPanel(){$('comicT').textContent=COMICS[comicName][comicI].s;if(comicI>0)sfx.pick();if(comicName==='ending'&&comicI===COMICS.ending.length-1)sfx.cheer()}
+function drawComic(){COMICS[comicName][comicI].d($('comicC').getContext('2d'))}
+function openComic(name,after){comicOpen=true;comicName=name;comicI=0;comicAfter=after;for(const id of ['menu','album','howto','over'])$(id).classList.add('hide');$('comic').classList.remove('hide');showPanel();drawComic();syncBanner()}
+function closeComic(skipped){if(!comicOpen)return;comicOpen=false;$('comic').classList.add('hide');const a=comicAfter;comicAfter=null;if(a)a(skipped);syncBanner()}
+function comicNext(){if(!comicOpen)return;if(++comicI>=COMICS[comicName].length)closeComic(false);else showPanel()}
+/* the opening comic plays once, the first time Play is tapped; after that Play goes straight to the game */
+function playFromMenu(){let seen=false;try{seen=localStorage.getItem('pickleIntro')==='1'}catch(e){}if(seen){play();return}try{localStorage.setItem('pickleIntro','1')}catch(e){}A();openComic('intro',sk=>{play();if(!sk)flap()})}
+$('comic').addEventListener('click',()=>{A();comicNext()});$('comicSkip').addEventListener('click',e=>{e.stopPropagation();closeComic(true)});
+$('albIntro').addEventListener('click',()=>openComic('intro',()=>$('album').classList.remove('hide')));$('albEnd').addEventListener('click',()=>openComic('ending',()=>$('album').classList.remove('hide')));
+$('albDone').addEventListener('click',closeAlbum);
 
 function closeSett(){$('settings').classList.add('hide');if(state==='menu')$('menu').classList.remove('hide')}
 $('settBtn').addEventListener('click',openSett);
