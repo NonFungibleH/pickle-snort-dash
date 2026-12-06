@@ -174,18 +174,29 @@ let W=400,H=600,K=1,dpr=1,LW=400;
 let state='menu',t=0,last=0,muted=false,ac=null;
 let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,cat=null,catCd=6,hp=3,hurtT=0,power=0;
 let best=0,lastRunMs=0,famCardOn=false,catSmug=false,continued=false;const zAt=[];
-const SHOP={hat:[{id:'party',n:'Party hat',p:25},{id:'bobble',n:'Bobble hat',p:50},{id:'sailor',n:'Sailor cap',p:75},{id:'pirate',n:'Pirate hat',p:120},{id:'beanie',n:'Gherkin beanie',p:180},{id:'crown',n:'Crown',medal:30}],
- collar:[{id:'pink',n:'Pink',p:0},{id:'blue',n:'Blue',p:15},{id:'green',n:'Green',p:15},{id:'gold',n:'Gold',p:60},{id:'tartan',n:'Tartan',p:100}],
- trail:[{id:'bubbles',n:'Bubbles',p:80},{id:'hearts',n:'Hearts',p:150},{id:'rainbow',n:'Rainbow',p:300},{id:'goldspark',n:'Gold sparkle',medal:50}]};
-const WEAR0={hat:null,collar:'pink',trail:null};let W8={bank:0,owned:new Set(['pink']),wear:{...WEAR0}};
+const G=(k,n,d)=>({k,n,d});
+const SHOP={hat:[{id:'party',n:'Party hat',p:25},{id:'bobble',n:'Bobble hat',p:50},{id:'beret',n:'Beret',p:60},{id:'sailor',n:'Sailor cap',p:75},{id:'flowers',n:'Flower crown',p:90},{id:'cowboy',n:'Cowboy hat',p:110},{id:'pirate',n:'Pirate hat',p:120},{id:'chef',n:"Chef's hat",p:140},{id:'tophat',n:'Top hat',p:160},{id:'beanie',n:'Gherkin beanie',p:180},{id:'viking',n:'Viking helmet',p:220},{id:'wizard',n:'Wizard hat',p:260},
+  {id:'crown',n:'Crown',goal:G('score',30,'Score 30')},{id:'explorer',n:'Explorer hat',goal:G('score',35,'Head off on the trip')},{id:'propeller',n:'Propeller cap',goal:G('runPk',10,'10 pickles in a run')}],
+ specs:[{id:'round',n:'Round specs',p:30},{id:'heartshades',n:'Heart shades',p:60},{id:'starshades',n:'Star shades',p:80},{id:'aviators',n:'Aviators',p:100},{id:'threed',n:'3D specs',p:120},{id:'monocle',n:'Monocle',p:150},{id:'goggles',n:'Flying goggles',goal:G('runTreat',3,'3 treats in a run')}],
+ outfit:[{id:'jumper',n:'Striped jumper',p:80},{id:'raincoat',n:'Raincoat',p:120},{id:'hivis',n:'Hi-vis vest',p:140},{id:'lifejacket',n:'Life jacket',p:160},{id:'tutu',n:'Tutu',p:180},
+  {id:'cape',n:'Superhero cape',goal:G('score',105,'Make it back home')},{id:'robe',n:'Royal robe',goal:G('score',140,'Go all the way round')},{id:'dino',n:'Dino onesie',goal:G('games',100,'Play 100 games')},{id:'gherkin',n:'Gherkin onesie',goal:G('earned',1000,'Collect 1000 pickles')}],
+ collar:[{id:'pink',n:'Pink',p:0},{id:'blue',n:'Blue',p:15},{id:'green',n:'Green',p:15},{id:'gold',n:'Gold',p:60},{id:'bowtie',n:'Bow tie',p:70},{id:'bandana',n:'Red bandana',p:90},{id:'tartan',n:'Tartan',p:100},{id:'spotty',n:'Spotty bandana',goal:G('games',25,'Play 25 games')}],
+ trail:[{id:'bubbles',n:'Bubbles',p:80},{id:'hearts',n:'Hearts',p:150},{id:'notes',n:'Music notes',p:180},{id:'flakes',n:'Snowflakes',p:200},{id:'confetti',n:'Confetti',p:220},{id:'rainbow',n:'Rainbow',p:300},{id:'goldspark',n:'Gold sparkle',goal:G('score',50,'Score 50')},{id:'stars',n:'Shooting stars',goal:G('score',75,'Score 75')}]};
+const WEAR0={hat:null,specs:null,outfit:null,collar:'pink',trail:null};let W8={bank:0,owned:new Set(['pink']),wear:{...WEAR0}};
 const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 function loadWard(){let b=0;try{b=parseInt(localStorage.getItem('pickleBank'))||0}catch(e){}let o=jget('pickleOwned',[]),w=jget('pickleWear',{});if(!Array.isArray(o))o=[];if(!w||typeof w!=='object'||Array.isArray(w))w={};
- W8={bank:Math.max(0,b),owned:new Set(['pink',...o.filter(x=>typeof x==='string')]),wear:{hat:typeof w.hat==='string'?w.hat:null,collar:typeof w.collar==='string'?w.collar:'pink',trail:typeof w.trail==='string'?w.trail:null}}}
+ W8={bank:Math.max(0,b),owned:new Set(['pink',...o.filter(x=>typeof x==='string')]),wear:{hat:typeof w.hat==='string'?w.hat:null,specs:typeof w.specs==='string'?w.specs:null,outfit:typeof w.outfit==='string'?w.outfit:null,collar:typeof w.collar==='string'?w.collar:'pink',trail:typeof w.trail==='string'?w.trail:null}}}
 function saveWard(){try{localStorage.setItem('pickleBank',String(W8.bank));localStorage.setItem('pickleOwned',JSON.stringify([...W8.owned]));localStorage.setItem('pickleWear',JSON.stringify(W8.wear))}catch(e){}}
 function bankRun(n){W8.bank+=Math.max(0,n|0);saveWard();return W8.bank}
-function medalUnlocks(s){const out=[];for(const c in SHOP)for(const it of SHOP[c])if(it.medal&&s>=it.medal&&!W8.owned.has(it.id)){W8.owned.add(it.id);out.push(it.n)}if(out.length)saveWard();return out}
+let ST={top:0,earned:0,runPk:0,runTreat:0},runTreats=0;
+function loadStats(){const s=jget('pickleStats',{}),num=v=>Math.max(0,parseInt(v)||0);let b=0;try{b=Math.max(num(localStorage.getItem('pickleBest1Hit')),num(localStorage.getItem('pickleFlapBestEasy')))}catch(e){}
+ const o=s&&typeof s==='object'?s:{};ST={top:Math.max(num(o.top),b),earned:num(o.earned),runPk:num(o.runPk),runTreat:num(o.runTreat)};saveStats()}
+function saveStats(){try{localStorage.setItem('pickleStats',JSON.stringify(ST))}catch(e){}}
+function goalHave(g){let games=0;try{games=+localStorage.getItem('pickleGames')||0}catch(e){}return g.k==='games'?games:g.k==='earned'?ST.earned:g.k==='runPk'?ST.runPk:g.k==='runTreat'?ST.runTreat:ST.top}
+function goalProgress(it){const n=it.goal.n;return{have:Math.min(n,goalHave(it.goal)),n}}
+function goalUnlocks(){const out=[];for(const c in SHOP)for(const it of SHOP[c])if(it.goal&&!W8.owned.has(it.id)&&goalHave(it.goal)>=it.goal.n){W8.owned.add(it.id);out.push(it.n)}if(out.length)saveWard();return out}
 const shopItem=(c,id)=>(SHOP[c]||[]).find(i=>i.id===id);
-function buy(c,id){const it=shopItem(c,id);if(!it)return'locked';if(W8.owned.has(id))return'owned';if(it.medal)return'locked';if(W8.bank<it.p)return'poor';W8.bank-=it.p;W8.owned.add(id);W8.wear[c]=id;saveWard();return'bought'}
+function buy(c,id){const it=shopItem(c,id);if(!it)return'locked';if(W8.owned.has(id))return'owned';if(it.goal)return'locked';if(W8.bank<it.p)return'poor';W8.bank-=it.p;W8.owned.add(id);W8.wear[c]=id;saveWard();return'bought'}
 function wear(c,id){if(!shopItem(c,id)||!W8.owned.has(id))return;W8.wear[c]=c!=='collar'&&W8.wear[c]===id?null:id;saveWard()}
 let wearPeek=null;
 function wearing(c){if(wearPeek&&wearPeek[0]===c)return wearPeek[1];const id=W8.wear[c];return id&&W8.owned.has(id)&&shopItem(c,id)?id:(c==='collar'?'pink':null)}
@@ -205,7 +216,7 @@ function resize(){const r=stage.getBoundingClientRect();dpr=Math.min(window.devi
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 const hash=i=>{const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v)};
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mod=(a,b)=>((a%b)+b)%b;
-function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];zone=0;prevZone=0;zBlend=1;cat=null;catCd=10+(Math.random()*8|0);hp=MODES[mode].hearts;hurtT=0;power=0;score=0;pickles=0;wheeze=0;speed=165;continued=false;zAt[0]=scrollX;shake=0;flash=0;deadT=0}
+function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];zone=0;prevZone=0;zBlend=1;cat=null;catCd=10+(Math.random()*8|0);hp=MODES[mode].hearts;hurtT=0;power=0;runTreats=0;score=0;pickles=0;wheeze=0;speed=165;continued=false;zAt[0]=scrollX;shake=0;flash=0;deadT=0}
 reset();
 
 /* ---------- sound ---------- */
@@ -286,7 +297,7 @@ function die(){if(state!=='play')return;cat=null;power=0;lastRunMs=performance.n
  setTimeout(()=>{if(state!=='dead')return;if(ads&&rewardReady&&!continued&&score>=3)showCont();else endRun()},800)}
 function endRun(){const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),String(best))}catch(e){}try{const gc=(parseInt(localStorage.getItem('pickleGc')||0)+1);localStorage.setItem('pickleGc',gc);if(gc===3||gc===10||gc===25)requestReview()}catch(e){}}
  try{localStorage.setItem('pickleGames',String((+localStorage.getItem('pickleGames')||0)+1))}catch(e){}
-  const tot=bankRun(pickles),un=medalUnlocks(score);updIap();$('ovIapMsg').textContent='';$('ovU').textContent=un.map(n=>n+' unlocked!').join(' ');$('ovU').classList.toggle('hide',!un.length);updBank();
+  const tot=bankRun(pickles);ST.top=Math.max(ST.top,score);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();const un=goalUnlocks();updIap();$('ovIapMsg').textContent='';$('ovU').textContent=un.length===1?un[0]+' unlocked!':un.length===2?un[0]+' and '+un[1]+' unlocked!':un.length+' new looks unlocked!';$('ovU').classList.toggle('hide',!un.length);updBank();
  $('ovT').textContent=nb&&score>0?'New best!':['Bonk!','Splat!','Oof!','Snrrk!'][Math.random()*4|0];
  $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').textContent='+'+pickles+(pickles===1?' pickle':' pickles')+' · '+tot+' saved';
  const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<10&&!famEnd;catSmug=smug;$('ovA').classList.toggle('hide',!smug);if(smug){const cm=score===0?'Not a single jar.':score<3?'My nap was more impressive.':score<6?'Not impressed.':score<8?'Could be worse. Marginally.':'Bold of you to call that flying.';try{$('catMsg').textContent=cm}catch(e){}drawCatCard()}
@@ -329,7 +340,7 @@ function update(dt){
  if(hurtT<=0&&power<=0)for(const j of jars){if(hitJar(j,cx,cy,r)){if(hurt())return;break}}
  if(hurtT<=0&&power<=0)for(const g of gulls){if(Math.hypot(g.x-cx,g.y+Math.sin(t*3+g.ph)*6-cy)<19){txt('SQUAWK!',g.x,g.y-24,'#fff',26);if(hurt())return;break}}
  if(P.y+20>=GROUND){P.y=GROUND-20;if(hurtT<=0&&power<=0&&hurt())return;P.vy=-430}
- pks=pks.filter(p=>{if(!(p.rise&&p.heart)&&Math.hypot(p.x-cx,p.y-cy)<30){if(p.heart){if(hp<MODES[mode].hearts){hp++;txt('+1 life',p.x,p.y-20,'#ff8fb8',24)}else{pickles+=3;txt('+3',p.x,p.y-20,'#ffd23f',24)}sfx.pick();return false}if(p.treat){power=5;wheeze=0;txt('Treat power!',p.x,p.y-20,'#ffd23f',26);sfx.zone()}else{pickles++;wheeze=Math.max(0,wheeze-30);txt('+1',p.x,p.y-20,'#c8f59a',22)}sfx.pick();for(let i=0;i<7;i++)parts.push({x:p.x,y:p.y,vx:rnd(-100,100),vy:rnd(-130,40),g:350,life:.45,max:.45,r:rnd(2,4),c:'150,225,100'});return false}return p.x>-40});
+ pks=pks.filter(p=>{if(!(p.rise&&p.heart)&&Math.hypot(p.x-cx,p.y-cy)<30){if(p.heart){if(hp<MODES[mode].hearts){hp++;txt('+1 life',p.x,p.y-20,'#ff8fb8',24)}else{pickles+=3;txt('+3',p.x,p.y-20,'#ffd23f',24)}sfx.pick();return false}if(p.treat){runTreats++;power=5;wheeze=0;txt('Treat power!',p.x,p.y-20,'#ffd23f',26);sfx.zone()}else{pickles++;wheeze=Math.max(0,wheeze-30);txt('+1',p.x,p.y-20,'#c8f59a',22)}sfx.pick();for(let i=0;i<7;i++)parts.push({x:p.x,y:p.y,vx:rnd(-100,100),vy:rnd(-130,40),g:350,life:.45,max:.45,r:rnd(2,4),c:'150,225,100'});return false}return p.x>-40});
  if(wheeze>70&&Math.random()<dt*10)parts.push({x:P.x+10,y:P.y-26,vx:rnd(-60,20),vy:-rnd(60,120),g:500,life:.6,max:.6,r:3,c:'120,195,255'});
 }
 function step(dt){
@@ -1046,9 +1057,9 @@ function wardIcon(cv2,c,id){const k=cv2.getContext('2d'),old=ctx;ctx=k;k.setTran
  else if(c==='hat'){k.setTransform(2,0,0,2,0,0);drawPickle(36,48,0,1,false,false)}else{k.setTransform(2.6,0,0,2.6,0,0);drawPickle(26,14,0,1,false,false)}
  wearPeek=null;ctx=old}
 function renderWard(tab){wardTab=tab;$('wardBank').textContent='🥒 '+W8.bank+' saved';for(const b of document.querySelectorAll('#wardTabs button')){const on=b.dataset.c===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
- const g=$('wardGrid');g.textContent='';for(const it of SHOP[tab]){const own=W8.owned.has(it.id),on=wearing(tab)===it.id,b=document.createElement('button');b.className='wtile'+(on?' on':own?' own':it.medal?' lock':W8.bank<it.p?' poor':'');b.dataset.id=it.id;
+ const g=$('wardGrid');g.textContent='';for(const it of SHOP[tab]){const own=W8.owned.has(it.id),on=wearing(tab)===it.id,b=document.createElement('button');b.className='wtile'+(on?' on':own?' own':it.goal?' lock':W8.bank<it.p?' poor':'');b.dataset.id=it.id;
   const cv2=document.createElement('canvas');cv2.width=144;cv2.height=108;const n=document.createElement('span');n.className='wn';n.textContent=it.n;const pr=document.createElement('span');pr.className='wp';
-  pr.textContent=on?'On':own?'Wear':it.medal?'🔒 Score '+it.medal:'🥒 '+it.p;b.setAttribute('aria-label',it.n+', '+pr.textContent);b.append(cv2,n,pr);g.append(b);wardIcon(cv2,tab,it.id)}}
+  pr.textContent=on?'On':own?'Wear':it.goal?'🔒 '+it.goal.d:'🥒 '+it.p;b.setAttribute('aria-label',it.n+', '+pr.textContent);b.append(cv2,n,pr);g.append(b);wardIcon(cv2,tab,it.id)}}
 function wardTap(id){const own=W8.owned.has(id);if(own){wear(wardTab,id);sfx.pick();haptic(12);renderWard(wardTab);return}
  const r=buy(wardTab,id);if(r==='bought'){sfx.pick();haptic(15);renderWard(wardTab);return}
  const b=document.querySelector('.wtile[data-id="'+id+'"]');if(b){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}haptic(30)}
@@ -1065,7 +1076,7 @@ let _rState='';
 $('resetBest').addEventListener('click',()=>{if(_rState==='pending'){try{localStorage.removeItem('pickleBest1Hit');localStorage.removeItem('pickleFlapBestEasy')}catch(e){}best=0;$('best1').textContent='';$('resetMsg').textContent='Done — fresh start! 🐾';_rState='';$('resetBest').textContent='Reset best score';setTimeout(()=>{$('resetMsg').textContent=''},2500)}else{_rState='pending';$('resetBest').textContent='Tap again to confirm';$('resetMsg').textContent='This clears your high score permanently.';setTimeout(()=>{if(_rState==='pending'){_rState='';$('resetBest').textContent='Reset best score';$('resetMsg').textContent=''}},3000)}});
 function setMode(m){mode=m;try{localStorage.setItem('pickleMode',m)}catch(e){}for(const b of document.querySelectorAll('#modes button')){const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}loadBest();$('best1').textContent=best>0?`Best: ${best}`:'';lbTop=[];lbLoad()}
 for(const b of document.querySelectorAll('#modes button'))b.addEventListener('click',()=>setMode(b.dataset.m));
-loadWard();updBank();setMode(mode);
+loadWard();loadStats();goalUnlocks();updBank();setMode(mode);
 requestAnimationFrame(frame);
 }
 </script>
