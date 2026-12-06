@@ -115,10 +115,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .srow.hide{display:none}.mrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 #ward{padding-top:72px}#ward .card{max-height:calc(100dvh - 96px - var(--ad-h))}.wcard{display:flex;flex-direction:column;max-width:380px;padding:16px 14px 14px;overflow:hidden!important}.wcard .wh{font-size:30px;margin:0}
 #wardPug{width:150px;height:100px;margin:0 auto;display:block;flex:none}.wbank{margin:0 0 8px;font-weight:800}
-.wtabs{background:#22381a;align-self:center;flex:none}.wtabs button.on{background:var(--p)}
+.wtabs{background:#22381a;align-self:center;flex:none;max-width:100%}.wtabs button{padding:10px clamp(6px,2.2vw,14px);font-size:clamp(13px,3.9vw,15px)}.wtabs button.on{background:var(--p)}
 .wgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:start;gap:8px;margin:10px 0 12px;overflow:auto;min-height:0;flex:1 1 auto;padding:2px}
 .wtile{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:6px 4px 8px;border-radius:14px;background:#fff;border:2px solid #e6dcc6;color:#22381a;font:800 14px Nunito,sans-serif}
-#wardPug,.wtile canvas{position:static;inset:auto;touch-action:auto;pointer-events:none}.wtile canvas{width:72px;height:54px}.wtile .wp{font-size:13px;color:var(--g)}.wtile.on{border-color:var(--p);background:#fff0f3}.wtile.on .wp{color:var(--p)}
+#wardPug,.wtile canvas{position:static;inset:auto;touch-action:auto;pointer-events:none}.wtile canvas{width:72px;height:54px}.wtile .wp{font-size:13px;color:var(--g);text-align:center;overflow-wrap:anywhere}.wtile.on{border-color:var(--p);background:#fff0f3}.wtile.on .wp{color:var(--p)}
 .wtile.poor,.wtile.lock{opacity:.55}.wtile.shake{animation:wsh .35s}@keyframes wsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #wardDone{flex:none;align-self:center;padding:10px 48px;min-height:50px}
 @media (max-height:700px){#wardPug{width:105px;height:70px}.wcard .wh{font-size:26px}}#best1:not(:empty)+#menuBank:not(:empty)::before{content:'  ·  ';white-space:pre}
@@ -151,7 +151,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="lbw hide" id="lbForm"><p class="small" style="margin:0 0 8px">Put your initials on the board</p><div class="ini"><input id="ini" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your name (up to 6 letters)"><button class="go sm" id="save">Save</button></div><p class="small" id="lbMsg" style="margin:0 0 10px" aria-live="polite"></p></div><ol class="lb hide" id="lbOver"></ol></div></div>
 <div class="ov hide" id="cont"><div class="card"><h2>Keep going?</h2><div class="big" id="contS">0</div><p>Watch a short video and Pickle carries on from here.</p><button class="go" id="contYes">▶ Continue</button><div class="cbar"><i id="contBar"></i></div><button class="linkbtn" id="contNo">No thanks</button></div></div>
 <div class="ov hide" id="ward"><div class="card wcard"><h2 class="wh">Wardrobe</h2><canvas id="wardPug" width="360" height="240"></canvas><p class="wbank" id="wardBank">🥒 0 saved</p>
-<div class="modes wtabs" id="wardTabs"><button data-c="hat">Hats</button><button data-c="collar">Collars</button><button data-c="trail">Trails</button></div>
+<div class="modes wtabs" id="wardTabs"><button data-c="hat">Hats</button><button data-c="specs">Specs</button><button data-c="outfit">Outfits</button><button data-c="collar">Collars</button><button data-c="trail">Trails</button></div>
 <div class="wgrid" id="wardGrid"></div><button class="go" id="wardDone">Done</button></div></div>
 <div class="ov hide" id="settings"><div class="card" style="max-width:340px;padding:24px 20px"><h2 style="margin:0 0 20px;font-size:22px">⚙️ Settings</h2>
 <div class="srow"><label>Sound effects</label><button class="tog" id="settSfx" role="switch" aria-checked="true" aria-label="Sound effects toggle"></button></div>
@@ -1096,12 +1096,12 @@ function drawWardPug(dt){const c=$('wardPug'),k=c.getContext('2d'),old=ctx;ctx=k
  drawPickle(92,52+Math.sin(t*5)*2.5,Math.sin(t*5)*.06,t%.55,false,false);ctx=old}
 function wardIcon(cv2,c,id){const k=cv2.getContext('2d'),old=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,144,108);wearPeek=[c,id];
  if(c==='trail'){k.setTransform(2,0,0,2,0,0);const ps=trailParts(id,60,30);for(const p of ps){p.x+=p.vx*.18-6;p.y+=p.vy*.18;p.life=.55}for(const p of ps)partShape(p);wearPeek=null;k.setTransform(1.4,0,0,1.4,0,0);drawPickle(70,44,0,1,false,false)}
- else if(c==='hat'){k.setTransform(2,0,0,2,0,0);drawPickle(36,48,0,1,false,false)}else{k.setTransform(2.6,0,0,2.6,0,0);drawPickle(26,14,0,1,false,false)}
+ else if(c==='hat'){k.setTransform(2,0,0,2,0,0);drawPickle(36,48,0,1,false,false)}else if(c==='outfit'){k.setTransform(1.15,0,0,1.15,0,0);drawPickle(60,46,0,1,false,false)}else{k.setTransform(2.6,0,0,2.6,0,0);drawPickle(26,14,0,1,false,false)}
  wearPeek=null;ctx=old}
 function renderWard(tab){wardTab=tab;$('wardBank').textContent='🥒 '+W8.bank+' saved';for(const b of document.querySelectorAll('#wardTabs button')){const on=b.dataset.c===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
  const g=$('wardGrid');g.textContent='';for(const it of SHOP[tab]){const own=W8.owned.has(it.id),on=wearing(tab)===it.id,b=document.createElement('button');b.className='wtile'+(on?' on':own?' own':it.goal?' lock':W8.bank<it.p?' poor':'');b.dataset.id=it.id;
   const cv2=document.createElement('canvas');cv2.width=144;cv2.height=108;const n=document.createElement('span');n.className='wn';n.textContent=it.n;const pr=document.createElement('span');pr.className='wp';
-  pr.textContent=on?'On':own?'Wear':it.goal?'🔒 '+it.goal.d:'🥒 '+it.p;b.setAttribute('aria-label',it.n+', '+pr.textContent);b.append(cv2,n,pr);g.append(b);wardIcon(cv2,tab,it.id)}}
+  pr.textContent=on?'On':own?'Wear':it.goal?(gp=>'🔒 '+it.goal.d+' · '+gp.have+'/'+gp.n)(goalProgress(it)):'🥒 '+it.p;b.setAttribute('aria-label',it.n+', '+pr.textContent);b.append(cv2,n,pr);g.append(b);wardIcon(cv2,tab,it.id)}}
 function wardTap(id){const own=W8.owned.has(id);if(own){wear(wardTab,id);sfx.pick();haptic(12);renderWard(wardTab);return}
  const r=buy(wardTab,id);if(r==='bought'){sfx.pick();haptic(15);renderWard(wardTab);return}
  const b=document.querySelector('.wtile[data-id="'+id+'"]');if(b){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}haptic(30)}
