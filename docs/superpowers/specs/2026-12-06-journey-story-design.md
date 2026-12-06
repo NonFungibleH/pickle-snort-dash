@@ -76,9 +76,11 @@ There are 37 places in six regions, in this order. In the list below, **✓** me
 **Small British touches:** red phone boxes, post boxes, black cabs, bunting, sheep and a fish-and-chip shop, scattered in the foreground of new scenes wherever they fit.
 
 **Lengths (builder's call, owner to confirm):**
-- the home coast and the home-again places last 4 points each;
-- the trip places last 5 points each;
-- so a run **gets home** (reaches the first home-again place) at 7×4 + 25×5 = **153**, and **goes all the way round** at **173**.
+- the home coast and the home-again places last 5 points each;
+- the trip places last 6 points each;
+- so a run **gets home** (reaches the first home-again place) at 7×5 + 25×6 = **185**, and **goes all the way round** at **210**.
+
+*Changed 2026-12-06 after the owner played it: the first lengths (4 and 5 points, home at 153) moved through the places too fast. Each place now lasts about 7–9 seconds, and places cross-fade over 5 seconds, eased in and out.*
 
 Today those points are 105 and 140. At the old lengths, the 37 places would put home at 210 and the full loop at 245, which almost nobody would reach. Shorter places also mean more variety in each run. After the full loop, the route goes round again as it does today.
 
@@ -90,7 +92,7 @@ Today those points are 105 and 140. At the old lengths, the 37 places would put 
   4. "Get it back!" Tap to fly.
 - **The thief seagull.** At the start of each region it flies across the sky in the background, carrying the toy. It isn't an obstacle and can't touch Pickle. It reminds players there's somewhere to get to.
 - **The ending.** *(Builder's call: every run is a chase.)*
-  - Every run reaches home at score 153 in a normal run. When it does, the seagull drops the toy and Pickle catches it, still flying. A line of text says "Got it!", and the run carries on.
+  - A normal run reaches home at score 185. When it does, the seagull drops the toy and Pickle catches it, still flying. A line of text says "Got it!", and the run carries on.
   - The **first time ever** this happens, the ending comic plays once after that run, before the game-over card. It shows the toy back and home at sunset with the family, while the cat looks unimpressed. It can be skipped.
   - That first time is saved (`pickleHome`), which unlocks the ending in the album so it can be watched again.
   - Every run starts the chase again, with the seagull carrying the toy as it flies over each region. No other saved story state changes the scenery.
@@ -140,8 +142,8 @@ The Remove ads purchase still removes only banners and full-screen ads, so buyer
   - locked tiles that show the goal and progress, for example "Play 100 games · 47/100";
   - a visual check of every item.
 - **Journey goals follow the new route,** worked out from where places start rather than fixed numbers:
-  - explorer hat: "Head off on the trip" (reach the first South West place, score 28);
-  - superhero cape: "Make it back home" (score 153);
+  - explorer hat: "Head off on the trip" (reach the first South West place, score 35);
+  - superhero cape: "Make it back home" (score 185);
   - royal robe: now **"Collect every postcard"**, using a new `cards` goal type.
 
 ## Build order

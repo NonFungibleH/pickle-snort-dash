@@ -39,16 +39,18 @@ The game also runs as a static file with no API; the leaderboard just hides itse
 - **The ginger tabby cat** is an occasional cameo only: pops up big in the bottom-right corner roughly every 25–35 points (first at 10–17) to bat a bone-shaped dog treat into Pickle's path; licks a paw on the game-over card with a dry one-liner if the score is under 10 and it isn't a new best. Never blocks or kills Pickle.
 - **New best:** the game-over card shows Pickle celebrating ("New best! Pickle is unstoppable!") in the cat's place.
 - **No names anywhere:** don't name the cat, the family, or any real places, in the UI or in code comments (scenery functions have generic names like `bgStones`, `bgClockTower`, `bgCliffs`). The scenery is a journey that players should recognise without being told. `ZONES` (37 places, 173 points per loop) is in seven regions, set by each place's `rg`:
-  - **0, the home coast,** 4 points per place: `beach`, `harbour`, `air`, `huts`, `oldpier`, `palace`, `nightpier`;
-  - **1–5, the trip round the country,** 5 points per place:
+  - **0, the home coast,** 5 points per place: `beach`, `harbour`, `air`, `huts`, `oldpier`, `palace`, `nightpier`;
+  - **1–5, the trip round the country,** 6 points per place:
     - 1: `stones`, `crescent`, `arch`, `village`, `isle`;
     - 2: `dragon`, `mountain`, `lakes`, `tower`, `waterfront`;
     - 3: `rockcastle`, `horses`, `bridge`, `loch`, `viaduct`;
     - 4: `columns`, `cranes`, `wall`, `angel`, `abbey`;
     - 5: `spires`, `skyline`, `bascule`, `clocktower`, `cliffs`;
-  - **6, home again,** 4 points per place: `wide`, `fort`, `town`, `regency`, `downs`.
+  - **6, home again,** 5 points per place: `wide`, `fort`, `town`, `regency`, `downs`.
 
-  After the downs it goes back to the morning beach. The trip starts at 28, home is at 153, and the full loop is 173.
+  After the downs it goes back to the morning beach. The trip starts at 35, home is at 185, and the full loop is 210. Each place lasts about 7–9 seconds.
+
+  Places cross-fade over 5 seconds, eased in and out (`layer()`). A landmark should still be at least half in view near the end of its place: start it further right (a larger `lm()` f) or give it a slower parallax.
 
   Ids are fixed and saves will use them, so never rename one; find a place with `zoneIndex(id)`, not by its position.
 
