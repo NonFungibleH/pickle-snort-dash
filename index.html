@@ -368,7 +368,7 @@ function outlined(s,x,y,sz,fill,lw=7){ctx.font=`${sz}px "Lilita One",sans-serif`
 /* ---------- seaside areas: Beach, Harbour, Airfield, The Downs ---------- */
 
 const SKY=[['#6cc4ef','#e3f6ff'],['#6fb8e0','#fde6be'],['#7fb5e2','#ffcfb8'],['#4d3f80','#ff9a62'],['#5fbfe8','#dff4ff'],['#68b6e6','#f2f0dc'],['#7aaedc','#ffe0b8'],['#6ec6f0','#e8f7ff'],['#68bfe8','#f0f4e0'],['#7cc0ea','#fff0d0'],['#8ab4e0','#ffd9b0'],['#14173d','#4a3a78'],
- ['#8d9ad6','#ffd0b0'],['#4fbcef','#e6f8ff'],['#6eaee0','#eaf3f6'],['#78b2de','#f1efe4'],['#2f2d6e','#ff9e78'],['#7fb4dc','#f0f2e2'],['#8ea9c9','#e9edf0'],['#6aa6d8','#eaf1ea'],['#76b6e6','#f4efe2'],['#5cbcec','#e9f8ff'],['#7fb8e6','#fbe6c4'],['#5fb6ea','#dff3ff'],['#6cbde8','#f6eed8'],['#6fb2e4','#e9f2f6'],['#82b6de','#eef3e6']];
+ ['#8d9ad6','#ffd0b0'],['#4fbcef','#e6f8ff'],['#6eaee0','#eaf3f6'],['#78b2de','#f1efe4'],['#2f2d6e','#ff9e78'],['#7fb4dc','#f0f2e2'],['#8ea9c9','#e9edf0'],['#6aa6d8','#eaf1ea'],['#76b6e6','#f4efe2'],['#5cbcec','#e9f8ff'],['#7fb8e6','#fbe6c4'],['#5fb6ea','#dff3ff'],['#6cbde8','#f6eed8'],['#6fb2e4','#e9f2f6'],['#82b6de','#eef3e6'],['#7aaedb','#eaf0ee'],['#79b4e2','#eef4f4'],['#8b9cb2','#dfe4e6']];
 const BOATS=['#ff6f8e','#ffd23f','#3f9ad8','#7ed957','#f4f1e8','#ff9f43','#9b7fd1'];
 function rep(par,sp,fn){const o=scrollX*par;for(let x=-mod(o,sp)-sp;x<LW+sp;x+=sp)fn(x,Math.round((x+o)/sp))}
 function layer(fn){if(zBlend<1){fn(prevZone);ctx.globalAlpha=zBlend;fn(zone);ctx.globalAlpha=1}else fn(zone)}
@@ -397,6 +397,9 @@ const ZONES=[ /* the route in order; rg = region (0 home coast, 1-5 the trip, 6 
  {id:'tower',rg:2,bg:bgRedTower,gr:grSand,len:5,a:[850,.4,1],br:3000,gull:1},
  {id:'waterfront',rg:2,bg:bgWaterfront,gr:grQuay,len:5,a:[600,.3,1],br:4200,gull:1,clink:1},
  {id:'rockcastle',rg:3,bg:bgRockCastle,gr:grCobble,len:5,a:[700,.2,0],br:4000,pigeon:1},
+ {id:'horses',rg:3,bg:bgHorses,gr:grGrass,len:5,a:[1300,.18,0],br:4200,song:1,pigeon:1},
+ {id:'bridge',rg:3,bg:bgBridge,gr:grQuay,len:5,a:[900,.42,1],br:4600,gull:1},
+ {id:'loch',rg:3,bg:bgLoch,gr:grHeather,len:5,a:[1100,.24,0],br:3400,song:1},
  {id:'viaduct',rg:3,bg:bgViaduct,gr:grHeather,len:5,a:[1100,.25,0],br:4600,song:1,pigeon:1},
  {id:'angel',rg:4,bg:bgAngel,gr:grGrass,len:5,a:[1600,.18,0],br:4400,song:1,pigeon:1},
  {id:'clocktower',rg:5,bg:bgClockTower,gr:grPave,len:5,a:[450,.2,0],br:4400,pigeon:1},
@@ -874,6 +877,48 @@ function bgRockCastle(z){sky(18);sun(LW*.18,104,28,'#fff0b8','rgba(255,240,190,.
  pole(x+12,cy-52,22);ctx.fillStyle='#1f5aa8';ctx.fillRect(x+14,cy-74,20,13);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+14,cy-74);ctx.lineTo(x+34,cy-61);ctx.moveTo(x+34,cy-74);ctx.lineTo(x+14,cy-61);ctx.stroke();
  hills('#5f8a50',.35,GROUND-28,8,4)}
 
+/* two giant horse heads built from silvery steel plates beside a canal, one rearing up, one bowed */
+function steelHead(bx,by,s,rot,flip){const P=[[-40,0],[-46,-80],[-38,-150],[-22,-196],[-12,-224],[-2,-202],[20,-192],[58,-152],[78,-122],[86,-104],[72,-94],[56,-100],[40,-110],[22,-100],[26,-50],[32,0]];
+ ctx.save();ctx.translate(bx,by);ctx.scale(s*(flip?-1:1),s);ctx.rotate(rot);ctx.beginPath();P.forEach(([px,py],i)=>i?ctx.lineTo(px,py):ctx.moveTo(px,py));ctx.closePath();
+ const g=ctx.createLinearGradient(-46,0,86,0);g.addColorStop(0,'#8e979f');g.addColorStop(.5,'#d9dee2');g.addColorStop(1,'#9aa3ab');ctx.fillStyle=g;ctx.fill();ctx.save();ctx.clip();
+ ctx.strokeStyle='rgba(70,78,86,.55)';ctx.lineWidth=1.6;for(let y=-224;y<0;y+=10){ctx.beginPath();ctx.moveTo(-50,y);ctx.quadraticCurveTo(20,y-6,90,y+4);ctx.stroke()}
+ ctx.strokeStyle='rgba(70,78,86,.3)';for(let x=-40;x<90;x+=16){ctx.beginPath();ctx.moveTo(x,-230);ctx.lineTo(x+8,0);ctx.stroke()}ctx.restore();
+ circ(30,-160,5,'#3b4148');ctx.fillStyle='#3b4148';ctx.beginPath();ctx.moveTo(-12,-224);ctx.lineTo(-4,-238);ctx.lineTo(0,-210);ctx.fill();ctx.restore()}
+function bgHorses(z){sky(27);sun(LW*.8,104,28,'#fff0b8','rgba(255,240,190,.3)');clouds('rgba(255,255,255,.9)');
+ hills('#93b07a',.05,GROUND-120,8,5);
+ const CT=GROUND-74,CB=GROUND-44;ctx.fillStyle='#5f8fae';ctx.fillRect(0,CT,LW,CB-CT);ctx.fillStyle='rgba(255,255,255,.3)';rep(.3,60,(rx,i)=>ctx.fillRect(rx+hash(i)*20,CT+6+hash(i+3)*18,16,1.5));
+ ctx.fillStyle='#9a9385';ctx.fillRect(0,CT-6,LW,6);
+ const x=lm(z,.14,.66),y=CT-6;ell(x,y,150,6,'rgba(40,50,60,.25)');
+ steelHead(x-62,y,1.0,-.18,false);steelHead(x+70,y,.95,.42,true);
+ ctx.fillStyle='#7fae5c';ctx.fillRect(0,CB,LW,GROUND-CB);hills('#76a653',.4,GROUND-26,5,3)}
+
+/* a long red cantilever rail bridge of three great diamond spans over a wide firth, a train crossing */
+function bgBridge(z){sky(28);sun(LW*.22,100,30,'#ffe9a0','rgba(255,236,170,.35)');clouds('rgba(255,255,255,.88)');
+ const HZ=GROUND-170;hills('#8aa58a',.04,HZ+6,6,4);sea(HZ,'#3f86b4','#86c5d8');
+ const x=lm(z,.1),D=GROUND-150,Wt=GROUND-40,w=100,gap=46,R='#b8332a';
+ const lat=(c,sg)=>{ctx.beginPath();for(let k=0;k<=6;k++){const f=k/6,tx=c+sg*(22+(w-22)*f),ty=D-128+128*f,bx2=c+sg*(22+(w-22)*f),by2=Wt-(Wt-D)*Math.pow(f,1.6);ctx.moveTo(tx,ty);ctx.lineTo(bx2,by2);if(k<6){const f2=(k+1)/6;ctx.moveTo(tx,ty);ctx.lineTo(c+sg*(22+(w-22)*f2),Wt-(Wt-D)*Math.pow(f2,1.6))}}ctx.stroke()};
+ for(const c of [x-(2*w+gap),x,x+(2*w+gap)]){ctx.strokeStyle=R;ctx.lineWidth=5;
+  ctx.beginPath();ctx.moveTo(c-w,D);ctx.lineTo(c-22,D-128);ctx.lineTo(c+22,D-128);ctx.lineTo(c+w,D);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(c-w,D);ctx.quadraticCurveTo(c-w*.55,Wt,c-22,Wt);ctx.lineTo(c+22,Wt);ctx.quadraticCurveTo(c+w*.55,Wt,c+w,D);ctx.stroke();
+  ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(c-22,D-128);ctx.lineTo(c-22,Wt);ctx.moveTo(c+22,D-128);ctx.lineTo(c+22,Wt);ctx.stroke();
+  ctx.lineWidth=2;lat(c,-1);lat(c,1);ctx.fillStyle='#8f8a80';ctx.fillRect(c-30,Wt,60,10)}
+ ctx.fillStyle='#7d2620';ctx.fillRect(x-3*w-2*gap-40,D-2,6*w+4*gap+80,6);ctx.strokeStyle=R;ctx.lineWidth=2;for(const c of[x-w-gap/2,x+w+gap/2]){ctx.strokeRect(c-gap/2-2,D-14,gap+4,12)}
+ const tx=x-3*w-2*gap+((t*60+3*w+2*gap)%(6*w+4*gap));ctx.fillStyle='#4a5a6b';for(let k=0;k<4;k++){rr(tx-k*26,D-14,24,12,3);ctx.fill()}ctx.fillStyle='#ffd98a';for(let k=0;k<4;k++)ctx.fillRect(tx-k*26+4,D-11,14,3);
+ ctx.fillStyle='#a49d8f';ctx.fillRect(0,GROUND-24,LW,24)}
+
+/* a long dark loch between steep hills, a ruined castle tower on a point, and a suspicious hump with a long neck far out */
+function bgLoch(z){sky(29);sun(LW*.74,110,26,'#f6efd2','rgba(246,239,210,.3)');clouds('rgba(235,238,242,.92)');
+ peaks('#6f7f8e',.03,GROUND-150,120,220);
+ const LT=GROUND-150,LB=GROUND-40;const g=ctx.createLinearGradient(0,LT,0,LB);g.addColorStop(0,'#3b5566');g.addColorStop(1,'#22384a');ctx.fillStyle=g;ctx.fillRect(0,LT,LW,LB-LT);
+ hills('#6b7d5a',.06,LT+2,10,6);ctx.fillStyle=g;ctx.fillRect(0,LT+8,LW,LB-LT-8);rep(.12,80,(rx,i)=>{ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(rx+hash(i)*30,LT+16+hash(i+5)*(LB-LT-30),20,1.5)});
+ const x=lm(z,.12,.3),py=LT+40;ctx.fillStyle='#5f7048';ctx.beginPath();ctx.moveTo(x-120,LB);ctx.quadraticCurveTo(x-60,py-10,x+40,py);ctx.quadraticCurveTo(x+90,py+8,x+110,LB);ctx.fill();
+ const S='#8d8677';ctx.fillStyle=S;ctx.beginPath();ctx.moveTo(x-8,py);ctx.lineTo(x-8,py-78);ctx.lineTo(x-2,py-84);ctx.lineTo(x+6,py-76);ctx.lineTo(x+12,py-88);ctx.lineTo(x+20,py-80);ctx.lineTo(x+26,py-86);ctx.lineTo(x+30,py-62);ctx.lineTo(x+30,py);ctx.fill();
+ ctx.fillStyle='#3a3a3a';for(const [dx,dy] of [[2,-60],[16,-60],[2,-34],[16,-34]]){rr(x+dx,py+dy,6,10,3);ctx.fill()}
+ ctx.fillStyle=S;ctx.fillRect(x-60,py-14,52,14);ctx.fillRect(x+30,py-18,40,18);for(let k=0;k<5;k++)ctx.fillRect(x-60+k*11,py-20+(k%2)*3,6,6);
+ const hx=lm(z,.2,1.05),wl=LT+60,rise=(Math.sin(t*.6)*.5+.5);ctx.save();ctx.beginPath();ctx.rect(0,0,LW,wl);ctx.clip();const hy=wl+18-rise*30,N='#2f4a3a';
+ ell(hx,hy,16,12,N);ell(hx+34,hy+2,13,10,N);ctx.strokeStyle=N;ctx.lineWidth=8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(hx-14,hy-2);ctx.quadraticCurveTo(hx-30,hy-34,hx-18,hy-44);ctx.stroke();ell(hx-14,hy-46,7,5,N);ctx.lineCap='butt';ctx.restore();
+ ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1.2;for(const dx of[-18,16,48]){ctx.beginPath();ctx.ellipse(hx+dx,wl,10+rise*6,2,0,0,7);ctx.stroke()}
+ hills('#7a6a86',.35,GROUND-34,8,4);hills('#6d8a4f',.5,GROUND-16,5,3)}
 /* purple hills, the curved viaduct with a steam train, a loch with something in it */
 function bgViaduct(z){sky(19);sun(LW*.76,104,28,'#fff0b0','rgba(255,240,180,.3)');clouds('rgba(255,255,255,.88)');
  peaks('#8287b2',.03,GROUND-150,160,300);peaks('#8b6f9e',.07,GROUND-128,100,210);
