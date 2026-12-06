@@ -174,7 +174,9 @@ const GH=600,GROUND=540,JW=62,SPACING=250;
 let W=400,H=600,K=1,dpr=1,LW=400;
 let state='menu',t=0,last=0,muted=false,ac=null;
 let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,cat=null,catCd=6,hp=3,hurtT=0,power=0;
-let best=0,lastRunMs=0,famCardOn=false,catSmug=false,continued=false;const zAt=[];
+let best=0,lastRunMs=0,famCardOn=false,catSmug=false,continued=false;
+/* the story: a seagull pinched the squeaky pickle; it crosses the sky with it until Pickle gets home and catches it */
+let thief=null,toy=null,hasToy=false,endingDue=false;const zAt=[];
 const G=(k,n,d)=>({k,n,d});
 /* journey goals: the score comes from where that part of the route starts, so it moves when the route changes */
 const R=(at,d)=>({k:'score',at,d,get n(){return reachAt(this.at)}});
@@ -233,7 +235,7 @@ function resize(){const r=stage.getBoundingClientRect();dpr=Math.min(window.devi
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 const hash=i=>{const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v)};
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mod=(a,b)=>((a%b)+b)%b;
-function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];zone=0;prevZone=0;zBlend=1;cat=null;catCd=10+(Math.random()*8|0);hp=MODES[mode].hearts;hurtT=0;power=0;runTreats=0;runCards=0;score=0;pickles=0;wheeze=0;speed=165;continued=false;zAt[0]=scrollX;shake=0;flash=0;deadT=0}
+function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];zone=0;prevZone=0;zBlend=1;cat=null;catCd=10+(Math.random()*8|0);hp=MODES[mode].hearts;hurtT=0;power=0;runTreats=0;runCards=0;thief=null;toy=null;hasToy=false;score=0;pickles=0;wheeze=0;speed=165;continued=false;zAt[0]=scrollX;shake=0;flash=0;deadT=0}
 reset();
 
 /* ---------- sound ---------- */
@@ -299,7 +301,7 @@ const sfx={
 function txt(s,x,y,c='#fff',sz=26,life=.8){texts.push({s,x,y,c,sz,life})}
 function puff(n,weak){const a=P.rot,nx=P.x+Math.cos(a)*30-Math.sin(a)*-2,ny=P.y+Math.sin(a)*30;for(let i=0;i<n;i++)parts.push({x:nx,y:ny,vx:rnd(-40,60)-speed*.3,vy:rnd(30,110),g:-40,life:.5,max:.5,r:rnd(4,weak?6:10),c:'255,255,255'})}
 function flap(){
- if(state==='ready'||state==='resume'){if(state==='ready'){runStart=performance.now();if(winCard(ZONES[0].id)){runCards++;txt('📮 New postcard!',LW/2,140,'#fff',24,1.6)}}state='play';if(!jars.length)jars.push(newJar(LW+140))}
+ if(state==='ready'||state==='resume'){if(state==='ready'){runStart=performance.now();startThief(false);if(winCard(ZONES[0].id)){runCards++;txt('📮 New postcard!',LW/2,140,'#fff',24,1.6)}}state='play';if(!jars.length)jars.push(newJar(LW+140))}
  if(state!=='play')return;
  P.vy=-430;P.flapT=0;wheeze=Math.min(100,wheeze+12);trailPuff();
  sfx.snort(false);puff(6,false);
@@ -342,7 +344,7 @@ function update(dt){
  P.rot+=(clamp(P.vy/850,-.45,1.2)-P.rot)*Math.min(1,dt*12);
  scrollX+=speed*dt;
  if(jars[jars.length-1].x<LW+40-D.spacing)jars.push(newJar(jars[jars.length-1].x+D.spacing));
- for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat){cat={t:0,done:false,state:'sit'};catCd=25+(Math.random()*11|0);sfx.meow()}const z=zoneFor(score);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(winCard(ZONES[z].id)){runCards++;txt('📮 New postcard!',LW/2,140,'#fff',24,1.6)}}}}
+ for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat){cat={t:0,done:false,state:'sit'};catCd=25+(Math.random()*11|0);sfx.meow()}const z=zoneFor(score);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(winCard(ZONES[z].id)){runCards++;txt('📮 New postcard!',LW/2,140,'#fff',24,1.6)}if(!hasToy){if(ZONES[z].leg==='home')startThief(true);else if(ZONES[z].rg!==ZONES[prevZone].rg)startThief(false)}}}}
  jars=jars.filter(j=>j.x>-120);
  for(const p of pks){if(p.rise&&p.tx!=null){p.x+=(p.tx-p.x)*Math.min(1,dt*4);p.y+=(p.ty-p.y)*Math.min(1,dt*4);if(Math.abs(p.tx-p.x)<3){p.rise=false;p.tx=null}continue}p.x-=speed*dt;if(p.rise){p.y+=(p.ty-p.y)*Math.min(1,dt*6);if(Math.abs(p.ty-p.y)<1)p.rise=false}}
  
@@ -353,6 +355,8 @@ function update(dt){
    const ty=a&&b?(a.gy+b.gy)/2:a?a.gy:b?b.gy:GH*.45;pks.push({x:cx,y:GH-90,ty,rise:true,treat:true});sfx.meow()}
   if(at>2.6)cat=null}
  for(const g of gulls)g.x-=speed*dt;gulls=gulls.filter(g=>g.x>-60);
+ if(thief){thief.t+=dt;thief.x+=150*dt;thief.y=47+Math.sin(thief.t*1.5+thief.ph)*6;if(thief.drop&&!thief.let&&thief.x>=P.x+40){thief.let=true;toy={x:thief.x+18,y:thief.y,t:0}}if(thief.x>LW+60)thief=null}
+ if(toy){toy.t+=dt;const tx=P.x+30,ty=P.y+13,k=Math.min(1,dt*(2+toy.t*8));toy.x+=(tx-toy.x)*k;toy.y+=(ty-toy.y)*k;if(toy.t>=1.5||Math.hypot(tx-toy.x,ty-toy.y)<10)catchToy()}
  const cx=P.x+5,cy=P.y,r=14;
  if(hurtT<=0&&power<=0)for(const j of jars){if(hitJar(j,cx,cy,r)){if(hurt())return;break}}
  if(hurtT<=0&&power<=0)for(const g of gulls){if(Math.hypot(g.x-cx,g.y+Math.sin(t*3+g.ph)*6-cy)<19){txt('SQUAWK!',g.x,g.y-24,'#fff',26);if(hurt())return;break}}
@@ -1091,6 +1095,14 @@ function grHeather(){ctx.fillStyle='#5b7f45';ctx.fillRect(0,GROUND,LW,GH-GROUND)
 function grPave(){ctx.fillStyle='#55585e';ctx.fillRect(0,GROUND,LW,14);ctx.fillStyle='#f2d36b';ctx.fillRect(0,GROUND+3,LW,2);ctx.fillRect(0,GROUND+7,LW,2);ctx.fillStyle='#b9b7b0';ctx.fillRect(0,GROUND+14,LW,GH-GROUND);rep(1,40,x=>{ctx.fillStyle='#a5a39c';ctx.fillRect(x,GROUND+14,2,GH-GROUND);ctx.fillRect(x,GROUND+36,40,2)})}
 
 /* hazards and treats */
+/* the thief flies left to right in the sky above every gap (y 36-58), behind the jars, and touches nothing */
+function startThief(drop){thief={x:-50,y:47,ph:Math.random()*6,t:0,drop,let:false}}
+function catchToy(){hasToy=true;toy=null;txt('Got it!',P.x+20,P.y-50,'#ffd23f',30,1.4);sfx.cheer();haptic(20);let was='';try{was=localStorage.getItem('pickleHome')||'';localStorage.setItem('pickleHome','1')}catch(e){}if(was!=='1')endingDue=true}
+/* the squeaky pickle: a bright plush gherkin with a face, so it never looks like a pick-up */
+function drawToy(x,y,s,rot){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s,s);ell(0,0,14,7.5,'#4f8a2a');ell(0,0,12.5,6,'#b5e861');ell(-3,-2.5,7,2,'rgba(255,255,255,.55)');circ(12,0,2.6,'#ff7fb0');
+ ell(-5,-1,2.2,2.4,'#fff');ell(1,-1,2.2,2.4,'#fff');circ(-4.6,-.6,1.1,'#222');circ(1.4,-.6,1.1,'#222');ctx.strokeStyle='#2f5a18';ctx.lineWidth=1;ctx.lineCap='round';ctx.beginPath();ctx.arc(-2,1.8,2.6,.2,Math.PI-.2);ctx.stroke();ctx.restore()}
+function drawThief(){if(thief){const bob=Math.sin(t*3+thief.ph)*6;ctx.save();ctx.translate(thief.x,thief.y);ctx.scale(-1,1);drawGull({x:0,y:0,ph:thief.ph,pg:false});ctx.restore();if(!thief.let)drawToy(thief.x+25,thief.y+bob+4,.8,.35)}
+ if(toy)drawToy(toy.x,toy.y,.75,toy.t*7)}
 function drawGull(g){const y=g.y+Math.sin(t*3+g.ph)*6,w=Math.sin(t*14+g.ph),pg=g.pg;ctx.save();ctx.translate(g.x,y);
  ctx.strokeStyle=pg?'#5f6873':'#8f9aa4';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-14,-14*w-2);ctx.quadraticCurveTo(-6,-6*w-6,0,-2);ctx.quadraticCurveTo(6,-6*w-6,14,-14*w-2);ctx.stroke();
  ell(2,0,13,6.5,pg?'#a4acb6':'#fff');circ(-10,-3,5.5,pg?'#7d8792':'#fff');if(pg)circ(-6,1,3.2,'rgba(110,190,150,.7)');ctx.fillStyle=pg?'#3b3b3b':'#ffc533';ctx.beginPath();ctx.moveTo(-15,-3);ctx.lineTo(pg?-19:-22,-1);ctx.lineTo(-15,0);ctx.fill();circ(-11,-4.5,1.3,pg?'#e8742a':'#222');
@@ -1214,11 +1226,11 @@ function drawPickle(x,y,rot,flapT,wz,dead){
 function draw(){
  ctx.setTransform(dpr*K,0,0,dpr*K,0,0);
  if(shake>0)ctx.translate(rnd(-6,6),rnd(-6,6));
- layer(bgZ);jars.forEach(drawJar);pks.forEach(drawPk);gulls.forEach(drawGull);layer(groundZ);if(cat){const a=cat.t,off=a<.35?(1-a/.35)**2*150:a>2.2?((a-2.2)/.4)**2*150:0;drawCat(LW-60,GH+8+off,1.7,cat.state);if(a>.35&&a<1.8){ctx.globalAlpha=Math.min(1,(1.8-a)*3);outlined('Meow!',LW-80,GH-150+off,34,'#ffb35c',7);ctx.globalAlpha=1}}
+ layer(bgZ);drawThief();jars.forEach(drawJar);pks.forEach(drawPk);gulls.forEach(drawGull);layer(groundZ);if(cat){const a=cat.t,off=a<.35?(1-a/.35)**2*150:a>2.2?((a-2.2)/.4)**2*150:0;drawCat(LW-60,GH+8+off,1.7,cat.state);if(a>.35&&a<1.8){ctx.globalAlpha=Math.min(1,(1.8-a)*3);outlined('Meow!',LW-80,GH-150+off,34,'#ffb35c',7);ctx.globalAlpha=1}}
  if(state!=='menu')ell(P.x+2,GROUND+4,26*clamp(1-(GROUND-P.y)/500,.3,1),5,'rgba(60,40,20,.22)');
  for(const p of parts){ctx.fillStyle=`rgba(${p.c},${Math.max(0,p.life/p.max)})`;if(p.sh){partShape(p);continue}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
  if(state==='play'&&power>0){const on=power>1.2||Math.floor(t*10)%2;if(on){circ(P.x+4,P.y,40+Math.sin(t*10)*3,'rgba(255,214,90,.28)');circ(P.x+4,P.y,30,'rgba(255,236,150,.3)');ctx.strokeStyle='#ffd23f';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.arc(P.x+4,P.y,38,-Math.PI/2,-Math.PI/2+Math.PI*2*power/5);ctx.stroke()}if(Math.random()<.5)parts.push({x:P.x-10+rnd(-10,10),y:P.y+rnd(-14,14),vx:-speed*.5,vy:rnd(-30,30),g:0,life:.5,max:.5,r:rnd(1.5,3.5),c:'255,214,90'})}
- if(state!=='menu'){if(state==='play'&&hurtT>0&&Math.floor(t*14)%2)ctx.globalAlpha=.35;drawPickle(P.x,P.y,P.rot,P.flapT,state==='play'&&wheeze>55,state==='dead');ctx.globalAlpha=1}
+ if(state!=='menu'){if(state==='play'&&hurtT>0&&Math.floor(t*14)%2)ctx.globalAlpha=.35;drawPickle(P.x,P.y,P.rot,P.flapT,state==='play'&&wheeze>55,state==='dead');if(hasToy){const c=Math.cos(P.rot),sn=Math.sin(P.rot);drawToy(P.x+c*30-sn*13,P.y+sn*30+c*13,.75,P.rot+.15)}ctx.globalAlpha=1}
  if(state==='dead'&&P.y>=GROUND-22&&deadT>.5){for(let k=0;k<3;k++){const a=t*4.5+k*2.094,sx=P.x+Math.cos(a)*28,sy=P.y-18+Math.sin(a)*7;ctx.save();ctx.translate(sx,sy);ctx.rotate(t*7+k*2.1);ctx.fillStyle='#ffe27a';ctx.beginPath();for(let j=0;j<8;j++){const rv=j%2?2.5:7.5,aa=j*Math.PI/4;j===0?ctx.moveTo(Math.cos(aa)*rv,Math.sin(aa)*rv):ctx.lineTo(Math.cos(aa)*rv,Math.sin(aa)*rv)}ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(180,100,0,.4)';ctx.lineWidth=.5;ctx.stroke();ctx.restore()}}
  for(const m of texts){ctx.globalAlpha=Math.min(1,m.life*2.5);outlined(m.s,m.x,m.y,m.sz,m.c,6)}ctx.globalAlpha=1;
  if(state==='play'||state==='dead'||state==='resume'){outlined(String(score),LW/2,84,60,'#fff',9);if(MODES[mode].hearts>1)drawHearts()}
