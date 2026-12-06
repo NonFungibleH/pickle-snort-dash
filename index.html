@@ -949,23 +949,26 @@ const ADS={test:true,
 const UNIT=ADS[window.Capacitor?.getPlatform?.()==='ios'?'ios':'and'];
 const INTER_EVERY=3,INTER_GAP=90e3,INTER_AFTER_GAMES=3; // every 3rd restart, 90s apart, never in a player's first 3 games
 let ads=null,rewardReady=false,rewardEarned=false,interReady=false,lastFullAd=Date.now(),sinceInter=0,adBusy=false,bannerMade=false,bannerUp=false,bannerH=0,contT=null;
-let IAP=CAP('NativePurchases'),noAds=false,iapPrice='£2.99';try{noAds=localStorage.getItem('pickleNoAds')==='1'}catch(e){}
+let IAP=CAP('NativePurchases'),noAds=false,iapPrice='£2.99',iapReady=false,iapGen=0;try{noAds=localStorage.getItem('pickleNoAds')==='1'}catch(e){}
 const NOADS_ID='remove_ads';
 function ownsNoAds(ps){return(ps||[]).some(p=>p&&p.productIdentifier===NOADS_ID&&(p.purchaseState==null||String(p.purchaseState)==='1'))}
 function setNoAds(v){noAds=!!v;try{if(noAds)localStorage.setItem('pickleNoAds','1');else localStorage.removeItem('pickleNoAds')}catch(e){}syncBanner();updIap()}
-async function iapCheck(){if(!IAP)return;let r;try{r=await IAP.getPurchases({productType:'inapp',onlyCurrentEntitlements:true})}catch(e){return}setNoAds(ownsNoAds(r&&r.purchases))}
+function iapAck(ps){for(const p of ps)if(p&&p.productIdentifier===NOADS_ID&&String(p.purchaseState)==='1'&&p.isAcknowledged===false&&p.purchaseToken){try{IAP.acknowledgePurchase({purchaseToken:p.purchaseToken}).catch(()=>{})}catch(e){}}}
+async function iapCheck(){if(!IAP)return;const g=iapGen;let r;try{r=await IAP.getPurchases({productType:'inapp',onlyCurrentEntitlements:true})}catch(e){return}if(g!==iapGen)return;const ps=(r&&r.purchases)||[];iapAck(ps);setNoAds(ownsNoAds(ps))}
 async function iapBoot(){if(!IAP)return;try{const b=await IAP.isBillingSupported();if(!b||!b.isBillingSupported)IAP=null}catch(e){IAP=null}if(!IAP){updIap();return}
- try{const r=await IAP.getProducts({productIdentifiers:[NOADS_ID],productType:'inapp'}),p=r&&r.products&&r.products[0];if(p&&p.priceString)iapPrice=p.priceString}catch(e){}updIap();await iapCheck()}
+ try{const r=await IAP.getProducts({productIdentifiers:[NOADS_ID],productType:'inapp'}),p=r&&r.products&&r.products[0];if(p){iapReady=true;if(p.priceString)iapPrice=p.priceString}}catch(e){}
+ try{if(IAP.addListener)IAP.addListener('transactionUpdated',tx=>{if(ownsNoAds([tx])){iapGen++;setNoAds(true)}})}catch(e){}updIap();await iapCheck()}
 const IAP_MSG={bought:'Thanks! Ads removed 🐾',pending:'Payment pending, ads go once it clears',failed:"Couldn't complete the purchase, try again"};let iapBusy=false;
 function updIap(){const on=!!IAP;let g=0;try{g=+localStorage.getItem('pickleGames')||0}catch(e){}
- $('iapRow').classList.toggle('hide',!on);$('restRow').classList.toggle('hide',!on||noAds);$('iapLbl').textContent=noAds?'Ads removed ✓':'Remove ads';$('iapBuy').classList.toggle('hide',noAds);$('iapBuy').textContent=iapPrice;
- $('ovNoAds').textContent='Remove ads · '+iapPrice;$('ovNoAds').classList.toggle('hide',!(on&&!noAds&&g>=3))}
+ $('iapRow').classList.toggle('hide',!on||!(iapReady||noAds));$('restRow').classList.toggle('hide',!on||noAds);$('iapLbl').textContent=noAds?'Ads removed ✓':'Remove ads';$('iapBuy').classList.toggle('hide',noAds);$('iapBuy').textContent=iapPrice;
+ $('ovNoAds').textContent='Remove ads · '+iapPrice;$('ovNoAds').classList.toggle('hide',!(on&&iapReady&&!noAds&&g>=3))}
 function iapSay(s){$('iapMsg').textContent=s;$('ovIapMsg').textContent=s}
-async function buyNoAds(){if(!IAP)return'failed';if(iapBusy)return'busy';iapBusy=true;$('iapBuy').disabled=true;iapSay('');let res;
+function iapErr(e){const c=String((e&&e.code)||''),m=String((e&&e.message)||e||'');if(c==='USER_CANCELED'||/cancel/i.test(m))return'cancelled';if(c==='PURCHASE_PENDING'||/pending/i.test(m))return'pending';if(c==='ITEM_ALREADY_OWNED')return'owned';return'failed'}
+async function buyNoAds(){if(!IAP)return'failed';if(iapBusy)return'busy';iapBusy=true;iapGen++;$('iapBuy').disabled=true;iapSay('');let res;
  try{const tx=await IAP.purchaseProduct({productIdentifier:NOADS_ID,productType:'inapp'});if(ownsNoAds([{...tx,productIdentifier:(tx&&tx.productIdentifier)||NOADS_ID}])){setNoAds(true);res='bought'}else res='pending'}
- catch(e){res=/cancel/i.test(String((e&&(e.message||e.code))||e))?'cancelled':'failed'}
- iapBusy=false;$('iapBuy').disabled=false;iapSay(IAP_MSG[res]||'');if(res==='bought'){sfx.cheer();haptic(25)}return res}
-async function restoreNoAds(){if(!IAP||iapBusy)return false;iapBusy=true;iapSay('');let found=false,msg='';
+ catch(e){res=iapErr(e)}
+ iapBusy=false;$('iapBuy').disabled=false;if(res==='owned')return(await restoreNoAds())?'bought':'failed';iapSay(IAP_MSG[res]||'');if(res==='bought'){sfx.cheer();haptic(25)}return res}
+async function restoreNoAds(){if(!IAP||iapBusy)return false;iapBusy=true;iapGen++;iapSay('');let found=false,msg='';
  try{try{await IAP.restorePurchases()}catch(e){}const r=await IAP.getPurchases({productType:'inapp',onlyCurrentEntitlements:true});found=ownsNoAds(r&&r.purchases);msg=found?'Ads removed 🐾':'No purchase found';if(found)setNoAds(true)}
  catch(e){msg="Couldn't reach the store, try again"}iapBusy=false;iapSay(msg);return found}
 async function adsBoot(){const M=CAP('AdMob');if(!M)return;
