@@ -82,13 +82,18 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .ini input:focus-visible{outline:3px solid #ff6f8e;outline-offset:2px}
 .ini.hide{display:none}
 .go.sm{font-size:20px;padding:10px 18px;min-height:54px}
+@keyframes pulse{0%,100%{box-shadow:0 5px 0 #c8456a}55%{box-shadow:0 5px 0 #c8456a,0 0 0 11px rgba(255,111,142,.22)}}
+#start{animation:pulse 2.1s ease-in-out infinite}
+#start:active{animation:none}
+.go.how3{font-size:16px;padding:10px 22px;min-height:44px;background:transparent;border:2px solid rgba(255,255,255,.5);box-shadow:none;margin-top:8px}
+.go.how3:active{transform:translateY(2px);background:rgba(255,255,255,.12);box-shadow:none}
 </style>
 <main class="stage" id="stage"><canvas id="cv" aria-label="Pickle's Dash — tap to make Pickle the pug snort and fly between pickle jars"></canvas>
 <div class="snd"><button id="muM" aria-pressed="true" aria-label="Music"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></button><button id="muS" aria-pressed="true" aria-label="Sound effects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
 <div class="ov title" id="menu">
 <header class="logo"><div class="l1">Pickle's Dash</div><div class="strap">Tiny legs. Mighty snorts.</div></header>
-<div class="bottom"><div class="modes" id="modes"><button data-m="easy" aria-pressed="false">Easy</button><button data-m="std" aria-pressed="false">Standard</button></div><br><button class="go big" id="start">Play</button>
-<p class="how">Tap to snort · Dodge the pickles · Grab the pickles</p><p class="small best" id="best1"></p>
+<canvas id="menuPug" width="320" height="320" style="width:160px;height:160px;display:block;margin:0 auto 4px"></canvas>
+<div class="bottom"><div class="modes" id="modes"><button data-m="easy" aria-pressed="false">Easy</button><button data-m="std" aria-pressed="false">Standard</button></div><br><button class="go big" id="start">Play</button><p class="small best" id="best1"></p><button class="go how3" id="howBtn">? How to play</button>
 <div class="lbw mini hide" id="lbMenuWrap"><h3 id="lbH">Top pups</h3><ol class="lb" id="lbMenu"></ol></div></div></div>
 <div class="ov hide" id="howto"><div class="card"><h2>How to play</h2>
 <ul class="how2">
@@ -212,6 +217,7 @@ function drawIcons(){for(const c of document.querySelectorAll('.how2 canvas')){c
  else if(i==='pk'){k.setTransform(2,0,0,2,0,0);drawPk({x:17,y:30});drawTreat({x:40,y:30})}
  else{k.setTransform(2,0,0,2,0,0);drawGull({x:28,y:30,ph:0})}
  ctx=old}}
+function drawMenuPug(){const c=$("menuPug");if(!c)return;const k=c.getContext("2d"),old=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,320,320);k.setTransform(2.6,0,0,2.6,0,0);const flapT=t%0.55,rot=Math.sin(t*5)*.08,bob=Math.sin(t*5)*3;drawPickle(61,60+bob,rot,flapT,false,false);ctx=old}
 function play(){famCardOn=false;catSmug=false;A();$('howto').classList.add('hide');if(lbOn)lbLoad();$('menu').classList.add('hide');$('over').classList.add('hide');reset();state='ready'}
 function hitRect(cx,cy,r,x1,y1,x2,y2){const nx=clamp(cx,x1,x2),ny=clamp(cy,y1,y2);return(cx-nx)**2+(cy-ny)**2<r*r}
 
@@ -647,7 +653,7 @@ function draw(){
 function frame(ts){
  const dt=last?Math.min(.033,(ts-last)/1000):0;last=ts;t+=dt;
  if(state==='play')update(dt);
- step(dt);ambTick(dt);draw();if(famCardOn&&!$('over').classList.contains('hide'))drawFamilyCard();if(catSmug&&!$('ovA').classList.contains('hide'))drawCatCard();requestAnimationFrame(frame);
+ step(dt);ambTick(dt);draw();if(famCardOn&&!$('over').classList.contains('hide'))drawFamilyCard();if(catSmug&&!$('ovA').classList.contains('hide'))drawCatCard();if(state==='menu')drawMenuPug();requestAnimationFrame(frame);
 }
 
 /* ---------- leaderboard (works when deployed with /api/scores; hides itself elsewhere) ---------- */
@@ -673,9 +679,9 @@ async function lbSave(){if(lbSent)return;const ini=$('ini').value.toUpperCase().
 /* ---------- input ---------- */
 stage.addEventListener('pointerdown',e=>{if(e.target!==cv)return;e.preventDefault();A();flap()});
 addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter')lbSave();return}if(!['Space','ArrowUp','KeyW','Enter'].includes(e.code))return;e.preventDefault();if(e.repeat)return;A();
- if(state==='menu'&&!$('menu').classList.contains('hide'))showHow();else if(state==='menu'||(state==='dead'&&!$('over').classList.contains('hide')))play();else flap()});
+ if(state==='menu'||(state==='dead'&&!$('over').classList.contains('hide')))play();else flap()});
 document.addEventListener('contextmenu',e=>e.preventDefault());
-$('start').addEventListener('click',showHow);$('go2').addEventListener('click',play);$('save').addEventListener('click',lbSave);lbLoad();$('again').addEventListener('click',play);
+$('start').addEventListener('click',play);$('go2').addEventListener('click',play);$('save').addEventListener('click',lbSave);$('howBtn').addEventListener('click',showHow);lbLoad();$('again').addEventListener('click',play);
 $('muM').addEventListener('click',()=>setMusic(!musicOn));$('muS').addEventListener('click',()=>setSfx(!sfxOn));setMusic(musicOn);setSfx(sfxOn);
 function setMode(m){mode=m;try{localStorage.setItem('pickleMode',m)}catch(e){}for(const b of document.querySelectorAll('#modes button')){const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}loadBest();$('best1').textContent=best>0?`Best: ${best}`:'';lbTop=[];lbLoad()}
 for(const b of document.querySelectorAll('#modes button'))b.addEventListener('click',()=>setMode(b.dataset.m));
