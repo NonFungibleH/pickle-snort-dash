@@ -1071,7 +1071,7 @@ function shareCard(){const c=document.createElement('canvas');c.width=1080;c.hei
  const sy=cv.height*.12,sh=cv.height-sy,s=Math.max(1080/cv.width,SH/sh),dw=cv.width*s,dh=sh*s;k.drawImage(cv,0,sy,cv.width,sh,(1080-dw)/2,(SH-dh)/2,dw,dh);
  k.textAlign='center';k.lineJoin='round';k.font="400 120px 'Lilita One',sans-serif";k.lineWidth=22;k.strokeStyle='#22381a';k.strokeText("Pickle's Dash",540,170);k.fillStyle='#fff';k.fillText("Pickle's Dash",540,170);
  k.fillStyle='#22381a';k.beginPath();k.roundRect(0,SH-40,1080,600,[56,56,0,0]);k.fill();
- const old=ctx;ctx=k;k.setTransform(5.5,0,0,5.5,0,0);drawPickle(240/5.5,(SH-10)/5.5,-.18,(t%.55),false,false);k.setTransform(1,0,0,1,0,0);ctx=old;
+ const old=ctx;ctx=k;k.setTransform(5.5,0,0,5.5,0,0);drawPickle(300/5.5,(SH-10)/5.5,-.18,(t%.55),false,false);k.setTransform(1,0,0,1,0,0);ctx=old;
  const cx=720,m=score>=50?'Legend':score>=30?'Top dog':score>=20?'Snort star':score>=10?'Good pup':'';
  k.fillStyle='#ffe27a';k.font="800 46px Nunito,sans-serif";k.fillText(mode==='easy'?'I scored (Easy)':'I scored',cx,SH+50);
  k.fillStyle='#fff';k.font="400 230px/1 'Lilita One',sans-serif";k.fillText(String(score),cx,SH+250);
