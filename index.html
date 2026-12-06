@@ -190,9 +190,13 @@ function loadWard(){let b=0;try{b=parseInt(localStorage.getItem('pickleBank'))||
  W8={bank:Math.max(0,b),owned:new Set(['pink',...o.filter(x=>typeof x==='string')]),wear:{hat:typeof w.hat==='string'?w.hat:null,specs:typeof w.specs==='string'?w.specs:null,outfit:typeof w.outfit==='string'?w.outfit:null,collar:typeof w.collar==='string'?w.collar:'pink',trail:typeof w.trail==='string'?w.trail:null}}}
 function saveWard(){try{localStorage.setItem('pickleBank',String(W8.bank));localStorage.setItem('pickleOwned',JSON.stringify([...W8.owned]));localStorage.setItem('pickleWear',JSON.stringify(W8.wear))}catch(e){}}
 function bankRun(n){W8.bank+=Math.max(0,n|0);saveWard();return W8.bank}
+let newLooks=[]; /* looks unlocked at startup, announced at the next game over */
 let ST={top:0,earned:0,runPk:0,runTreat:0},runTreats=0;
 function loadStats(){const s=jget('pickleStats',{}),num=v=>Math.max(0,parseInt(v)||0);let b=0;try{b=Math.max(num(localStorage.getItem('pickleBest1Hit')),num(localStorage.getItem('pickleFlapBestEasy')))}catch(e){}
- const o=s&&typeof s==='object'?s:{};ST={top:Math.max(num(o.top),b),earned:num(o.earned),runPk:num(o.runPk),runTreat:num(o.runTreat)};saveStats()}
+ const o=s&&typeof s==='object'?s:{};let fresh=false;try{fresh=localStorage.getItem('pickleStats')===null}catch(e){}
+ /* first load with stats: credit what they have saved plus what they've spent, a safe lower bound on pickles collected */
+ let spent=0;if(fresh)for(const c in SHOP)for(const it of SHOP[c])if(it.p&&W8.owned.has(it.id))spent+=it.p;
+ ST={top:Math.max(num(o.top),b),earned:fresh?W8.bank+spent:num(o.earned),runPk:num(o.runPk),runTreat:num(o.runTreat)};saveStats()}
 function saveStats(){try{localStorage.setItem('pickleStats',JSON.stringify(ST))}catch(e){}}
 function goalHave(g){let games=0;try{games=+localStorage.getItem('pickleGames')||0}catch(e){}return g.k==='games'?games:g.k==='earned'?ST.earned:g.k==='runPk'?ST.runPk:g.k==='runTreat'?ST.runTreat:ST.top}
 function goalProgress(it){const n=it.goal.n;return{have:Math.min(n,goalHave(it.goal)),n}}
@@ -299,7 +303,7 @@ function die(){if(state!=='play')return;cat=null;power=0;lastRunMs=performance.n
  setTimeout(()=>{if(state!=='dead')return;if(ads&&rewardReady&&!continued&&score>=3)showCont();else endRun()},800)}
 function endRun(){const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),String(best))}catch(e){}try{const gc=(parseInt(localStorage.getItem('pickleGc')||0)+1);localStorage.setItem('pickleGc',gc);if(gc===3||gc===10||gc===25)requestReview()}catch(e){}}
  try{localStorage.setItem('pickleGames',String((+localStorage.getItem('pickleGames')||0)+1))}catch(e){}
-  const tot=bankRun(pickles);ST.top=Math.max(ST.top,score);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();const un=goalUnlocks();updIap();$('ovIapMsg').textContent='';$('ovU').textContent=un.length===1?un[0]+' unlocked!':un.length===2?un[0]+' and '+un[1]+' unlocked!':un.length+' new looks unlocked!';$('ovU').classList.toggle('hide',!un.length);updBank();
+  const tot=bankRun(pickles);ST.top=Math.max(ST.top,score);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();const un=newLooks.concat(goalUnlocks());newLooks=[];updIap();$('ovIapMsg').textContent='';$('ovU').textContent=un.length===1?un[0]+' unlocked!':un.length===2?un[0]+' and '+un[1]+' unlocked!':un.length+' new looks unlocked!';$('ovU').classList.toggle('hide',!un.length);updBank();
  $('ovT').textContent=nb&&score>0?'New best!':['Bonk!','Splat!','Oof!','Snrrk!'][Math.random()*4|0];
  $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').textContent='+'+pickles+(pickles===1?' pickle':' pickles')+' · '+tot+' saved';
  const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<10&&!famEnd;catSmug=smug;$('ovA').classList.toggle('hide',!smug);if(smug){const cm=score===0?'Not a single jar.':score<3?'My nap was more impressive.':score<6?'Not impressed.':score<8?'Could be worse. Marginally.':'Bold of you to call that flying.';try{$('catMsg').textContent=cm}catch(e){}drawCatCard()}
@@ -1118,7 +1122,7 @@ let _rState='';
 $('resetBest').addEventListener('click',()=>{if(_rState==='pending'){try{localStorage.removeItem('pickleBest1Hit');localStorage.removeItem('pickleFlapBestEasy')}catch(e){}best=0;$('best1').textContent='';$('resetMsg').textContent='Done — fresh start! 🐾';_rState='';$('resetBest').textContent='Reset best score';setTimeout(()=>{$('resetMsg').textContent=''},2500)}else{_rState='pending';$('resetBest').textContent='Tap again to confirm';$('resetMsg').textContent='This clears your high score permanently.';setTimeout(()=>{if(_rState==='pending'){_rState='';$('resetBest').textContent='Reset best score';$('resetMsg').textContent=''}},3000)}});
 function setMode(m){mode=m;try{localStorage.setItem('pickleMode',m)}catch(e){}for(const b of document.querySelectorAll('#modes button')){const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}loadBest();$('best1').textContent=best>0?`Best: ${best}`:'';lbTop=[];lbLoad()}
 for(const b of document.querySelectorAll('#modes button'))b.addEventListener('click',()=>setMode(b.dataset.m));
-loadWard();loadStats();goalUnlocks();updBank();setMode(mode);
+loadWard();loadStats();newLooks=goalUnlocks();updBank();setMode(mode);
 requestAnimationFrame(frame);
 }
 </script>
