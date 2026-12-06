@@ -368,7 +368,7 @@ function outlined(s,x,y,sz,fill,lw=7){ctx.font=`${sz}px "Lilita One",sans-serif`
 /* ---------- seaside areas: Beach, Harbour, Airfield, The Downs ---------- */
 
 const SKY=[['#6cc4ef','#e3f6ff'],['#6fb8e0','#fde6be'],['#7fb5e2','#ffcfb8'],['#4d3f80','#ff9a62'],['#5fbfe8','#dff4ff'],['#68b6e6','#f2f0dc'],['#7aaedc','#ffe0b8'],['#6ec6f0','#e8f7ff'],['#68bfe8','#f0f4e0'],['#7cc0ea','#fff0d0'],['#8ab4e0','#ffd9b0'],['#14173d','#4a3a78'],
- ['#8d9ad6','#ffd0b0'],['#4fbcef','#e6f8ff'],['#6eaee0','#eaf3f6'],['#78b2de','#f1efe4'],['#2f2d6e','#ff9e78'],['#7fb4dc','#f0f2e2'],['#8ea9c9','#e9edf0'],['#6aa6d8','#eaf1ea'],['#76b6e6','#f4efe2'],['#5cbcec','#e9f8ff'],['#7fb8e6','#fbe6c4'],['#5fb6ea','#dff3ff'],['#6cbde8','#f6eed8'],['#6fb2e4','#e9f2f6'],['#82b6de','#eef3e6'],['#7aaedb','#eaf0ee'],['#79b4e2','#eef4f4'],['#8b9cb2','#dfe4e6'],['#7ea3c4','#e4ecef'],['#86b0d6','#eef0ea'],['#78b4e0','#f0f2e4'],['#8aa6cf','#f6dcc6']];
+ ['#8d9ad6','#ffd0b0'],['#4fbcef','#e6f8ff'],['#6eaee0','#eaf3f6'],['#78b2de','#f1efe4'],['#2f2d6e','#ff9e78'],['#7fb4dc','#f0f2e2'],['#8ea9c9','#e9edf0'],['#6aa6d8','#eaf1ea'],['#76b6e6','#f4efe2'],['#5cbcec','#e9f8ff'],['#7fb8e6','#fbe6c4'],['#5fb6ea','#dff3ff'],['#6cbde8','#f6eed8'],['#6fb2e4','#e9f2f6'],['#82b6de','#eef3e6'],['#7aaedb','#eaf0ee'],['#79b4e2','#eef4f4'],['#8b9cb2','#dfe4e6'],['#7ea3c4','#e4ecef'],['#86b0d6','#eef0ea'],['#78b4e0','#f0f2e4'],['#8aa6cf','#f6dcc6'],['#7cb6e4','#f6efdc'],['#8fb4d8','#eef1f2'],['#7fb0dc','#eef2ec']];
 const BOATS=['#ff6f8e','#ffd23f','#3f9ad8','#7ed957','#f4f1e8','#ff9f43','#9b7fd1'];
 function rep(par,sp,fn){const o=scrollX*par;for(let x=-mod(o,sp)-sp;x<LW+sp;x+=sp)fn(x,Math.round((x+o)/sp))}
 function layer(fn){if(zBlend<1){fn(prevZone);ctx.globalAlpha=zBlend;fn(zone);ctx.globalAlpha=1}else fn(zone)}
@@ -406,6 +406,9 @@ const ZONES=[ /* the route in order; rg = region (0 home coast, 1-5 the trip, 6 
  {id:'wall',rg:4,bg:bgWall,gr:grGrass,len:5,a:[1700,.2,0],br:4400,song:1},
  {id:'angel',rg:4,bg:bgAngel,gr:grGrass,len:5,a:[1600,.18,0],br:4400,song:1,pigeon:1},
  {id:'abbey',rg:4,bg:bgAbbey,gr:grQuay,len:5,a:[850,.42,1],br:3600,gull:1},
+ {id:'spires',rg:5,bg:bgSpires,gr:grPave,len:5,a:[1500,.2,0],br:4400,song:1},
+ {id:'skyline',rg:5,bg:bgSkyline,gr:grPave,len:5,a:[450,.22,0],br:4000,pigeon:1},
+ {id:'bascule',rg:5,bg:bgBascule,gr:grQuay,len:5,a:[600,.3,1],br:4200,gull:1,clink:1},
  {id:'clocktower',rg:5,bg:bgClockTower,gr:grPave,len:5,a:[450,.2,0],br:4400,pigeon:1},
  {id:'cliffs',rg:5,bg:bgCliffs,gr:grBeach,len:5,a:[900,.5,1],br:5000,gull:1},
  {id:'wide',rg:6,bg:bgWide,leg:'home',gr:grWide,len:4,a:[650,.38,1],br:4800,gull:1},
@@ -992,6 +995,50 @@ function bgViaduct(z){sky(19);sun(LW*.76,104,28,'#fff0b0','rgba(255,240,180,.3)'
  ctx.fillStyle='#1c1c1f';rr(tx,dy-20,30,14,3);ctx.fill();ctx.fillRect(tx+22,dy-30,6,10);rr(tx-2,dy-28,12,10,2);ctx.fill();ctx.fillStyle='#c8102e';ctx.fillRect(tx,dy-8,30,2);
  for(let k=0;k<4;k++){const d=(t*30+k*16)%64;circ(tx+25-d*.9,dy-34-d*.5,5+d*.15,`rgba(255,255,255,${.6-d/110})`)}ctx.restore();
  hills('#7d5b8c',.4,GROUND-26,8,5);rep(.4,12,(hx,i)=>circ(hx,GROUND-12+hash(i)*8,2,'#b48ac6'))}
+
+/* honey-coloured college spires and a round domed library, a river with flat punts poled along, bunting */
+function bgSpires(z){sky(34);sun(LW*.2,104,28,'#ffe9a0','rgba(255,236,170,.35)');clouds('rgba(255,255,255,.9)');
+ hills('#9fbf86',.04,GROUND-130,8,5);
+ const x=lm(z,.12,.62),b=GROUND-96,S='#e3c98f',SD='#c9ad73';
+ ctx.fillStyle=S;ctx.fillRect(x-200,b-60,400,60);ctx.fillStyle=SD;for(let k=0;k<20;k++){ctx.fillRect(x-196+k*20,b-50,8,14);ctx.fillRect(x-196+k*20,b-26,8,14)}
+ const spire=(sx,h,w)=>{ctx.fillStyle=S;ctx.fillRect(sx-w/2,b-60-h*.45,w,h*.45);ctx.fillStyle=SD;ctx.fillRect(sx-w/2,b-60-h*.45,w,4);ctx.fillStyle=S;ctx.beginPath();ctx.moveTo(sx-w/2+2,b-60-h*.45);ctx.lineTo(sx,b-60-h);ctx.lineTo(sx+w/2-2,b-60-h*.45);ctx.fill();for(const d of[-w/2,w/2-4]){ctx.fillRect(sx+d,b-60-h*.45-12,4,12)}};
+ spire(x-150,150,22);spire(x-80,120,18);spire(x+110,170,24);spire(x+180,110,16);
+ ctx.fillStyle=S;ctx.fillRect(x-40,b-110,80,50);ctx.fillStyle=SD;for(let k=0;k<6;k++)ctx.fillRect(x-36+k*14,b-104,5,40);
+ ctx.fillStyle='#9aa7a0';ctx.beginPath();ctx.arc(x,b-110,40,Math.PI,0);ctx.fill();ctx.fillStyle=S;ctx.fillRect(x-6,b-162,12,14);ctx.beginPath();ctx.moveTo(x-7,b-162);ctx.lineTo(x,b-176);ctx.lineTo(x+7,b-162);ctx.fill();
+ ctx.fillStyle='#78a85a';ctx.fillRect(0,b,LW,14);rep(.14,60,(tx,i)=>{if(hash(i)<.4)return;circ(tx,b-4,14+hash(i+1)*6,'#5f9448')});
+ const RT=b+14,RB=GROUND-40;const g=ctx.createLinearGradient(0,RT,0,RB);g.addColorStop(0,'#6f9fb4');g.addColorStop(1,'#4d7f96');ctx.fillStyle=g;ctx.fillRect(0,RT,LW,RB-RT);
+ rep(.3,180,(px,i)=>{if(hash(i)<.3)return;const py=RT+14+hash(i+2)*(RB-RT-26)+Math.sin(t*1.2+i)*1;ctx.fillStyle='#7a5536';ctx.fillRect(px-26,py,52,6);ctx.fillStyle='#5e3f27';ctx.fillRect(px-26,py+6,52,2);
+  ctx.fillStyle=['#e63946','#2f6fd1','#3cb371'][i%3|0];rr(px+14,py-16,8,16,3);ctx.fill();circ(px+18,py-20,4,'#f1c9a5');ctx.strokeStyle='#4b3a2a';ctx.lineWidth=1.5;const lean=Math.sin(t*1.4+i)*.2;ctx.beginPath();ctx.moveTo(px+20+Math.sin(lean)*30,py-34);ctx.lineTo(px+20-Math.sin(lean)*6,py+14);ctx.stroke()});
+ ctx.fillStyle='#8c9a6e';ctx.fillRect(0,GROUND-40,LW,40);const fx=lm(z,.45,1.0);bunting(fx-150,fx-20,GROUND-80);bunting(fx+20,fx+150,GROUND-78);for(const px of[fx-150,fx-20,fx+20,fx+150])pole(px,GROUND-34,46)}
+
+/* a tall city skyline of glass towers, one a rounded gherkin shape with a diagonal green lattice, a big wheel, a black cab on the street */
+function bgSkyline(z){sky(35);sun(LW*.8,100,28,'#fff0b8','rgba(255,240,190,.3)');clouds('rgba(255,255,255,.85)');
+ rep(.04,40,(bx,i)=>{const h=40+hash(i)*70;ctx.fillStyle='#b6c3cf';ctx.fillRect(bx,GROUND-120-h,36,h+40)});
+ const x=lm(z,.1,.6),b=GROUND-60;
+ const wx=x-150,wy=b-120,wr=86;ctx.strokeStyle='#e6e9ee';ctx.lineWidth=3;ctx.beginPath();ctx.arc(wx,wy,wr,0,7);ctx.stroke();ctx.lineWidth=1.2;for(let k=0;k<16;k++){const a=k*Math.PI/8+t*.05;ctx.beginPath();ctx.moveTo(wx,wy);ctx.lineTo(wx+Math.cos(a)*wr,wy+Math.sin(a)*wr);ctx.stroke();circ(wx+Math.cos(a)*wr,wy+Math.sin(a)*wr,4,'#cfe6f0')}
+ ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(wx-30,b);ctx.lineTo(wx,wy);ctx.lineTo(wx+30,b);ctx.stroke();
+ for(const [dx,w,h,c] of [[-60,40,200,'#7f93a8'],[60,46,240,'#5f7890'],[118,36,170,'#90a4b6'],[-16,30,150,'#a3b3c2'],[170,40,210,'#6c829a']]){ctx.fillStyle=c;ctx.fillRect(x+dx,b-h,w,h);ctx.fillStyle='rgba(255,255,255,.18)';for(let r=0;r<h/14;r++)ctx.fillRect(x+dx+3,b-h+6+r*14,w-6,3)}
+ ctx.fillStyle='#4f6377';ctx.beginPath();ctx.moveTo(x+60,b-240);ctx.lineTo(x+83,b-290);ctx.lineTo(x+106,b-240);ctx.fill();
+ const gx=x+10,gh=230,gw=34;ctx.save();ctx.beginPath();ctx.moveTo(gx-gw*.55,b);ctx.bezierCurveTo(gx-gw*1.15,b-gh*.45,gx-gw*.9,b-gh*.85,gx,b-gh);ctx.bezierCurveTo(gx+gw*.9,b-gh*.85,gx+gw*1.15,b-gh*.45,gx+gw*.55,b);ctx.closePath();
+ const gg=ctx.createLinearGradient(gx-gw,0,gx+gw,0);gg.addColorStop(0,'#3f7f6a');gg.addColorStop(.5,'#8fc6b0');gg.addColorStop(1,'#3a6f5e');ctx.fillStyle=gg;ctx.fill();ctx.clip();
+ ctx.strokeStyle='rgba(20,50,40,.55)';ctx.lineWidth=1.4;for(let k=-14;k<14;k++){ctx.beginPath();ctx.moveTo(gx-gw*1.2,b+k*18);ctx.lineTo(gx+gw*1.2,b+k*18-48);ctx.stroke();ctx.beginPath();ctx.moveTo(gx+gw*1.2,b+k*18);ctx.lineTo(gx-gw*1.2,b+k*18-48);ctx.stroke()}ctx.restore();
+ ctx.fillStyle='#6b6f75';ctx.fillRect(0,b,LW,GROUND-b);ctx.fillStyle='#8a8e94';ctx.fillRect(0,b,LW,6);ctx.fillStyle='#f4f1e8';rep(.5,40,(lx)=>ctx.fillRect(lx,b+30,18,2));
+ const cx=lm(z,.5,1.05);cab(cx,b+44);phoneBox(cx+70,b+46)}
+
+/* a bridge with two tall gothic towers and high blue walkways, its roadway lifting and lowering over the river, a boat and a black cab */
+function bgBascule(z){sky(36);sun(LW*.22,100,28,'#ffe9a0','rgba(255,236,170,.35)');clouds('rgba(255,255,255,.88)');
+ rep(.04,44,(bx,i)=>{const h=30+hash(i)*60;ctx.fillStyle='#b9c4cc';ctx.fillRect(bx,GROUND-150-h,40,h+40)});
+ const RT=GROUND-130;sea(RT,'#4f7f99','#7aa7b8');
+ const x=lm(z,.12,.6),D=RT+4,S='#d8cdb6',SD='#b9ad94',Bl='#5d8fc4',half=80,lift=(Math.sin(t*.35)*.5+.5)*.55;
+ ctx.fillStyle='#8f877a';ctx.fillRect(x-half-40,D,40,GROUND-D);ctx.fillRect(x+half,D,40,GROUND-D);
+ for(const tx of[x-half-20,x+half+20]){ctx.fillStyle=S;ctx.fillRect(tx-22,D-170,44,170);ctx.fillStyle=SD;for(let k=0;k<4;k++)ctx.fillRect(tx-14,D-150+k*36,8,16),ctx.fillRect(tx+6,D-150+k*36,8,16);
+  ctx.fillStyle='#4a5560';ctx.beginPath();ctx.moveTo(tx-24,D-170);ctx.lineTo(tx,D-210);ctx.lineTo(tx+24,D-170);ctx.fill();for(const d of[-24,18])ctx.fillRect(tx+d,D-190,6,22)}
+ ctx.fillStyle=Bl;ctx.fillRect(x-half,D-150,half*2,10);ctx.fillRect(x-half,D-132,half*2,6);
+ ctx.strokeStyle=Bl;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-half-200,D-20);ctx.quadraticCurveTo(x-half-80,D-100,x-half-20,D-170);ctx.moveTo(x+half+20,D-170);ctx.quadraticCurveTo(x+half+80,D-100,x+half+200,D-20);ctx.stroke();
+ ctx.fillStyle=Bl;for(const [px,sg] of[[x-half,1],[x+half,-1]]){ctx.save();ctx.translate(px,D);ctx.rotate(-sg*lift);ctx.fillRect(sg>0?0:-half,-6,half,8);ctx.restore()}
+ ctx.fillStyle=Bl;ctx.fillRect(x-half-200,D-6,120+20,8);ctx.fillRect(x+half+60,D-6,140,8);
+ const bx=x-40+Math.sin(t*.3)*30;ctx.fillStyle='#f4f1e8';ctx.beginPath();ctx.moveTo(bx-34,D+40);ctx.lineTo(bx+40,D+40);ctx.lineTo(bx+30,D+54);ctx.lineTo(bx-28,D+54);ctx.fill();ctx.fillStyle='#d23b3b';ctx.fillRect(bx-10,D+28,24,12);
+ ctx.fillStyle='#a49d8f';ctx.fillRect(0,GROUND-24,LW,24);cab(lm(z,.5,1.0),GROUND-10)}
 
 /* the glass shard and the gherkin far off, the riverside palace and its clock tower, the big wheel, a red bus */
 function bgClockTower(z){sky(20);sun(LW*.86,92,28,'#ffe9a0','rgba(255,236,170,.35)');clouds('rgba(255,255,255,.9)');
