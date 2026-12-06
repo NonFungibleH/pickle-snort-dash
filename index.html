@@ -87,10 +87,22 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #start:active{animation:none}
 .go.how3{font-size:16px;padding:10px 22px;min-height:44px;background:transparent;border:2px solid rgba(255,255,255,.5);box-shadow:none;margin-top:8px}
 .go.how3:active{transform:translateY(2px);background:rgba(255,255,255,.12);box-shadow:none}
+.gear-btn{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);color:#fff;display:grid;place-items:center;border:0;cursor:pointer;font-size:22px;line-height:1}
+.gear-btn:active{transform:scale(.92)}
+.tog{position:relative;width:52px;height:30px;border-radius:999px;background:rgba(0,0,0,.18);transition:background .18s;flex:none;border:0;cursor:pointer}
+.tog[aria-checked=true]{background:#5ec860}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .18s}
+.tog[aria-checked=true]::after{left:calc(100% - 27px)}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(60,100,40,.12)}
+.srow:last-of-type{border-bottom:0}
+.srow label{font-weight:800;font-size:16px;color:#3c5e28}
+.go.danger{background:transparent;color:#b02020;border:2px solid rgba(180,30,30,.4);box-shadow:none;font-size:15px;padding:9px 18px;min-height:44px}
+.go.danger:active{transform:translateY(2px);background:rgba(220,30,30,.07);box-shadow:none}
 </style>
 <main class="stage" id="stage"><canvas id="cv" aria-label="Pickle's Dash — tap to make Pickle the pug snort and fly between pickle jars"></canvas>
 <div class="snd"><button id="muM" aria-pressed="true" aria-label="Music"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></button><button id="muS" aria-pressed="true" aria-label="Sound effects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
 <div class="ov title" id="menu">
+<button class="gear-btn" id="settBtn" aria-label="Open settings">⚙️</button>
 <header class="logo"><div class="l1">Pickle's Dash</div><div class="strap">Tiny legs. Mighty snorts.</div></header>
 <canvas id="menuPug" width="320" height="320" style="position:static;inset:auto;width:160px;height:160px;display:block;margin:0 auto 4px"></canvas>
 <div class="bottom"><div class="modes" id="modes"><button data-m="easy" aria-pressed="false">Easy</button><button data-m="std" aria-pressed="false">Standard</button></div><br><button class="go big" id="start">Play</button><p class="small best" id="best1"></p><button class="go how3" id="howBtn">? How to play</button>
@@ -104,7 +116,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <li><canvas data-i="gull"></canvas><span>Steer clear of the <b>seagulls</b></span></li>
 </ul><button class="go" id="go2">Let's go!</button></div></div>
 <div class="ov hide" id="over"><div class="card"><h2 id="ovT">Bonk!</h2><div class="big" id="ovS">0</div>
-<div class="row"><span id="ovB">Best 0</span><span id="ovP">0 pickles</span></div><div class="medal hide" id="ovM"></div><div id="ovF" class="hide"><canvas id="famC" width="320" height="260" style="position:static;inset:auto;width:160px;height:130px;display:block;margin:0 auto 10px"></canvas><p class="small" style="margin:0 0 14px">New best! So proud of you! 🐾</p></div><div id="ovA" class="hide"><canvas id="catC" width="320" height="260" style="position:static;inset:auto;width:160px;height:130px;display:block;margin:0 auto"></canvas><p class="small" id="catMsg" style="margin:0 0 14px">Not impressed.</p></div><div class="lbw hide" id="lbForm"><p class="small" style="margin:0 0 8px">Put your initials on the board</p><div class="ini"><input id="ini" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your name (up to 6 letters)"><button class="go sm" id="save">Save</button></div><p class="small" id="lbMsg" style="margin:0 0 10px" aria-live="polite"></p></div><ol class="lb hide" id="lbOver"></ol><div><button class="go" id="again">Again</button></div></div></div>
+<div class="row"><span id="ovB">Best 0</span><span id="ovP">0 pickles</span></div><div class="medal hide" id="ovM"></div><div id="ovF" class="hide"><canvas id="famC" width="320" height="260" style="position:static;inset:auto;width:160px;height:130px;display:block;margin:0 auto 10px"></canvas><p class="small" style="margin:0 0 14px">New best! Pickle is unstoppable! 🐾</p></div><div id="ovA" class="hide"><canvas id="catC" width="320" height="260" style="position:static;inset:auto;width:160px;height:130px;display:block;margin:0 auto"></canvas><p class="small" id="catMsg" style="margin:0 0 14px">Not impressed.</p></div><div class="lbw hide" id="lbForm"><p class="small" style="margin:0 0 8px">Put your initials on the board</p><div class="ini"><input id="ini" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your name (up to 6 letters)"><button class="go sm" id="save">Save</button></div><p class="small" id="lbMsg" style="margin:0 0 10px" aria-live="polite"></p></div><ol class="lb hide" id="lbOver"></ol><div><button class="go" id="again">Again</button></div></div></div>
+<div class="ov hide" id="settings"><div class="card" style="max-width:340px;padding:24px 20px"><h2 style="margin:0 0 20px;font-size:22px">⚙️ Settings</h2>
+<div class="srow"><label>Sound effects</label><button class="tog" id="settSfx" role="switch" aria-checked="true" aria-label="Sound effects toggle"></button></div>
+<div class="srow"><label>Music</label><button class="tog" id="settMus" role="switch" aria-checked="true" aria-label="Music toggle"></button></div>
+<div class="srow" id="haptRow" style="display:none"><label>Vibration</label><button class="tog" id="settHap" role="switch" aria-checked="true" aria-label="Vibration toggle"></button></div>
+<div style="margin-top:20px;text-align:center"><button class="go danger" id="resetBest" style="width:100%">Reset best score</button><p class="small" id="resetMsg" style="margin:8px 0 0;min-height:18px" aria-live="polite"></p></div>
+<div style="margin-top:16px"><button class="go" id="settClose" style="width:100%">Done</button></div>
+</div></div>
 </main>
 <script>
 {
@@ -113,8 +132,10 @@ const cv=$('cv'),stage=$('stage');let ctx=cv.getContext('2d');
 const GH=600,GROUND=540,JW=62,SPACING=250;
 let W=400,H=600,K=1,dpr=1,LW=400;
 let state='menu',t=0,last=0,muted=false,ac=null;
-let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,cough,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,banner=null,cat=null,catCd=6,family=null,bestAtStart=0,hp=3,hurtT=0,power=0;
-let best=0,lastRunMs=0,famCardOn=false,catSmug=false;function diff(){const m=MODES[mode];const s=score*(mode==='easy'?.55:1);const p1=Math.min(s,60),p2=Math.max(0,s-60);return{speed:Math.min(310,m.spd0+p1*1.4+p2*.5),gap:Math.max(100,m.gap-p1*1.1-p2*.3),swing:Math.min(200,115+p1*1.4+p2*.4),spacing:Math.max(175,250-p1*.9-p2*.2),gull:Math.min(.4,.15+s*.003)}}
+let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,cough,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,banner=null,cat=null,catCd=6,hp=3,hurtT=0,power=0;
+let best=0,lastRunMs=0,famCardOn=false,catSmug=false;
+let hapticOn=true;try{hapticOn=localStorage.getItem('pickleHaptic')!=='off'}catch(e){}
+function haptic(ms){if(!hapticOn||!navigator.vibrate)return;try{navigator.vibrate(ms)}catch(e){}}function diff(){const m=MODES[mode];const s=score*(mode==='easy'?.55:1);const p1=Math.min(s,60),p2=Math.max(0,s-60);return{speed:Math.min(310,m.spd0+p1*1.4+p2*.5),gap:Math.max(100,m.gap-p1*1.1-p2*.3),swing:Math.min(200,115+p1*1.4+p2*.4),spacing:Math.max(175,250-p1*.9-p2*.2),gull:Math.min(.4,.15+s*.003)}}
 const MODES={easy:{hearts:5,gap:205,spd0:150,spdMax:172},std:{hearts:3,gap:175,spd0:165,spdMax:195}};
 let mode='std';try{if(localStorage.getItem('pickleMode')==='easy')mode='easy'}catch(e){}
 function bestKey(){return mode==='easy'?'pickleFlapBestEasy':'pickleFlapBest'}
@@ -124,7 +145,7 @@ function resize(){const r=stage.getBoundingClientRect();dpr=Math.min(window.devi
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 const hash=i=>{const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v)};
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mod=(a,b)=>((a%b)+b)%b;
-function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];zone=0;prevZone=0;zBlend=1;banner=null;cat=null;catCd=8+(Math.random()*7|0);family=null;bestAtStart=best;hp=MODES[mode].hearts;hurtT=0;power=0;score=0;pickles=0;wheeze=0;cough=0;speed=170;shake=0;flash=0;deadT=0}
+function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];zone=0;prevZone=0;zBlend=1;banner=null;cat=null;catCd=8+(Math.random()*7|0);hp=MODES[mode].hearts;hurtT=0;power=0;score=0;pickles=0;wheeze=0;cough=0;speed=170;shake=0;flash=0;deadT=0}
 reset();
 
 /* ---------- sound ---------- */
@@ -201,8 +222,8 @@ function flap(){
 function newJar(x){const D=diff(),gh=D.gap,lo=70+gh/2,hi=GROUND-60-gh/2;const prev=jars.length?jars[jars.length-1].gy:GH*.45;const gy=clamp(prev+rnd(-D.swing,D.swing),lo,hi);if(Math.random()<.5){const treat=score>=5&&Math.random()<.14;const heart=!treat&&score>=15&&hp<MODES[mode].hearts&&Math.random()<.1;pks.push({x:x+JW/2,y:gy+rnd(-gh*.2,gh*.2),treat,heart})}
  if(score>=20&&Math.random()<D.gull){const side=gy<GH*.45?1:-1;gulls.push({x:x+JW+D.spacing/2,y:clamp(gy+side*rnd(80,110),70,GROUND-90),ph:rnd(0,6)})}
  return{x,gy,gh,passed:false}}
-function hurt(){hp--;if(hp<=0){die();return true}hurtT=1.6;shake=.25;sfx.bonk();P.vy=-380;txt('Ouch!',P.x+30,P.y-40,'#ff8fb8',26);return false}
-function die(){if(state!=='play')return;family=null;cat=null;power=0;lastRunMs=performance.now()-runStart;state='dead';shake=.35;flash=1;deadT=0;sfx.bonk();P.vy=-340;P.rotV=18;
+function hurt(){hp--;if(hp<=0){die();return true}hurtT=1.6;shake=.25;sfx.bonk();haptic(25);P.vy=-380;txt('Ouch!',P.x+30,P.y-40,'#ff8fb8',26);return false}
+function die(){if(state!=='play')return;cat=null;power=0;lastRunMs=performance.now()-runStart;state='dead';shake=.35;flash=1;deadT=0;sfx.bonk();haptic([55,30,55]);P.vy=-340;P.rotV=18;
  const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),String(best))}catch(e){}}
  $('ovT').textContent=nb&&score>0?'New best!':['Bonk!','Splat!','Oof!','Snrrk!'][Math.random()*4|0];
  $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').textContent=pickles+(pickles===1?' pickle':' pickles');
@@ -229,11 +250,11 @@ function update(dt){
  P.rot+=(clamp(P.vy/850,-.45,1.2)-P.rot)*Math.min(1,dt*12);
  scrollX+=speed*dt;
  if(jars[jars.length-1].x<LW+40-D.spacing)jars.push(newJar(jars[jars.length-1].x+D.spacing));
- for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(!family&&bestAtStart>=3&&score===bestAtStart+1){family={t:0};sfx.cheer()}if(--catCd<=0&&!cat){cat={t:0,done:false,state:'sit'};catCd=25+(Math.random()*11|0);sfx.meow()}const z=zoneFor(score);if(z!==zone){prevZone=zone;zone=z;zBlend=0;sfx.zone()}}}
+ for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat){cat={t:0,done:false,state:'sit'};catCd=25+(Math.random()*11|0);sfx.meow()}const z=zoneFor(score);if(z!==zone){prevZone=zone;zone=z;zBlend=0;sfx.zone()}}}
  jars=jars.filter(j=>j.x>-120);
  for(const p of pks){if(p.rise&&p.tx!=null){p.x+=(p.tx-p.x)*Math.min(1,dt*4);p.y+=(p.ty-p.y)*Math.min(1,dt*4);if(Math.abs(p.tx-p.x)<3){p.rise=false;p.tx=null}continue}p.x-=speed*dt;if(p.rise){p.y+=(p.ty-p.y)*Math.min(1,dt*6);if(Math.abs(p.ty-p.y)<1)p.rise=false}}
  
- if(family){family.t+=dt;if(family.t>2.5)family=null}
+ 
  if(cat){cat.t+=dt;const at=cat.t;
   cat.state=at>.7&&at<1.2?'bat':'sit';
   if(at>.8&&!cat.done){cat.done=true;const cx=LW-95;let a=null,b=null;for(const j of jars){if(j.x+JW<cx)a=j;else if(!b&&j.x>cx)b=j}
@@ -411,13 +432,7 @@ function drawPerson(x,y,H,o){
 }
 const FAM=[{dx:0,H:112,hair:'#a8743a',style:'curly',beard:1,glasses:1,coat:'#2f3640'},{dx:36,H:104,hair:'#8e3a24',style:'long',coat:'#c9a03a'},
  {dx:70,H:86,hair:'#e6cc8a',style:'straight',coat:'#1f6b6b',lead:1},{dx:100,H:76,hair:'#b07a3e',style:'curls',coat:'#e9e4d8'}];
-function drawFamilyCard(){const c=$('famC'),k=c.getContext('2d'),old=ctx;ctx=k;k.setTransform(2,0,0,2,0,0);k.clearRect(0,0,160,130);
- for(const p of FAM)drawPerson(28+p.dx,128,p.H*.95,p);
- k.save();k.translate(130,26-Math.abs(Math.sin(t*3))*6);k.fillStyle='#ff5fa2';k.beginPath();k.moveTo(0,8);k.bezierCurveTo(-16,-4,-8,-16,0,-7);k.bezierCurveTo(8,-16,16,-4,0,8);k.fill();k.restore();ctx=old}
-function drawFamily(){const a=family.t,off=a<.35?(1-a/.35)**2*160:a>2.1?((a-2.1)/.4)**2*160:0;
- for(const p of FAM)drawPerson(26+p.dx,GH+10+off,p.H,p);
- const hy=GH-150+off-Math.sin(a*3)*6;ctx.save();ctx.translate(76,hy);ctx.fillStyle='#ff5fa2';ctx.beginPath();ctx.moveTo(0,8);ctx.bezierCurveTo(-16,-4,-8,-16,0,-7);ctx.bezierCurveTo(8,-16,16,-4,0,8);ctx.fill();ctx.restore();
- if(a>.35&&a<1.9){ctx.globalAlpha=Math.min(1,(1.9-a)*3);outlined('New best!',LW/2,GH-210+off,34,'#ff8fb8',8);ctx.globalAlpha=1}}
+function drawFamilyCard(){const c=$('famC'),k=c.getContext('2d'),old=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,320,260);k.setTransform(2.2,0,0,2.2,0,0);const bob=Math.sin(t*6)*2.5;drawPickle(73,64+bob,Math.sin(t*4)*.1,t%0.55,false,false);k.setTransform(1,0,0,1,0,0);const hy=50-Math.abs(Math.sin(t*3))*8;k.save();k.translate(220,hy);k.fillStyle='#ff5fa2';k.beginPath();k.moveTo(0,12);k.bezierCurveTo(-24,-6,-12,-24,0,-10);k.bezierCurveTo(12,-24,24,-6,0,12);k.fill();k.restore();ctx=old}
 
 /* Lagoon: shingle bank with beach houses, calm lagoon, swans, reeds */
 function turbines(HZ){rep(.04,58,(x,i)=>{const h=30+hash(i)*10;ctx.fillStyle='#eef3f7';ctx.fillRect(x-1,HZ-h,2,h);ctx.save();ctx.translate(x,HZ-h);ctx.rotate(t*1.6+i);for(let k=0;k<3;k++){ctx.rotate(2.094);ctx.fillRect(-1,0,2,-13)}ctx.restore()})}
@@ -636,7 +651,7 @@ function drawPickle(x,y,rot,flapT,wz,dead){
 function draw(){
  ctx.setTransform(dpr*K,0,0,dpr*K,0,0);
  if(shake>0)ctx.translate(rnd(-6,6),rnd(-6,6));
- layer(bgZ);jars.forEach(drawJar);pks.forEach(drawPk);gulls.forEach(drawGull);layer(groundZ);if(family)drawFamily();if(cat){const a=cat.t,off=a<.35?(1-a/.35)**2*150:a>2.2?((a-2.2)/.4)**2*150:0;drawCat(LW-60,GH+8+off,1.7,cat.state);if(a>.35&&a<1.8){ctx.globalAlpha=Math.min(1,(1.8-a)*3);outlined('Meow!',LW-80,GH-150+off,34,'#ffb35c',7);ctx.globalAlpha=1}}
+ layer(bgZ);jars.forEach(drawJar);pks.forEach(drawPk);gulls.forEach(drawGull);layer(groundZ);if(cat){const a=cat.t,off=a<.35?(1-a/.35)**2*150:a>2.2?((a-2.2)/.4)**2*150:0;drawCat(LW-60,GH+8+off,1.7,cat.state);if(a>.35&&a<1.8){ctx.globalAlpha=Math.min(1,(1.8-a)*3);outlined('Meow!',LW-80,GH-150+off,34,'#ffb35c',7);ctx.globalAlpha=1}}
  if(state!=='menu')ell(P.x+2,GROUND+4,26*clamp(1-(GROUND-P.y)/500,.3,1),5,'rgba(60,40,20,.22)');
  for(const p of parts){ctx.fillStyle=`rgba(${p.c},${Math.max(0,p.life/p.max)})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
  if(state==='play'&&power>0){const on=power>1.2||Math.floor(t*10)%2;if(on){circ(P.x+4,P.y,40+Math.sin(t*10)*3,'rgba(255,214,90,.28)');circ(P.x+4,P.y,30,'rgba(255,236,150,.3)');ctx.strokeStyle='#ffd23f';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.arc(P.x+4,P.y,38,-Math.PI/2,-Math.PI/2+Math.PI*2*power/5);ctx.stroke()}if(Math.random()<.5)parts.push({x:P.x-10+rnd(-10,10),y:P.y+rnd(-14,14),vx:-speed*.5,vy:rnd(-30,30),g:0,life:.5,max:.5,r:rnd(1.5,3.5),c:'255,214,90'})}
@@ -683,6 +698,15 @@ addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'){if(e.key
 document.addEventListener('contextmenu',e=>e.preventDefault());
 $('start').addEventListener('click',play);$('go2').addEventListener('click',play);$('save').addEventListener('click',lbSave);$('howBtn').addEventListener('click',showHow);lbLoad();$('again').addEventListener('click',play);
 $('muM').addEventListener('click',()=>setMusic(!musicOn));$('muS').addEventListener('click',()=>setSfx(!sfxOn));setMusic(musicOn);setSfx(sfxOn);
+function openSett(){$('settings').classList.remove('hide');$('menu').classList.add('hide');$('settSfx').setAttribute('aria-checked',String(sfxOn));$('settMus').setAttribute('aria-checked',String(musicOn));$('settHap').setAttribute('aria-checked',String(hapticOn));if(navigator.vibrate)$('haptRow').style.display=''}
+function closeSett(){$('settings').classList.add('hide');if(state==='menu')$('menu').classList.remove('hide')}
+$('settBtn').addEventListener('click',openSett);
+$('settClose').addEventListener('click',closeSett);
+$('settSfx').addEventListener('click',()=>{setSfx(!sfxOn);$('settSfx').setAttribute('aria-checked',String(sfxOn))});
+$('settMus').addEventListener('click',()=>{setMusic(!musicOn);$('settMus').setAttribute('aria-checked',String(musicOn))});
+$('settHap').addEventListener('click',()=>{hapticOn=!hapticOn;try{localStorage.setItem('pickleHaptic',hapticOn?'on':'off')}catch(e){}$('settHap').setAttribute('aria-checked',String(hapticOn));haptic(30)});
+let _rState='';
+$('resetBest').addEventListener('click',()=>{if(_rState==='pending'){try{localStorage.removeItem('pickleFlapBest');localStorage.removeItem('pickleFlapBestEasy')}catch(e){}best=0;$('best1').textContent='';$('resetMsg').textContent='Done — fresh start! 🐾';_rState='';$('resetBest').textContent='Reset best score';setTimeout(()=>{$('resetMsg').textContent=''},2500)}else{_rState='pending';$('resetBest').textContent='Tap again to confirm';$('resetMsg').textContent='This clears your high score permanently.';setTimeout(()=>{if(_rState==='pending'){_rState='';$('resetBest').textContent='Reset best score';$('resetMsg').textContent=''}},3000)}});
 function setMode(m){mode=m;try{localStorage.setItem('pickleMode',m)}catch(e){}for(const b of document.querySelectorAll('#modes button')){const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}loadBest();$('best1').textContent=best>0?`Best: ${best}`:'';lbTop=[];lbLoad()}
 for(const b of document.querySelectorAll('#modes button'))b.addEventListener('click',()=>setMode(b.dataset.m));
 setMode(mode);
