@@ -146,7 +146,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 </ul><button class="go" id="go2">Let's go!</button></div></div>
 <div class="ov hide" id="over"><div class="card"><h2 id="ovT">Bonk!</h2><div class="big" id="ovS">0</div>
 <div class="row"><span id="ovB">Best 0</span><span id="ovP">0 pickles</span></div><div class="medal hide" id="ovM"></div><p class="small hide" id="ovU" style="margin:0 0 10px;color:#b5651d;font-weight:800;opacity:1"></p>
-<div class="acts"><button class="go" id="again">Again</button><button class="go sm icon hide" id="shareBtn" aria-label="Share your score">📤</button><button class="go sm icon" id="ovWard" aria-label="Open the wardrobe">🎩</button></div>
+<div class="acts"><button class="go" id="again">Again</button><button class="go sm icon hide" id="shareBtn" aria-label="Share your score">📤</button><button class="go sm icon" id="ovWard" aria-label="Open the wardrobe">🎩</button></div><button class="linkbtn hide" id="ovNoAds">Remove ads</button><p class="small" id="ovIapMsg" style="margin:0;font-weight:800"></p>
 <div id="ovF" class="hide"><canvas id="famC" width="320" height="260" style="position:static;inset:auto;width:120px;height:98px;display:block;margin:0 auto 6px"></canvas><p class="small" style="margin:0 0 12px">New best! Pickle is unstoppable! 🐾</p></div><div id="ovA" class="hide"><canvas id="catC" width="320" height="260" style="position:static;inset:auto;width:120px;height:98px;display:block;margin:0 auto"></canvas><p class="small" id="catMsg" style="margin:0 0 12px">Not impressed.</p></div>
 <div class="lbw hide" id="lbForm"><p class="small" style="margin:0 0 8px">Put your initials on the board</p><div class="ini"><input id="ini" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your name (up to 6 letters)"><button class="go sm" id="save">Save</button></div><p class="small" id="lbMsg" style="margin:0 0 10px" aria-live="polite"></p></div><ol class="lb hide" id="lbOver"></ol></div></div>
 <div class="ov hide" id="cont"><div class="card"><h2>Keep going?</h2><div class="big" id="contS">0</div><p>Watch a short video and Pickle carries on from here.</p><button class="go" id="contYes">▶ Continue</button><div class="cbar"><i id="contBar"></i></div><button class="linkbtn" id="contNo">No thanks</button></div></div>
@@ -156,6 +156,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="ov hide" id="settings"><div class="card" style="max-width:340px;padding:24px 20px"><h2 style="margin:0 0 20px;font-size:22px">⚙️ Settings</h2>
 <div class="srow"><label>Sound effects</label><button class="tog" id="settSfx" role="switch" aria-checked="true" aria-label="Sound effects toggle"></button></div>
 <div class="srow"><label>Music</label><button class="tog" id="settMus" role="switch" aria-checked="true" aria-label="Music toggle"></button></div>
+<div class="srow hide" id="iapRow"><label id="iapLbl">Remove ads</label><button class="go sm" id="iapBuy" style="font-size:16px;min-height:44px">£2.99</button></div>
+<div class="hide" id="restRow" style="text-align:center"><button class="linkbtn" id="iapRest">Restore purchases</button></div>
+<p class="small" id="iapMsg" style="margin:4px 0 0;font-weight:800"></p>
 <div class="srow hide" id="privRow"><label>Privacy choices</label><button class="go sm" id="privBtn" style="font-size:16px;min-height:44px">Manage</button></div>
 <div class="srow" id="haptRow" style="display:none"><label>Vibration</label><button class="tog" id="settHap" role="switch" aria-checked="true" aria-label="Vibration toggle"></button></div>
 <div style="margin-top:20px;text-align:center"><button class="go danger" id="resetBest" style="width:100%">Reset best score</button><p class="small" id="resetMsg" style="margin:8px 0 0;min-height:18px" aria-live="polite"></p></div>
@@ -283,7 +286,7 @@ function die(){if(state!=='play')return;cat=null;power=0;lastRunMs=performance.n
  setTimeout(()=>{if(state!=='dead')return;if(ads&&rewardReady&&!continued&&score>=3)showCont();else endRun()},800)}
 function endRun(){const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),String(best))}catch(e){}try{const gc=(parseInt(localStorage.getItem('pickleGc')||0)+1);localStorage.setItem('pickleGc',gc);if(gc===3||gc===10||gc===25)requestReview()}catch(e){}}
  try{localStorage.setItem('pickleGames',String((+localStorage.getItem('pickleGames')||0)+1))}catch(e){}
-  const tot=bankRun(pickles),un=medalUnlocks(score);$('ovU').textContent=un.map(n=>n+' unlocked!').join(' ');$('ovU').classList.toggle('hide',!un.length);updBank();
+  const tot=bankRun(pickles),un=medalUnlocks(score);updIap();$('ovIapMsg').textContent='';$('ovU').textContent=un.map(n=>n+' unlocked!').join(' ');$('ovU').classList.toggle('hide',!un.length);updBank();
  $('ovT').textContent=nb&&score>0?'New best!':['Bonk!','Splat!','Oof!','Snrrk!'][Math.random()*4|0];
  $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').textContent='+'+pickles+(pickles===1?' pickle':' pickles')+' · '+tot+' saved';
  const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<10&&!famEnd;catSmug=smug;$('ovA').classList.toggle('hide',!smug);if(smug){const cm=score===0?'Not a single jar.':score<3?'My nap was more impressive.':score<6?'Not impressed.':score<8?'Could be worse. Marginally.':'Bold of you to call that flying.';try{$('catMsg').textContent=cm}catch(e){}drawCatCard()}
@@ -953,7 +956,18 @@ function setNoAds(v){noAds=!!v;try{if(noAds)localStorage.setItem('pickleNoAds','
 async function iapCheck(){if(!IAP)return;let r;try{r=await IAP.getPurchases({productType:'inapp',onlyCurrentEntitlements:true})}catch(e){return}setNoAds(ownsNoAds(r&&r.purchases))}
 async function iapBoot(){if(!IAP)return;try{const b=await IAP.isBillingSupported();if(!b||!b.isBillingSupported)IAP=null}catch(e){IAP=null}if(!IAP){updIap();return}
  try{const r=await IAP.getProducts({productIdentifiers:[NOADS_ID],productType:'inapp'}),p=r&&r.products&&r.products[0];if(p&&p.priceString)iapPrice=p.priceString}catch(e){}updIap();await iapCheck()}
-function updIap(){}
+const IAP_MSG={bought:'Thanks! Ads removed 🐾',pending:'Payment pending, ads go once it clears',failed:"Couldn't complete the purchase, try again"};let iapBusy=false;
+function updIap(){const on=!!IAP;let g=0;try{g=+localStorage.getItem('pickleGames')||0}catch(e){}
+ $('iapRow').classList.toggle('hide',!on);$('restRow').classList.toggle('hide',!on||noAds);$('iapLbl').textContent=noAds?'Ads removed ✓':'Remove ads';$('iapBuy').classList.toggle('hide',noAds);$('iapBuy').textContent=iapPrice;
+ $('ovNoAds').textContent='Remove ads · '+iapPrice;$('ovNoAds').classList.toggle('hide',!(on&&!noAds&&g>=3))}
+function iapSay(s){$('iapMsg').textContent=s;$('ovIapMsg').textContent=s}
+async function buyNoAds(){if(!IAP)return'failed';if(iapBusy)return'busy';iapBusy=true;$('iapBuy').disabled=true;iapSay('');let res;
+ try{const tx=await IAP.purchaseProduct({productIdentifier:NOADS_ID,productType:'inapp'});if(ownsNoAds([{...tx,productIdentifier:(tx&&tx.productIdentifier)||NOADS_ID}])){setNoAds(true);res='bought'}else res='pending'}
+ catch(e){res=/cancel/i.test(String((e&&(e.message||e.code))||e))?'cancelled':'failed'}
+ iapBusy=false;$('iapBuy').disabled=false;iapSay(IAP_MSG[res]||'');if(res==='bought'){sfx.cheer();haptic(25)}return res}
+async function restoreNoAds(){if(!IAP||iapBusy)return false;iapBusy=true;iapSay('');let found=false,msg='';
+ try{try{await IAP.restorePurchases()}catch(e){}const r=await IAP.getPurchases({productType:'inapp',onlyCurrentEntitlements:true});found=ownsNoAds(r&&r.purchases);msg=found?'Ads removed 🐾':'No purchase found';if(found)setNoAds(true)}
+ catch(e){msg="Couldn't reach the store, try again"}iapBusy=false;iapSay(msg);return found}
 async function adsBoot(){const M=CAP('AdMob');if(!M)return;
  try{await M.initialize({initializeForTesting:ADS.test,maxAdContentRating:'ParentalGuidance'});
   let ci=await M.requestConsentInfo();
@@ -1015,6 +1029,7 @@ async function shareScore(){const url='https://pickles-snort-dash.vercel.app',te
  }catch(e){if(tried&&(e&&e.name==='AbortError'||/cancel/i.test(e&&e.message||'')))return}
  if(!(await nativeShare(text,url))&&navigator.share){try{await navigator.share({text,url})}catch(e){}}}
 $('shareBtn').addEventListener('click',shareScore);
+$('iapBuy').addEventListener('click',buyNoAds);$('ovNoAds').addEventListener('click',buyNoAds);$('iapRest').addEventListener('click',restoreNoAds);
 $('privBtn').addEventListener('click',async()=>{try{await CAP('AdMob')?.showPrivacyOptionsForm()}catch(e){}});
 function openSett(){$('settings').classList.remove('hide');$('menu').classList.add('hide');$('settSfx').setAttribute('aria-checked',String(sfxOn));$('settMus').setAttribute('aria-checked',String(musicOn));$('settHap').setAttribute('aria-checked',String(hapticOn));if(navigator.vibrate||IS_NATIVE)$('haptRow').style.display=''}
 let wardFrom='menu',wardOpen=false,wardTab='hat',wardP=[],wardPT=0;
