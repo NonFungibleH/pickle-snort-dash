@@ -1,0 +1,17 @@
+node_modules
+api
+lib
+assets
+.git
+.vercel
+og-image.png
+README.md
+CLAUDE.md
+icon-gen.html
+privacy-policy.html
+capacitor.config.json
+package.json
+package-lock.json
+.gitignore
+.capacitorignore
+.npmrc

@@ -3,6 +3,24 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@capacitor-community/admob": "^9.0.0",
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.1.0",
+    "@capacitor/screen-orientation": "^9.0.2",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
+    "capacitor-rate-app": "^4.0.3",
     "redis": "^4.7.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.0"
+  },
+  "scripts": {
+    "build": "cp index.html www/",
+    "sync": "npm run build && npx cap sync"
   }
 }

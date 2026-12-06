@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Icon Generator</title>
+<style>body{margin:20px;font-family:sans-serif;background:#1a1a2e;color:#eee}canvas{border:1px solid #444;display:block;margin:8px 0}</style>
+</head>
+<body>
+<h2>Pickle's Dash — Asset Generator</h2>
+<canvas id="icon" width="1024" height="1024"></canvas>
+<canvas id="fg" width="1024" height="1024"></canvas>
+<canvas id="splash" width="2732" height="2732"></canvas>
+<script>
+let ctx, hurtT=0, t=0.05;
+function ell(x,y,rx,ry,c,r=0){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,rx,ry,r,0,Math.PI*2);ctx.fill()}
+function circ(x,y,r,c){ell(x,y,r,r,c)}
+function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,Math.max(.1,w),Math.max(.1,h),Math.min(r,Math.abs(h)/2,Math.abs(w)/2));else ctx.rect(x,y,w,h)}
+function drawPickle(x,y,rot,flapT,wz,dead){
+ const FAWN='#e8c596',CREAM='#f4e3c3',SH='#cfa775',DARK='#231913',EAR='#3a2a20';
+ const up=flapT<.16;
+ ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(1.15,1.15);
+ ctx.strokeStyle=CREAM;ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.arc(-29,-4,6,.4,Math.PI*1.8);ctx.stroke();
+ ell(-22,13,6,9,SH);
+ ell(-12,6,20,15,FAWN);ell(-14,-3,16,6,'rgba(196,146,92,.35)');ell(-5,12,13,8,CREAM);ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-8,15);ctx.lineTo(-7,19);ctx.moveTo(-4,15);ctx.lineTo(-3,20);ctx.moveTo(0,14);ctx.lineTo(1,18);ctx.stroke();
+ const pd=up?-4:3;ell(-1,20+pd,5,8,CREAM);ell(10,19+pd,5,8,CREAM);for(const [nx,ny] of [[-3,27],[-.5,27.6],[8,26],[10.5,26.6]])circ(nx,ny+pd,.9,'#8a6a50');ctx.strokeStyle=SH;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-2,25+pd);ctx.lineTo(-2,28+pd);ctx.moveTo(10,24+pd);ctx.lineTo(10,27+pd);ctx.stroke();
+ ctx.save();ctx.translate(-8,-22);ctx.rotate(up?-1:-.15);ell(-7,3,11,7,EAR,-.35);ctx.restore();
+ circ(6,-4,24,FAWN);
+ ell(4,-21,8,5,'rgba(110,75,45,.35)');
+ ctx.strokeStyle='#bd915d';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(-2,-13);ctx.quadraticCurveTo(6,-17,14,-13);ctx.moveTo(1,-17);ctx.quadraticCurveTo(7,-20,12,-17);ctx.stroke();
+ ell(17,7,16,14,DARK);ell(4,-6,9,8.5,DARK);ell(21,-7,8,8,DARK);ell(12,0,10,7,DARK);
+ circ(4,-6,6,'#2c1b12');circ(4.6,-6,4,'#0b0705');circ(6.6,-8.6,1.9,'#fff');circ(2.6,-4,.8,'rgba(255,255,255,.8)');
+ circ(21,-7,5.2,'#2c1b12');circ(21.6,-7,3.5,'#0b0705');circ(23.2,-9.2,1.6,'#fff');
+ ctx.strokeStyle='#ff5fa2';ctx.lineWidth=4.5;ctx.lineCap='round';ctx.beginPath();ctx.arc(6,-4,23,1.95,2.85);ctx.stroke();circ(-11,12.5,2.8,'#f2c94c');circ(-11.8,11.6,.9,'#fff6c8');
+ ell(29,-1,5.5,4,'#0b0706');circ(28,-2.6,1.3,'rgba(255,255,255,.35)');circ(31,-2.2,.7,'rgba(255,255,255,.25)');ctx.strokeStyle='#b0854f';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(12.5,-14);ctx.lineTo(13,-10);ctx.stroke();
+ ctx.strokeStyle='#5a4638';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(16,12);ctx.quadraticCurveTo(23,15,30,9);ctx.stroke();
+ ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(26,6);ctx.lineTo(38,3);ctx.moveTo(26,8);ctx.lineTo(37,9);ctx.stroke();
+ ctx.save();ctx.translate(2,-25);ctx.rotate(up?-.95:.12);ell(9,3,12,7.5,EAR,.4);ell(9,4,7,4,'#4a372b',.4);ctx.restore();
+ ctx.restore();
+}
+
+function drawCloud(x,y,s){
+ ctx.fillStyle='rgba(255,255,255,0.88)';
+ const puffs=[[0,0,s*34],[s*28,-s*8,s*28],[s*52,s*2,s*22],[s*22,s*14,s*20],[-s*20,s*4,s*18]];
+ for(const [px,py,r]of puffs){ctx.beginPath();ctx.arc(x+px,y+py,r,0,Math.PI*2);ctx.fill()}
+}
+
+function skyGrad(c,w,h){
+ const g=c.createLinearGradient(0,0,0,h);
+ g.addColorStop(0,'#c4e8ff');g.addColorStop(0.55,'#aedff7');g.addColorStop(1,'#9dd4f0');
+ return g;
+}
+
+// ---- ICON 1024x1024 ----
+function renderIcon(){
+ const c=document.getElementById('icon');
+ ctx=c.getContext('2d');
+ // Sky background
+ const g=skyGrad(ctx,1024,1024);ctx.fillStyle=g;ctx.fillRect(0,0,1024,1024);
+ // Gradient bottom green strip
+ const gg=ctx.createLinearGradient(0,780,0,1024);gg.addColorStop(0,'#5ec860');gg.addColorStop(1,'#2f7a2f');ctx.fillStyle=gg;ctx.fillRect(0,780,1024,244);
+ // Clouds
+ drawCloud(140,200,1);drawCloud(600,140,0.85);drawCloud(820,320,0.7);
+ // Pickle
+ ctx.save();ctx.setTransform(7.5,0,0,7.5,480,540);drawPickle(0,0,-0.12,0.08,false,false);ctx.restore();
+ return c.toDataURL('image/png');
+}
+
+// ---- FOREGROUND 1024x1024 (transparent bg, just Pickle) ----
+function renderForeground(){
+ const c=document.getElementById('fg');
+ ctx=c.getContext('2d');
+ ctx.clearRect(0,0,1024,1024);
+ ctx.save();ctx.setTransform(7.5,0,0,7.5,480,540);drawPickle(0,0,-0.12,0.08,false,false);ctx.restore();
+ return c.toDataURL('image/png');
+}
+
+// ---- SPLASH 2732x2732 ----
+function renderSplash(){
+ const c=document.getElementById('splash');
+ ctx=c.getContext('2d');
+ // Sky
+ const g=skyGrad(ctx,2732,2732);ctx.fillStyle=g;ctx.fillRect(0,0,2732,2732);
+ // Green strip
+ const gg=ctx.createLinearGradient(0,2050,0,2732);gg.addColorStop(0,'#5ec860');gg.addColorStop(1,'#2f7a2f');ctx.fillStyle=gg;ctx.fillRect(0,2050,2732,682);
+ // Clouds
+ drawCloud(300,400,2.2);drawCloud(1600,320,2);drawCloud(2200,520,1.7);drawCloud(700,620,1.5);
+ // Large Pickle
+ ctx.save();ctx.setTransform(20,0,0,20,1280,1400);drawPickle(0,0,-0.12,0.08,false,false);ctx.restore();
+ return c.toDataURL('image/png');
+}
+
+// Generate all and expose data URLs
+window.iconData = renderIcon();
+window.fgData = renderForeground();
+window.splashData = renderSplash();
+
+function download(id,filename){
+ const a=document.createElement('a');a.href=window[id+'Data'];a.download=filename;a.click();
+}
+</script>
+<button onclick="download('icon','icon-only.png')">Download icon-only.png</button>
+<button onclick="download('fg','icon-foreground.png')">Download icon-foreground.png</button>
+<button onclick="download('splash','splash.png')">Download splash.png (may take a moment)</button>
+</body></html>
