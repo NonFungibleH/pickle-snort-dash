@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Felix &amp; Filo: Pickle's Dash</title>
-<meta property="og:title" content="Felix &amp; Filo: Pickle's Dash">
+<title>Pickle's Dash</title>
+<meta property="og:title" content="Pickle's Dash">
 <meta property="og:description" content="Tiny legs. Mighty snorts. 🐾 A one-tap game starring Pickle the pug!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pickle-snort-dash.vercel.app">
@@ -10,7 +10,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Felix &amp; Filo: Pickle's Dash">
+<meta name="twitter:title" content="Pickle's Dash">
 <meta name="twitter:description" content="Tiny legs. Mighty snorts. 🐾 A one-tap game starring Pickle the pug!">
 <meta name="twitter:image" content="https://pickle-snort-dash.vercel.app/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,10 +83,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .ini.hide{display:none}
 .go.sm{font-size:20px;padding:10px 18px;min-height:54px}
 </style>
-<main class="stage" id="stage"><canvas id="cv" aria-label="Felix &amp; Filo: Pickle's Dash — tap to make Pickle the pug snort and fly between pickle jars"></canvas>
+<main class="stage" id="stage"><canvas id="cv" aria-label="Pickle's Dash — tap to make Pickle the pug snort and fly between pickle jars"></canvas>
 <div class="snd"><button id="muM" aria-pressed="true" aria-label="Music"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></button><button id="muS" aria-pressed="true" aria-label="Sound effects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
 <div class="ov title" id="menu">
-<header class="logo"><div class="l1">Felix &amp; Filo</div><div class="l2">Pickle's Dash</div><div class="strap">Tiny legs. Mighty snorts.</div></header>
+<header class="logo"><div class="l1">Pickle's Dash</div><div class="strap">Tiny legs. Mighty snorts.</div></header>
 <div class="bottom"><div class="modes" id="modes"><button data-m="easy" aria-pressed="false">Easy</button><button data-m="std" aria-pressed="false">Standard</button></div><br><button class="go big" id="start">Play</button>
 <p class="how">Tap to snort · Dodge the pickles · Grab the pickles</p><p class="small best" id="best1"></p>
 <div class="lbw mini hide" id="lbMenuWrap"><h3 id="lbH">Top pups</h3><ol class="lb" id="lbMenu"></ol></div></div></div>
@@ -108,7 +108,7 @@ const cv=$('cv'),stage=$('stage');let ctx=cv.getContext('2d');
 const GH=600,GROUND=540,JW=62,SPACING=250;
 let W=400,H=600,K=1,dpr=1,LW=400;
 let state='menu',t=0,last=0,muted=false,ac=null;
-let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,cough,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,banner=null,cat=null,catCd=6,family=null,bestAtStart=0,hp=3,hurtT=0,power=0,lastSay='',kids=null,kidCd=6;
+let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,cough,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,banner=null,cat=null,catCd=6,family=null,bestAtStart=0,hp=3,hurtT=0,power=0;
 let best=0,lastRunMs=0,famCardOn=false,catSmug=false;function diff(){const m=MODES[mode];const s=score*(mode==='easy'?.55:1);const p1=Math.min(s,60),p2=Math.max(0,s-60);return{speed:Math.min(310,m.spd0+p1*1.4+p2*.5),gap:Math.max(100,m.gap-p1*1.1-p2*.3),swing:Math.min(200,115+p1*1.4+p2*.4),spacing:Math.max(175,250-p1*.9-p2*.2),gull:Math.min(.4,.15+s*.003)}}
 const MODES={easy:{hearts:5,gap:205,spd0:150,spdMax:172},std:{hearts:3,gap:175,spd0:165,spdMax:195}};
 let mode='std';try{if(localStorage.getItem('pickleMode')==='easy')mode='easy'}catch(e){}
@@ -119,7 +119,7 @@ function resize(){const r=stage.getBoundingClientRect();dpr=Math.min(window.devi
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 const hash=i=>{const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v)};
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mod=(a,b)=>((a%b)+b)%b;
-function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];zone=0;prevZone=0;zBlend=1;banner=null;cat=null;catCd=8+(Math.random()*7|0);family=null;bestAtStart=best;hp=MODES[mode].hearts;hurtT=0;power=0;kids=null;kidCd=10+(Math.random()*7|0);score=0;pickles=0;wheeze=0;cough=0;speed=170;shake=0;flash=0;deadT=0}
+function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];zone=0;prevZone=0;zBlend=1;banner=null;cat=null;catCd=8+(Math.random()*7|0);family=null;bestAtStart=best;hp=MODES[mode].hearts;hurtT=0;power=0;score=0;pickles=0;wheeze=0;cough=0;speed=170;shake=0;flash=0;deadT=0}
 reset();
 
 /* ---------- sound ---------- */
@@ -193,11 +193,11 @@ function flap(){
  P.vy=-430;P.flapT=0;wheeze=Math.min(100,wheeze+12);
  sfx.snort(false);puff(6,false);
 }
-function newJar(x){const D=diff(),gh=D.gap,lo=70+gh/2,hi=GROUND-60-gh/2;const prev=jars.length?jars[jars.length-1].gy:GH*.45;const gy=clamp(prev+rnd(-D.swing,D.swing),lo,hi);if(Math.random()<.5)pks.push({x:x+JW/2,y:gy+rnd(-gh*.2,gh*.2),treat:score>=5&&Math.random()<.14});
+function newJar(x){const D=diff(),gh=D.gap,lo=70+gh/2,hi=GROUND-60-gh/2;const prev=jars.length?jars[jars.length-1].gy:GH*.45;const gy=clamp(prev+rnd(-D.swing,D.swing),lo,hi);if(Math.random()<.5){const treat=score>=5&&Math.random()<.14;const heart=!treat&&score>=15&&hp<MODES[mode].hearts&&Math.random()<.1;pks.push({x:x+JW/2,y:gy+rnd(-gh*.2,gh*.2),treat,heart})}
  if(score>=20&&Math.random()<D.gull){const side=gy<GH*.45?1:-1;gulls.push({x:x+JW+D.spacing/2,y:clamp(gy+side*rnd(80,110),70,GROUND-90),ph:rnd(0,6)})}
  return{x,gy,gh,passed:false}}
 function hurt(){hp--;if(hp<=0){die();return true}hurtT=1.6;shake=.25;sfx.bonk();P.vy=-380;txt('Ouch!',P.x+30,P.y-40,'#ff8fb8',26);return false}
-function die(){if(state!=='play')return;family=null;kids=null;cat=null;power=0;lastRunMs=performance.now()-runStart;state='dead';shake=.35;flash=1;deadT=0;sfx.bonk();P.vy=-340;P.rotV=18;
+function die(){if(state!=='play')return;family=null;cat=null;power=0;lastRunMs=performance.now()-runStart;state='dead';shake=.35;flash=1;deadT=0;sfx.bonk();P.vy=-340;P.rotV=18;
  const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),String(best))}catch(e){}}
  $('ovT').textContent=nb&&score>0?'New best!':['Bonk!','Splat!','Oof!','Snrrk!'][Math.random()*4|0];
  $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').textContent=pickles+(pickles===1?' pickle':' pickles');
@@ -223,10 +223,10 @@ function update(dt){
  P.rot+=(clamp(P.vy/850,-.45,1.2)-P.rot)*Math.min(1,dt*12);
  scrollX+=speed*dt;
  if(jars[jars.length-1].x<LW+40-D.spacing)jars.push(newJar(jars[jars.length-1].x+D.spacing));
- for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(!family&&bestAtStart>=3&&score===bestAtStart+1){family={t:0};sfx.cheer()}if(--kidCd<=0&&!kids){if(cat)kidCd=3;else{let say;do{say=KIDS_SAY[Math.random()*KIDS_SAY.length|0]}while(say===lastSay);lastSay=say;kids={t:0,done:false,side:Math.random()<.5?'left':'right',solo:Math.random()<.3,swap:Math.random()<.5,say};kidCd=25+(Math.random()*11|0);sfx.cheer()}}if(--catCd<=0&&!cat&&!kids){cat={t:0,done:false,state:'sit'};catCd=25+(Math.random()*11|0);sfx.meow()}const z=zoneFor(score);if(z!==zone){prevZone=zone;zone=z;zBlend=0;sfx.zone()}}}
+ for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(!family&&bestAtStart>=3&&score===bestAtStart+1){family={t:0};sfx.cheer()}if(--catCd<=0&&!cat){cat={t:0,done:false,state:'sit'};catCd=25+(Math.random()*11|0);sfx.meow()}const z=zoneFor(score);if(z!==zone){prevZone=zone;zone=z;zBlend=0;sfx.zone()}}}
  jars=jars.filter(j=>j.x>-120);
  for(const p of pks){if(p.rise&&p.tx!=null){p.x+=(p.tx-p.x)*Math.min(1,dt*4);p.y+=(p.ty-p.y)*Math.min(1,dt*4);if(Math.abs(p.tx-p.x)<3){p.rise=false;p.tx=null}continue}p.x-=speed*dt;if(p.rise){p.y+=(p.ty-p.y)*Math.min(1,dt*6);if(Math.abs(p.ty-p.y)<1)p.rise=false}}
- if(kids){kids.t+=dt;if(kids.t>.85&&!kids.done){kids.done=true;const tx=kids.side==='left'?LW-80:LW-150;let a=null,b=null;for(const j of jars){if(j.x+JW<tx)a=j;else if(!b&&j.x>tx)b=j}const ty=a&&b?(a.gy+b.gy)/2:a?a.gy:b?b.gy:GH*.45;pks.push({x:kids.side==='left'?110:LW-110,y:GH-150,tx,ty,rise:true,heart:true});sfx.pick()}if(kids.t>2.6)kids=null}
+ 
  if(family){family.t+=dt;if(family.t>2.5)family=null}
  if(cat){cat.t+=dt;const at=cat.t;
   cat.state=at>.7&&at<1.2?'bat':'sit';
@@ -562,11 +562,6 @@ function bgNightPier(){
 function grNight(){ctx.fillStyle='#5a3f2a';ctx.fillRect(0,GROUND,LW,GH-GROUND);rep(1,22,(x)=>{ctx.fillStyle='#4a3322';ctx.fillRect(x,GROUND+6,2,GH-GROUND)});ctx.fillStyle='#3e2b1c';ctx.fillRect(0,GROUND,LW,6);
  rep(1,48,(x)=>{ctx.fillStyle='#2e2016';ctx.fillRect(x,GROUND-18,6,18)});ctx.fillStyle='#2e2016';ctx.fillRect(0,GROUND-18,LW,5);
  rep(1,96,(x,i)=>{circ(x,GROUND-22,3,Math.sin(t*3+i)>0?'#ffe08a':'#b39a5a')})}
-const KIDS_SAY=['Go Pickle!','Wheee!','Catch!','Carrot time!','You got this!','Snort snort!','Woohoo!','Fly, Pickle!','Good pup!','Yay!'];
-function drawKids(){const a=kids.t,off=a<.35?(1-a/.35)**2*190:a>2.2?((a-2.2)/.4)**2*190:0,L=kids.side==='left';
- let who=kids.swap?[FAM[3],FAM[2]]:[FAM[2],FAM[3]];if(kids.solo)who=[who[0]];
- const xs=kids.solo?[L?58:LW-58]:L?[42,98]:[LW-98,LW-42];who.forEach((p,i)=>drawPerson(xs[i],GH+10+off,p.H*1.5,p));
- if(a>.35&&a<1.8){ctx.globalAlpha=Math.min(1,(1.8-a)*3);ctx.font='30px "Lilita One",sans-serif';const w=ctx.measureText(kids.say).width,cx=clamp(L?84:LW-84,w/2+10,LW-w/2-10);outlined(kids.say,cx,GH-172+off,30,'#ffe27a',7);ctx.globalAlpha=1}}
 
 /* hazards and treats */
 function drawGull(g){const y=g.y+Math.sin(t*3+g.ph)*6,w=Math.sin(t*14+g.ph);ctx.save();ctx.translate(g.x,y);
@@ -635,7 +630,7 @@ function drawPickle(x,y,rot,flapT,wz,dead){
 function draw(){
  ctx.setTransform(dpr*K,0,0,dpr*K,0,0);
  if(shake>0)ctx.translate(rnd(-6,6),rnd(-6,6));
- layer(bgZ);jars.forEach(drawJar);pks.forEach(drawPk);gulls.forEach(drawGull);layer(groundZ);if(family)drawFamily();if(kids)drawKids();if(cat){const a=cat.t,off=a<.35?(1-a/.35)**2*150:a>2.2?((a-2.2)/.4)**2*150:0;drawCat(LW-60,GH+8+off,1.7,cat.state);if(a>.35&&a<1.8){ctx.globalAlpha=Math.min(1,(1.8-a)*3);outlined('Meow!',LW-80,GH-150+off,34,'#ffb35c',7);ctx.globalAlpha=1}}
+ layer(bgZ);jars.forEach(drawJar);pks.forEach(drawPk);gulls.forEach(drawGull);layer(groundZ);if(family)drawFamily();if(cat){const a=cat.t,off=a<.35?(1-a/.35)**2*150:a>2.2?((a-2.2)/.4)**2*150:0;drawCat(LW-60,GH+8+off,1.7,cat.state);if(a>.35&&a<1.8){ctx.globalAlpha=Math.min(1,(1.8-a)*3);outlined('Meow!',LW-80,GH-150+off,34,'#ffb35c',7);ctx.globalAlpha=1}}
  ell(P.x+2,GROUND+4,26*clamp(1-(GROUND-P.y)/500,.3,1),5,'rgba(60,40,20,.22)');
  for(const p of parts){ctx.fillStyle=`rgba(${p.c},${Math.max(0,p.life/p.max)})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
  if(state==='play'&&power>0){const on=power>1.2||Math.floor(t*10)%2;if(on){circ(P.x+4,P.y,40+Math.sin(t*10)*3,'rgba(255,214,90,.28)');circ(P.x+4,P.y,30,'rgba(255,236,150,.3)');ctx.strokeStyle='#ffd23f';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.arc(P.x+4,P.y,38,-Math.PI/2,-Math.PI/2+Math.PI*2*power/5);ctx.stroke()}if(Math.random()<.5)parts.push({x:P.x-10+rnd(-10,10),y:P.y+rnd(-14,14),vx:-speed*.5,vy:rnd(-30,30),g:0,life:.5,max:.5,r:rnd(1.5,3.5),c:'255,214,90'})}
