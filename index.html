@@ -5,16 +5,16 @@
 <meta property="og:title" content="Pickle's Dash">
 <meta property="og:description" content="Tiny legs. Mighty snorts. 🐾 A one-tap game starring Pickle the pug!">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://pickle-snort-dash.vercel.app">
-<meta property="og:image" content="https://pickle-snort-dash.vercel.app/og-image.png">
+<meta property="og:url" content="https://pickles-snort-dash.vercel.app">
+<meta property="og:image" content="https://pickles-snort-dash.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pickle's Dash">
 <meta name="twitter:description" content="Tiny legs. Mighty snorts. 🐾 A one-tap game starring Pickle the pug!">
-<meta name="twitter:image" content="https://pickle-snort-dash.vercel.app/og-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<meta name="twitter:image" content="https://pickles-snort-dash.vercel.app/og-image.png">
+<link rel="preload" href="fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/nunito-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Lilita One';font-weight:400;font-display:swap;src:url(fonts/lilita-one.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-700.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-800.woff2) format('woff2')}</style>
 <style>
 /* VOICE: silly, warm, one-thumb arcade
    IDEA: a flappy-style handheld: Pickle snorts to fly between giant pickle jars
@@ -112,7 +112,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .tog[aria-checked=true]::after{left:calc(100% - 27px)}
 .srow{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(60,100,40,.12)}
 .srow:last-of-type{border-bottom:0}
-.srow.hide{display:none}
+.srow.hide{display:none}#best1:not(:empty)+#menuBank:not(:empty)::before{content:'  ·  ';white-space:pre}
 @media (max-height:860px){#menuPug{width:96px!important;height:96px!important}.ov.title{padding-top:62px}.logo .l1{font-size:clamp(40px,11vw,52px)}.strap{margin-top:8px;font-size:15px}.modes{margin-bottom:8px}.go.big{padding:12px 52px;min-height:56px}.lbw.mini h3{margin:6px 0 2px}.lbw.mini .lb li:nth-child(n+4){display:none}}
 @media (max-height:700px){#menuPug{width:72px!important;height:72px!important}.logo .l1{font-size:38px}.lbw.mini .lb li{padding:4px 10px}}
 .srow label{font-weight:800;font-size:16px;color:#3c5e28}
@@ -125,7 +125,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <button class="gear-btn" id="settBtn" aria-label="Open settings">⚙️</button>
 <header class="logo"><div class="l1">Pickle's Dash</div><div class="strap">Tiny legs. Mighty snorts.</div></header>
 <canvas id="menuPug" width="320" height="320" style="position:static;inset:auto;width:160px;height:160px;display:block;margin:0 auto 4px"></canvas>
-<div class="bottom"><div class="modes" id="modes"><button data-m="easy" aria-pressed="false">Easy</button><button data-m="std" aria-pressed="false">Standard</button></div><br><button class="go big" id="start">Play</button><p class="small best" id="best1"></p><button class="go how3" id="howBtn">? How to play</button>
+<div class="bottom"><div class="modes" id="modes"><button data-m="easy" aria-pressed="false">Easy</button><button data-m="std" aria-pressed="false">Standard</button></div><br><button class="go big" id="start">Play</button><p class="small best"><span id="best1"></span><span id="menuBank"></span></p><button class="go how3" id="howBtn">? How to play</button>
 <div class="lbw mini hide" id="lbMenuWrap"><h3 id="lbH">Top pups</h3><ol class="lb" id="lbMenu"></ol></div></div></div>
 <div class="ov hide" id="howto"><div class="card"><h2>How to play</h2>
 <ul class="how2">
@@ -136,7 +136,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <li><canvas data-i="gull"></canvas><span>Steer clear of the <b>birds</b></span></li>
 </ul><button class="go" id="go2">Let's go!</button></div></div>
 <div class="ov hide" id="over"><div class="card"><h2 id="ovT">Bonk!</h2><div class="big" id="ovS">0</div>
-<div class="row"><span id="ovB">Best 0</span><span id="ovP">0 pickles</span></div><div class="medal hide" id="ovM"></div>
+<div class="row"><span id="ovB">Best 0</span><span id="ovP">0 pickles</span></div><div class="medal hide" id="ovM"></div><p class="small hide" id="ovU" style="margin:0 0 10px;color:#ffe27a;font-weight:800"></p>
 <div class="acts"><button class="go" id="again">Again</button><button class="go sm icon hide" id="shareBtn" aria-label="Share your score">📤</button></div>
 <div id="ovF" class="hide"><canvas id="famC" width="320" height="260" style="position:static;inset:auto;width:120px;height:98px;display:block;margin:0 auto 6px"></canvas><p class="small" style="margin:0 0 12px">New best! Pickle is unstoppable! 🐾</p></div><div id="ovA" class="hide"><canvas id="catC" width="320" height="260" style="position:static;inset:auto;width:120px;height:98px;display:block;margin:0 auto"></canvas><p class="small" id="catMsg" style="margin:0 0 12px">Not impressed.</p></div>
 <div class="lbw hide" id="lbForm"><p class="small" style="margin:0 0 8px">Put your initials on the board</p><div class="ini"><input id="ini" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your name (up to 6 letters)"><button class="go sm" id="save">Save</button></div><p class="small" id="lbMsg" style="margin:0 0 10px" aria-live="polite"></p></div><ol class="lb hide" id="lbOver"></ol></div></div>
@@ -159,6 +159,17 @@ let W=400,H=600,K=1,dpr=1,LW=400;
 let state='menu',t=0,last=0,muted=false,ac=null;
 let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,cat=null,catCd=6,hp=3,hurtT=0,power=0;
 let best=0,lastRunMs=0,famCardOn=false,catSmug=false,continued=false;const zAt=[];
+const SHOP={hat:[{id:'party',n:'Party hat',p:25},{id:'bobble',n:'Bobble hat',p:50},{id:'sailor',n:'Sailor cap',p:75},{id:'pirate',n:'Pirate hat',p:120},{id:'beanie',n:'Gherkin beanie',p:180},{id:'crown',n:'Crown',medal:30}],
+ collar:[{id:'pink',n:'Pink',p:0},{id:'blue',n:'Blue',p:15},{id:'green',n:'Green',p:15},{id:'gold',n:'Gold',p:60},{id:'tartan',n:'Tartan',p:100}],
+ trail:[{id:'bubbles',n:'Bubbles',p:80},{id:'hearts',n:'Hearts',p:150},{id:'rainbow',n:'Rainbow',p:300},{id:'goldspark',n:'Gold sparkle',medal:50}]};
+const WEAR0={hat:null,collar:'pink',trail:null};let W8={bank:0,owned:new Set(['pink']),wear:{...WEAR0}};
+const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+function loadWard(){let b=0;try{b=parseInt(localStorage.getItem('pickleBank'))||0}catch(e){}let o=jget('pickleOwned',[]),w=jget('pickleWear',{});if(!Array.isArray(o))o=[];if(!w||typeof w!=='object'||Array.isArray(w))w={};
+ W8={bank:Math.max(0,b),owned:new Set(['pink',...o.filter(x=>typeof x==='string')]),wear:{hat:typeof w.hat==='string'?w.hat:null,collar:typeof w.collar==='string'?w.collar:'pink',trail:typeof w.trail==='string'?w.trail:null}}}
+function saveWard(){try{localStorage.setItem('pickleBank',String(W8.bank));localStorage.setItem('pickleOwned',JSON.stringify([...W8.owned]));localStorage.setItem('pickleWear',JSON.stringify(W8.wear))}catch(e){}}
+function bankRun(n){W8.bank+=Math.max(0,n|0);saveWard();return W8.bank}
+function medalUnlocks(s){const out=[];for(const c in SHOP)for(const it of SHOP[c])if(it.medal&&s>=it.medal&&!W8.owned.has(it.id)){W8.owned.add(it.id);out.push(it.n)}if(out.length)saveWard();return out}
+function updBank(){$('menuBank').textContent=W8.bank>0?'🥒 '+W8.bank:''}
 let hapticOn=true;try{hapticOn=localStorage.getItem('pickleHaptic')!=='off'}catch(e){}
 function haptic(ms){if(!hapticOn)return;if(IS_NATIVE)nativeHaptic(Array.isArray(ms)?'HEAVY':ms<=25?'LIGHT':'MEDIUM');else try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 /* difficulty: one lever at a time, then a flat plateau from 50 (like Flappy Bird, skill decides the score).
@@ -255,8 +266,9 @@ function die(){if(state!=='play')return;cat=null;power=0;lastRunMs=performance.n
  setTimeout(()=>{if(state!=='dead')return;if(ads&&rewardReady&&!continued&&score>=3)showCont();else endRun()},800)}
 function endRun(){const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),String(best))}catch(e){}try{const gc=(parseInt(localStorage.getItem('pickleGc')||0)+1);localStorage.setItem('pickleGc',gc);if(gc===3||gc===10||gc===25)requestReview()}catch(e){}}
  try{localStorage.setItem('pickleGames',String((+localStorage.getItem('pickleGames')||0)+1))}catch(e){}
+  const tot=bankRun(pickles),un=medalUnlocks(score);$('ovU').textContent=un.map(n=>n+' unlocked!').join(' ');$('ovU').classList.toggle('hide',!un.length);updBank();
  $('ovT').textContent=nb&&score>0?'New best!':['Bonk!','Splat!','Oof!','Snrrk!'][Math.random()*4|0];
- $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').textContent=pickles+(pickles===1?' pickle':' pickles');
+ $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').textContent='+'+pickles+(pickles===1?' pickle':' pickles')+' · '+tot+' saved';
  const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<10&&!famEnd;catSmug=smug;$('ovA').classList.toggle('hide',!smug);if(smug){const cm=score===0?'Not a single jar.':score<3?'My nap was more impressive.':score<6?'Not impressed.':score<8?'Could be worse. Marginally.':'Bold of you to call that flying.';try{$('catMsg').textContent=cm}catch(e){}drawCatCard()}
  const m=score>=50?'Legend':score>=30?'Top dog':score>=20?'Snort star':score>=10?'Good pup':'';$('ovM').textContent=m;$('ovM').classList.toggle('hide',!m);
  lbAfterRun(nb);$('shareBtn').classList.toggle('hide',!(score>0&&(IS_NATIVE||navigator.share)));$('over').classList.remove('hide');syncBanner()}
@@ -942,8 +954,24 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='p
 $('start').addEventListener('click',play);$('go2').addEventListener('click',play);$('save').addEventListener('click',lbSave);$('howBtn').addEventListener('click',showHow);lbLoad();$('again').addEventListener('click',again);
 $('contYes').addEventListener('click',acceptCont);$('contNo').addEventListener('click',declineCont);
 $('muM').addEventListener('click',()=>setMusic(!musicOn));$('muS').addEventListener('click',()=>setSfx(!sfxOn));setMusic(musicOn);setSfx(sfxOn);
-$('shareBtn').addEventListener('click',async()=>{const url='https://pickles-snort-dash.vercel.app',text=`I scored ${score} in Pickle's Dash! Can you beat it? 🐾`;
- if(!(await nativeShare(text,url))&&navigator.share){try{await navigator.share({text,url})}catch(e){}}});
+function shareCard(){const c=document.createElement('canvas');c.width=1080;c.height=1350;const k=c.getContext('2d'),SH=810;
+ const sy=cv.height*.12,sh=cv.height-sy,s=Math.max(1080/cv.width,SH/sh),dw=cv.width*s,dh=sh*s;k.drawImage(cv,0,sy,cv.width,sh,(1080-dw)/2,(SH-dh)/2,dw,dh);
+ k.textAlign='center';k.lineJoin='round';k.font="400 120px 'Lilita One',sans-serif";k.lineWidth=22;k.strokeStyle='#22381a';k.strokeText("Pickle's Dash",540,170);k.fillStyle='#fff';k.fillText("Pickle's Dash",540,170);
+ k.fillStyle='#22381a';k.beginPath();k.roundRect(0,SH-40,1080,600,[56,56,0,0]);k.fill();
+ const old=ctx;ctx=k;k.setTransform(5.5,0,0,5.5,0,0);drawPickle(240/5.5,(SH-10)/5.5,-.18,(t%.55),false,false);k.setTransform(1,0,0,1,0,0);ctx=old;
+ const cx=720,m=score>=50?'Legend':score>=30?'Top dog':score>=20?'Snort star':score>=10?'Good pup':'';
+ k.fillStyle='#ffe27a';k.font="800 46px Nunito,sans-serif";k.fillText(mode==='easy'?'I scored (Easy)':'I scored',cx,SH+50);
+ k.fillStyle='#fff';k.font="400 230px/1 'Lilita One',sans-serif";k.fillText(String(score),cx,SH+250);
+ if(m){k.font="800 44px Nunito,sans-serif";const w=k.measureText(m).width+64;k.fillStyle='#ffe27a';k.beginPath();k.roundRect(cx-w/2,SH+282,w,70,35);k.fill();k.fillStyle='#6b4a00';k.fillText(m,cx,SH+332)}
+ k.fillStyle='#fff8ea';k.font="800 50px Nunito,sans-serif";k.fillText('Can you beat it? 🐾',540,1240);k.fillStyle='#c8f59a';k.font="700 34px Nunito,sans-serif";k.fillText('pickles-snort-dash.vercel.app',540,1298);
+ return c}
+async function shareScore(){const url='https://pickles-snort-dash.vercel.app',text=`I scored ${score} in Pickle's Dash! Can you beat it? 🐾`;let tried=false;
+ try{const data=shareCard().toDataURL('image/png');
+  if(IS_NATIVE){const FS=CAP('Filesystem'),S=CAP('Share');if(FS&&S){const r=await FS.writeFile({path:'pickle-score.png',data:data.split(',')[1],directory:'CACHE'});tried=true;await S.share({text,url,files:[r.uri],dialogTitle:"Pickle's Dash"});return}}
+  else if(navigator.canShare){const b=await (await fetch(data)).blob(),f=new File([b],'pickle-score.png',{type:'image/png'});if(navigator.canShare({files:[f]})){tried=true;await navigator.share({files:[f],text:text+' '+url});return}}
+ }catch(e){if(tried)return}
+ if(!(await nativeShare(text,url))&&navigator.share){try{await navigator.share({text,url})}catch(e){}}}
+$('shareBtn').addEventListener('click',shareScore);
 $('privBtn').addEventListener('click',async()=>{try{await CAP('AdMob')?.showPrivacyOptionsForm()}catch(e){}});
 function openSett(){$('settings').classList.remove('hide');$('menu').classList.add('hide');$('settSfx').setAttribute('aria-checked',String(sfxOn));$('settMus').setAttribute('aria-checked',String(musicOn));$('settHap').setAttribute('aria-checked',String(hapticOn));if(navigator.vibrate||IS_NATIVE)$('haptRow').style.display=''}
 function closeSett(){$('settings').classList.add('hide');if(state==='menu')$('menu').classList.remove('hide')}
@@ -956,7 +984,7 @@ let _rState='';
 $('resetBest').addEventListener('click',()=>{if(_rState==='pending'){try{localStorage.removeItem('pickleBest1Hit');localStorage.removeItem('pickleFlapBestEasy')}catch(e){}best=0;$('best1').textContent='';$('resetMsg').textContent='Done — fresh start! 🐾';_rState='';$('resetBest').textContent='Reset best score';setTimeout(()=>{$('resetMsg').textContent=''},2500)}else{_rState='pending';$('resetBest').textContent='Tap again to confirm';$('resetMsg').textContent='This clears your high score permanently.';setTimeout(()=>{if(_rState==='pending'){_rState='';$('resetBest').textContent='Reset best score';$('resetMsg').textContent=''}},3000)}});
 function setMode(m){mode=m;try{localStorage.setItem('pickleMode',m)}catch(e){}for(const b of document.querySelectorAll('#modes button')){const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}loadBest();$('best1').textContent=best>0?`Best: ${best}`:'';lbTop=[];lbLoad()}
 for(const b of document.querySelectorAll('#modes button'))b.addEventListener('click',()=>setMode(b.dataset.m));
-setMode(mode);
+loadWard();updBank();setMode(mode);
 requestAnimationFrame(frame);
 }
 </script>
