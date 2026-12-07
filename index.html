@@ -409,17 +409,14 @@ function drawIcons(){for(const c of document.querySelectorAll('.how2 canvas')){c
 /* while hovering (title, wardrobe, Tap to snort) she flaps once per bob, centred on its lowest point, so it reads as a stroke that lifts her */
 function hoverFlapT(){return mod(t-Math.PI/10+.08,2*Math.PI/5)}
 function drawMenuPug(){const c=$("menuPug");if(!c)return;const k=c.getContext("2d"),old=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,320,320);k.setTransform(2.6,0,0,2.6,0,0);const flapT=hoverFlapT(),rot=Math.sin(t*5)*.08,bob=Math.sin(t*5)*3;drawPickle(61,60+bob,rot,flapT,false,false);ctx=old}
-function play(){famCardOn=false;catSmug=false;$('cont').classList.add('hide');A();$('howto').classList.add('hide');if(lbOn)lbLoad();$('menu').classList.add('hide');$('over').classList.add('hide');reset();state='ready';updExit();syncBanner()}
+function play(){if(state==='dead')lbLeave();famCardOn=false;catSmug=false;$('cont').classList.add('hide');A();$('howto').classList.add('hide');if(lbOn)lbLoad();$('menu').classList.add('hide');$('over').classList.add('hide');reset();state='ready';updExit();syncBanner()}
 function hitRect(cx,cy,r,x1,y1,x2,y2){const nx=clamp(cx,x1,x2),ny=clamp(cy,y1,y2);return(cx-nx)**2+(cy-ny)**2<r*r}
 
-/* a rain pickle's x: a random spot in the open air between the giant pickles on screen (they scroll together, so it never falls inside one) */
 /* a rain pickle comes in from the right edge, in open air, falling slowly so it reaches her at a height she can fly to */
 function rainDrop(){let x=LW+10;const js=[...jars].sort((u,v)=>u.x-v.x);for(const j of js)if(x>j.x-20&&x<j.x+JW+20)x=j.x+JW+20;
  let a=null,b=null;for(const j of js){if(j.x+JW<x)a=j;else if(!b&&j.x>x)b=j}
- const mid=a&&b?a.gy+(b.gy-a.gy)*(x-a.x-JW)/Math.max(1,b.x-a.x-JW):a?a.gy:b?b.gy:GH*.45,ty=clamp(mid+(rain.rnd()-.5)*140,130,430),d=Math.max(1,x-P.x),vf=Math.min(60+rain.rnd()*20,(ty-40)*speed/d);
+ const nx=b?b.x:a?a.x+diff().spacing:0,ng=b?b.gy:a&&a.ny!=null?a.ny:a?a.gy:GH*.45,mid=a?a.gy+(ng-a.gy)*clamp((x-a.x-JW)/Math.max(1,nx-a.x-JW),0,1):ng,ty=clamp(mid+(rain.rnd()-.5)*140,130,430),d=Math.max(1,x-P.x),vf=Math.min(60+rain.rnd()*20,(ty-40)*speed/d);
  return{x,y:ty-vf*d/speed,fall:true,vf}}
-function rainX(){const lo=P.x+40,hi=LW-10,M=20,open=[];let a=lo;for(const j of[...jars].sort((u,v)=>u.x-v.x)){const b=Math.min(hi,j.x-M);if(b>a)open.push([a,b]);a=Math.max(a,j.x+JW+M)}if(hi>a)open.push([a,hi]);
- const tot=open.reduce((n,[u,v])=>n+v-u,0);let r=rain.rnd()*tot;for(const [u,v] of open){if(r<=v-u)return u+r;r-=v-u}return lo}
 function update(dt){
  const D=diff();speed=D.speed;if(power>0)power-=dt;if(hurtT>0)hurtT-=dt;
  wheeze=Math.max(0,wheeze-30*dt);
@@ -1395,7 +1392,7 @@ function outlinedFit(s,x,y,sz,c,lw){ctx.font=`${sz}px "Lilita One",sans-serif`;c
  const sz2=Math.min(sz,sz*mw/Math.max(...L.map(l=>ctx.measureText(l).width)));L.forEach((l,i)=>outlined(l,x,y+(i-(L.length-1)/2)*sz2*1.1,sz2,c,lw))}
 /* when reset() moves the scene back to the start, the old view dissolves away instead of jumping */
 function snapScene(){if(!cv.width||!cv.height)return;SNAP.width=cv.width;SNAP.height=cv.height;SNAP.getContext('2d').drawImage(cv,0,0);snapA=1;snapT=performance.now()}
-function drawSnap(){if(snapA<=0)return;snapA=Math.max(0,1-(performance.now()-snapT)/350);if(snapA<=0)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=snapA;ctx.drawImage(SNAP,0,0);ctx.restore()}
+function drawSnap(){if(snapA<=0)return;snapA=Math.max(0,1-(performance.now()-snapT)/350);if(snapA<=0){SNAP.width=SNAP.height=0;return}ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=snapA;ctx.drawImage(SNAP,0,0);ctx.restore()}
 function draw(){
  ctx.setTransform(dpr*K,0,0,dpr*K,0,0);
  if(shake>0)ctx.translate(rnd(-6,6),rnd(-6,6));
@@ -1441,28 +1438,29 @@ async function lbLoad(){try{const {ok,j}=await lbFetch();if(ok&&Array.isArray(j.
 function lbAfterRun(nb){lbSent=false;lbRun={score,dur:lastRunMs/1000,daily,day:runDay,mode};$('lbMsg').textContent='';$('save').disabled=false;$('lbForm').classList.add('hide');$('lbOverH').classList.add('hide');
  if(daily){$('lbOver').classList.add('hide');lbDayTop=[];lbDayAfterRun();return}
  $('lbOver').classList.toggle('hide',!lbOn);if(lbOn){lbRender();lbOffer(lbTop)}}
-async function lbDayAfterRun(){const day=runDay;let r;try{r=await lbFetch({},lbQuery())}catch(e){return}if(!daily||runDay!==day||state!=='dead'||!r.ok||!Array.isArray(r.j.top))return;
- lbDayTop=r.j.top;$('lbOverH').classList.remove('hide');$('lbOver').classList.remove('hide');lbRender();lbOffer(lbDayTop)}
+async function lbDayAfterRun(){const R=lbRun;let r;try{r=await lbFetch({},'mode=daily&day='+R.day)}catch(e){return}if(!r.ok||!Array.isArray(r.j.top)||lbRun!==R)return;
+ lbDayTop=r.j.top;const here=daily&&state==='dead';if(here){$('lbOverH').classList.remove('hide');$('lbOver').classList.remove('hide');lbRender()}lbOffer(lbDayTop,!here)}
 /* a score goes on the board if it makes the top 100 and beats this player's own best there: asked for a name once, then saved by itself */
-function lbOffer(rows){const R=lbRun;if(!R)return;const last=rows[99],mine=rows.find(r=>r.id===lbMine),own=Math.max(lbBests()[lbKey(R)]||0,mine?mine.score:0);
+function lbOffer(rows,late){const R=lbRun;if(!R)return;const last=rows[99],mine=rows.find(r=>r.id===lbMine),own=Math.max(lbBests()[lbKey(R)]||0,mine?mine.score:0);
  if(!(R.score>0&&(!last||R.score>last.score)&&R.score>own))return;
- const nm=lbName();$('lbForm').classList.remove('hide');$('lbFormH').classList.toggle('hide',!!nm);$('lbForm').querySelector('.ini').classList.toggle('hide',!!nm);
+ const nm=lbName();if(late){if(!lbSent)lbSave(true);return}$('lbForm').classList.remove('hide');$('lbFormH').classList.toggle('hide',!!nm);$('lbForm').querySelector('.ini').classList.toggle('hide',!!nm);
  if(nm)lbSave(true);else{$('ini').value='';}}
 /* leaving the game-over card (Again, Menu, Wardrobe) saves a score still waiting for a name */
 function lbLeave(){if(lbRun&&!lbSent&&!$('lbForm').classList.contains('hide')&&$('lbForm').querySelector('.ini').offsetParent!==null)lbSave(true)}
 async function lbSave(auto){if(lbSent||!lbRun)return;const R=lbRun,typed=cleanName($('ini').value),stored=lbName();let nm=stored||typed,pup=false;
- if(!nm||!/[A-Z]/.test(nm)){if(auto!==true){$('lbMsg').textContent='Type 1 to 6 letters';return}nm='PUP'+String(Math.random()*1000|0).padStart(3,'0');pup=true}
+ if(!nm||!/[A-Z]/.test(nm)){if(auto!==true){$('lbMsg').textContent='Type 1 to 6 letters';return}nm=pupName();pup=true}
  lbSent=true;$('save').disabled=true;$('lbMsg').textContent='Saving...';
  const send=async(name,tries)=>{const b={pid:lbPid,name,initials:name,score:R.score,duration:R.dur};if(R.daily){b.mode='daily';b.day=R.day}else b.mode=R.mode;
   let r;try{r=await lbFetch({method:'POST',body:JSON.stringify(b)},R.daily?'mode=daily&day='+R.day:'mode='+R.mode)}catch(e){r=null}
   if(r&&r.ok){const j=r.j;try{localStorage.setItem('pickleName',j.name||name);const B=lbBests();B[lbKey(R)]=Math.max(B[lbKey(R)]||0,R.score);localStorage.setItem('pickleLbBest',JSON.stringify(B))}catch(e){}
    lbMine=j.id||lbMine;if(R.daily)lbDayTop=j.top||lbDayTop;else lbTop=j.top||lbTop;if(lbRun===R){$('lbMsg').textContent=j.rank?`You're number ${j.rank}!`:'Saved!';$('lbForm').querySelector('.ini').classList.add('hide');$('lbFormH').classList.add('hide')}lbRender();updName();return}
-  if(r&&r.j&&r.j.taken&&auto===true&&!stored&&tries<3)return send('PUP'+String(Math.random()*1000|0).padStart(3,'0'),tries+1);
+  if(r&&r.j&&(r.j.taken||r.status===400&&/initials|letters|name/i.test(r.j.error||''))&&auto===true&&!stored&&tries<3)return send(pupName(),tries+1);
   if(r&&r.status===429&&tries<1){await new Promise(z=>setTimeout(z,5500));return send(name,tries+1)}
-  if(lbRun===R){lbSent=false;$('save').disabled=false;$('lbForm').classList.remove('hide');$('lbFormH').classList.remove('hide');$('lbForm').querySelector('.ini').classList.remove('hide');if(r&&r.j&&r.j.taken){$('ini').value=nm;try{localStorage.removeItem('pickleName');localStorage.removeItem('pickleInitials')}catch(e){}}
+  if(lbRun===R){lbSent=false;$('save').disabled=false;$('lbForm').classList.remove('hide');$('lbFormH').classList.remove('hide');$('lbForm').querySelector('.ini').classList.remove('hide');if(r&&r.j&&r.j.taken){$('ini').value='';try{localStorage.removeItem('pickleName');localStorage.removeItem('pickleInitials')}catch(e){}}
    $('lbMsg').textContent=r?(r.j&&r.j.error)||"Couldn't save, try again":"Couldn't reach the leaderboard"}};
  await send(nm,pup?1:0)}
-function updName(){const n=lbName();$('nameLbl').textContent=n?'Board name · '+n:'Board name';$('nameBtn').textContent=n?'Change':'Choose'}
+function pupName(){let n='PUP';for(let i=0;i<3;i++)n+='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'[Math.random()*36|0];return n}
+function updName(){const n=lbName();$('nameRow').classList.toggle('hide',!n);$('nameLbl').textContent=n?'Board name · '+n:'Board name';$('nameBtn').textContent=n?'Change':'Choose'}
 async function nameSave(){const n=cleanName($('nameIn').value);if(!n||!/[A-Z]/.test(n)){$('nameMsg').textContent='Type 1 to 6 letters';return}
  $('nameSave').disabled=true;$('nameMsg').textContent='Saving...';let r;try{r=await lbFetch({method:'POST',body:JSON.stringify({action:'name',pid:lbPid,name:n})})}catch(e){r=null}$('nameSave').disabled=false;
  if(r&&r.ok){try{localStorage.setItem('pickleName',r.j.name||n)}catch(e){}$('nameMsg').textContent='Saved!';$('nameEdit').classList.add('hide');updName();lbLoad()}
