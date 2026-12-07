@@ -94,7 +94,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .small.best{color:#fff;margin:0 0 6px;opacity:1;text-shadow:0 2px 0 rgba(0,0,0,.4)}.gift{display:inline-block;margin:0 0 8px;padding:6px 14px;border-radius:999px;background:#fff8ea;color:#22381a;font-weight:800;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.18)}.gift.hide{display:none}
 .lbw.mini{background:#fff8ea;color:#22381a;border-radius:18px;padding:2px 12px;margin-top:6px}
 .lbw.mini h3{margin:8px 0 4px}
-.lbw.mini .lb{margin-bottom:8px}
+.lbw.mini .lb{margin-bottom:8px;height:160px}.lbw.mini .lb li{height:32px;box-sizing:border-box;align-items:center}
 .card{max-height:calc(100dvh - 48px - var(--ad-h));overflow:auto}
 #over .card,#cont .card{max-height:calc(100dvh - 88px - var(--ad-h));width:100%}
 .acts{display:flex;gap:10px;justify-content:center;margin:0 0 12px}
@@ -103,7 +103,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .cbar i{display:block;height:100%;background:var(--p);transform-origin:left}
 .linkbtn{background:none;color:#22381a;opacity:.75;font-weight:800;padding:10px 16px;min-height:44px;text-decoration:underline}
 .lbw h3{font:400 20px 'Lilita One',sans-serif;color:var(--g);margin:16px 0 6px}
-.lb{list-style:none;margin:0 0 14px;padding:0;text-align:left;font-weight:800}
+.lb{list-style:none;margin:0 0 14px;padding:0;text-align:left;font-weight:800;position:relative;overflow-y:auto;overscroll-behavior:contain}#lbOver{max-height:min(26vh,172px)}
 .lb li{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:10px}
 .lb li:nth-child(odd){background:rgba(63,107,42,.08)}.lb li.me{background:#ffe27a}
 .lb b{font-variant-numeric:tabular-nums}
@@ -111,7 +111,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .ini input{font:400 28px 'Lilita One',sans-serif;width:120px;text-align:center;letter-spacing:6px;text-transform:uppercase;border:3px solid #3f6b2a;border-radius:14px;min-height:54px;color:#22381a;background:#fff;padding:0 6px}
 .ini input:focus-visible{outline:3px solid #ff6f8e;outline-offset:2px}
 .ini.hide{display:none}
-.go.sm{font-size:20px;padding:10px 18px;min-height:54px}.go.dbl{display:block;margin:0 auto 12px;background:#ffd23f;color:#4a3300;box-shadow:0 5px 0 #c99a12;font-size:19px}.go.dbl.hide{display:none}#dailyBtn{margin:10px auto 0;line-height:1.1;padding:8px 22px}.dsub{display:block;font:800 13px Nunito,sans-serif;margin-top:3px}#dailyBtn.spent{opacity:.75}#again{white-space:nowrap;padding-left:24px;padding-right:24px}@media (max-height:700px){#lbMenu li:nth-child(n+4){display:none}#dailyBtn{margin-top:6px;padding:5px 22px}#menu .go.how3{margin-top:5px}}
+.go.sm{font-size:20px;padding:10px 18px;min-height:54px}.go.dbl{display:block;margin:0 auto 12px;background:#ffd23f;color:#4a3300;box-shadow:0 5px 0 #c99a12;font-size:19px}.go.dbl.hide{display:none}#dailyBtn{margin:10px auto 0;line-height:1.1;padding:8px 22px}.dsub{display:block;font:800 13px Nunito,sans-serif;margin-top:3px}#dailyBtn.spent{opacity:.75}#again{white-space:nowrap;padding-left:24px;padding-right:24px}@media (max-height:700px){#dailyBtn{margin-top:6px;padding:5px 22px}#menu .go.how3{margin-top:5px}}
 @keyframes pulse{0%,100%{box-shadow:0 5px 0 #c8456a}55%{box-shadow:0 5px 0 #c8456a,0 0 0 11px rgba(255,111,142,.22)}}
 #start{animation:pulse 2.1s ease-in-out infinite}
 #start:active{animation:none}
@@ -136,7 +136,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .wtile.poor,.wtile.lock{opacity:.55}.wtile.shake{animation:wsh .35s}@keyframes wsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #wardDone{flex:none;align-self:center;padding:10px 48px;min-height:50px}
 @media (max-height:700px){#wardPug{width:105px;height:70px}.wcard .wh{font-size:26px}}#best1:not(:empty)+#menuBank:not(:empty)::before{content:'  ·  ';white-space:pre}
-@media (max-height:860px){#menuPug{width:96px!important;height:96px!important}.ov.title{padding-top:62px}.logo .l1{font-size:clamp(40px,11vw,52px)}.strap{margin-top:8px;font-size:15px}.modes{margin-bottom:8px}.go.big{padding:12px 52px;min-height:56px}.lbw.mini h3{margin:6px 0 2px}.lbw.mini .lb li:nth-child(n+4){display:none}}
+@media (max-height:860px){#menuPug{width:96px!important;height:96px!important}.ov.title{padding-top:62px}.logo .l1{font-size:clamp(40px,11vw,52px)}.strap{margin-top:8px;font-size:15px}.modes{margin-bottom:8px}.go.big{padding:12px 52px;min-height:56px}.lbw.mini h3{margin:6px 0 2px}.lbw.mini .lb{height:96px}}
 @media (max-height:700px){#menuPug{width:52px!important;height:52px!important}.logo .l1{font-size:38px}.lbw.mini .lb li{padding:4px 10px;height:30px;box-sizing:border-box}.lbw.mini .lb{height:90px}}
 .srow label{font-weight:800;font-size:16px;color:#3c5e28}
 .go.danger{background:transparent;color:#b02020;border:2px solid rgba(180,30,30,.4);box-shadow:none;font-size:15px;padding:9px 18px;min-height:44px}
@@ -1337,18 +1337,20 @@ let lbOn=false,lbTop=[],lbMine=null,lbSent=false,runStart=0,lbDayTop=[];
 const lbQuery=()=>daily?'mode=daily&day='+runDay:'mode='+mode;
 async function lbFetch(opts={},q='mode='+mode){const c=new AbortController(),tm=setTimeout(()=>c.abort(),5000);
  try{const r=await fetch(LB_BASE+'?'+q,{...opts,signal:c.signal,headers:{'Content-Type':'application/json'}});let j={};try{j=await r.json()}catch(e){}return{ok:r.ok,j}}finally{clearTimeout(tm)}}
-function lbRender(){for(const [id,n] of[['lbMenu',5],['lbOver',5]]){const ol=$(id);ol.textContent='';const rows=id==='lbOver'&&daily?lbDayTop:lbTop;
-  rows.slice(0,n).forEach((r,i)=>{const li=document.createElement('li');if(r.id===lbMine)li.className='me';const a=document.createElement('span');a.textContent=(i+1)+'. '+r.initials;const b=document.createElement('b');b.textContent=r.score;li.append(a,b);ol.append(li)});
-  if(!rows.length){const li=document.createElement('li');li.textContent='No scores yet. Be the first!';ol.append(li)}}
- $('lbMenuWrap').classList.toggle('hide',!lbOn);$('lbH').textContent='Top pups · '+(mode==='easy'?'Easy':'Standard')}
+function lbRender(){$('lbMenuWrap').classList.toggle('hide',!lbOn);$('lbH').textContent='Top pups · '+(mode==='easy'?'Easy':'Standard');
+ for(const id of['lbMenu','lbOver']){const ol=$(id);ol.textContent='';const rows=id==='lbOver'&&daily?lbDayTop:lbTop;
+  rows.forEach((r,i)=>{const li=document.createElement('li');if(r.id===lbMine)li.className='me';const a=document.createElement('span');a.textContent=(i+1)+'. '+r.initials;const b=document.createElement('b');b.textContent=r.score;li.append(a,b);ol.append(li)});
+  if(!rows.length){const li=document.createElement('li');li.textContent='No scores yet. Be the first!';ol.append(li)}
+  const me=ol.querySelector('.me');ol.scrollTop=me?me.offsetTop-(ol.clientHeight-me.offsetHeight)/2:0}
+}
 async function lbLoad(){try{const {ok,j}=await lbFetch();if(ok&&Array.isArray(j.top)){lbOn=true;lbTop=j.top;lbRender()}}catch(e){lbOn=false}}
 function lbAfterRun(nb){lbSent=false;$('lbMsg').textContent='';$('save').disabled=false;$('lbForm').querySelector('.ini').classList.remove('hide');$('lbOverH').classList.add('hide');
  if(daily){$('lbForm').classList.add('hide');$('lbOver').classList.add('hide');lbDayTop=[];lbDayAfterRun();return}
  let last='';try{last=localStorage.getItem('pickleInitials')||''}catch(e){}$('ini').value=last;
- const last10=lbTop[9],show=lbOn&&score>0&&(nb||!last10||score>last10.score);$('lbForm').classList.toggle('hide',!show);$('lbOver').classList.toggle('hide',!lbOn);if(lbOn)lbRender()}
+ const lastE=lbTop[99],show=lbOn&&score>0&&(nb||!lastE||score>lastE.score);$('lbForm').classList.toggle('hide',!show);$('lbOver').classList.toggle('hide',!lbOn);if(lbOn)lbRender()}
 async function lbDayAfterRun(){const day=runDay;let r;try{r=await lbFetch({},lbQuery())}catch(e){return}if(!daily||runDay!==day||state!=='dead'||!r.ok||!Array.isArray(r.j.top))return;
  lbDayTop=r.j.top;let last='';try{last=localStorage.getItem('pickleInitials')||''}catch(e){}$('ini').value=last;
- const last10=lbDayTop[9];$('lbForm').classList.toggle('hide',!(score>0&&(!last10||score>last10.score)));$('lbOverH').classList.remove('hide');$('lbOver').classList.remove('hide');lbRender()}
+ const lastD=lbDayTop[99];$('lbForm').classList.toggle('hide',!(score>0&&(!lastD||score>lastD.score)));$('lbOverH').classList.remove('hide');$('lbOver').classList.remove('hide');lbRender()}
 async function lbSave(){if(lbSent)return;const ini=$('ini').value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,6);
  if(!ini){$('lbMsg').textContent='Type 1 to 6 letters';return}
  $('save').disabled=true;$('lbMsg').textContent='Saving...';
