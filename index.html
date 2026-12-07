@@ -380,7 +380,7 @@ function update(dt){
  P.rot+=(clamp(P.vy/850,-.45,1.2)-P.rot)*Math.min(1,dt*12);
  scrollX+=speed*dt;if(gulls.length)tipOnce('bird','Dodge the birds!');
  if(jars[jars.length-1].x<LW+40-D.spacing)jars.push(newJar(jars[jars.length-1].x+D.spacing));
- for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat){catN++;cat={t:0,done:false,state:'sit',kind:catN%2?'treat':'carrot'};catCd=18+(cRand()*9|0);sfx.meow()}const z=zoneFor(score+zOff);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(!hasToy&&!daily){if(ZONES[z].leg==='home')startThief(true);else if(ZONES[z].rg!==ZONES[prevZone].rg)startThief(false)}}}}
+ for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat){catN++;cat={t:0,done:false,state:'sit',kind:catN%2?'treat':'carrot'};catCd=12+(cRand()*6|0);sfx.meow()}const z=zoneFor(score+zOff);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(!hasToy&&!daily){if(ZONES[z].leg==='home')startThief(true);else if(ZONES[z].rg!==ZONES[prevZone].rg)startThief(false)}}}}
  jars=jars.filter(j=>j.x>-120);
  for(const p of pks){if(p.rise&&p.tx!=null){p.x+=(p.tx-p.x)*Math.min(1,dt*4);p.y+=(p.ty-p.y)*Math.min(1,dt*4);if(Math.abs(p.tx-p.x)<3){p.rise=false;p.tx=null}continue}p.x-=speed*dt;if(p.rise){p.y+=(p.ty-p.y)*Math.min(1,dt*6);if(Math.abs(p.ty-p.y)<1)p.rise=false}}
  
@@ -388,7 +388,7 @@ function update(dt){
  if(cat){cat.t+=dt;const at=cat.t;
   cat.state=at>.7&&at<1.2?'bat':'sit';
   if(at>.8&&!cat.done){cat.done=true;const cx=LW-95;let a=null,b=null;for(const j of jars){if(j.x+JW<cx)a=j;else if(!b&&j.x>cx)b=j}
-   const ty=a&&b?(a.gy+b.gy)/2:a?a.gy:b?b.gy:GH*.45;pks.push({x:cx,y:GH-90,ty,rise:true,[cat.kind||'treat']:true});sfx.meow()}
+   const s=jars.find(j=>j.x<=cx&&j.x+JW>=cx),ty=s?s.gy:a&&b?(a.gy+b.gy)/2:a?a.gy:b?b.gy:GH*.45;pks.push({x:cx,y:GH-90,ty,rise:true,[cat.kind||'treat']:true});sfx.meow()}
   if(at>2.6)cat=null}
  for(const g of gulls)g.x-=speed*dt;gulls=gulls.filter(g=>g.x>-60);
  if(thief){thief.t+=dt;thief.x+=150*dt;thief.y=47+Math.sin(thief.t*1.5+thief.ph)*6;if(thief.drop&&!thief.let&&thief.x>=P.x+40){thief.let=true;toy={x:thief.x+18,y:thief.y,t:0}}if(thief.x>LW+60)thief=null}

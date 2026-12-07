@@ -166,7 +166,7 @@ About 18 new items, priced among the existing ones. All drawn in code on the exi
 ### 11. Carrots
 - **The cat throws them.** The cat already pops up at the bottom-right and bats a treat into the gap ahead. From now on, her visits **alternate: treat, carrot, treat, carrot…**, starting with a treat. A carrot flies the same way a treat does: batted up into the open gap ahead of the pug, where it floats until caught or scrolled away. The owner said the children are not in the game any more, so no children come back.
 - **A carrot is worth 5 🥒.** "+5" pops up on catching it, and it counts toward the bank and the "most pickles in a run" goal.
-- So treats don't get rarer, the cat visits a bit more often: every **18–26 jars** instead of 25–35, with the first visit still around jar 6. *(Builder's call.)*
+- So treats don't get rarer, the cat visits a bit more often: every **12–17 jars** instead of 25–35 (every other visit is a treat, so a treat still comes about every 29 jars), with the first visit at jar 10–17. (Changed from 18–26 after the final review: 18–26 made treats about a third rarer.) *(Builder's call.)*
 - A new carrot drawing: orange, tapered, with a green leafy top and the same soft glow as other pickups. The old `drawCarrot` in commit 48e6364 can be the starting point.
 - **Daily Dash:** the cat's timing already comes from the seeded `cRand`, and the treat/carrot alternation is fixed, so every player gets the same carrots on the same day.
 - The cat stays where she is now, at the bottom-right, never in the flight path. A carrot, like a treat, only goes into open air, never into a jar.
