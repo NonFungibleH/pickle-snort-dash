@@ -165,6 +165,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="ov hide" id="ward"><div class="card wcard"><h2 class="wh">Wardrobe</h2><canvas id="wardPug" width="360" height="240"></canvas><p class="wbank" id="wardBank">🥒 0 saved</p>
 <div class="modes wtabs" id="wardTabs"><button data-c="xmas" aria-label="Christmas">🎄 Xmas</button><button data-c="hat">Hats</button><button data-c="specs">Specs</button><button data-c="outfit">Outfits</button><button data-c="collar">Collars</button><button data-c="trail">Trails</button></div>
 <div class="wgrid" id="wardGrid"></div><button class="go" id="wardDone">Done</button></div></div>
+<div class="ov hide" id="dailyInfo"><div class="card"><h2>📅 Daily Dash</h2><p id="dailyTxt" style="font-weight:700;line-height:1.4;margin:0 0 16px">A new course every day, the same for everyone. 3 goes a day<span id="dailyAdTxt"> (watch an ad for 1 more)</span>. Your best goes on today's board. New course at midnight.</p><button class="go" id="dailyPlay" style="width:100%">Play</button><button class="linkbtn" id="dailyClose">Back</button></div></div>
 <div class="ov hide" id="comic"><div class="card ccard"><canvas id="comicC" width="640" height="480"></canvas><p id="comicT"></p><p class="small chint">Tap to carry on</p><button class="linkbtn" id="comicSkip">Skip</button></div></div>
 <div class="ov hide" id="settings"><div class="card" style="max-width:340px;padding:24px 20px"><h2 style="margin:0 0 20px;font-size:22px">⚙️ Settings</h2>
 <div class="srow"><label>Sound effects</label><button class="tog" id="settSfx" role="switch" aria-checked="true" aria-label="Sound effects toggle"></button></div>
@@ -1424,15 +1425,18 @@ function saveDaily(d){try{localStorage.setItem('pickleDaily',JSON.stringify(d))}
 function goesLeft(d){return Math.max(0,Math.min(4,3+(d.extra?1:0)-d.used))}
 const canMore=d=>!!ads&&rewardReady&&!adBusy&&!d.extra;
 function updDailyBtn(){const d=loadDaily(),g=goesLeft(d),more=g===0&&canMore(d);
- $('dailySub').textContent=g>0?g+(g===1?' go left':' goes left')+(d.best>0?' · best '+d.best:''):more?'🎬 Watch an ad for 1 more go':'Back tomorrow'+(d.best>0?' · best '+d.best:'');$('dailyBtn').classList.toggle('spent',g===0&&!more)}
+ $('dailySub').textContent=g>0?g+(g===1?' go left':' goes left')+(d.best>0?' · best '+d.best:''):more?'🎬 Watch an ad for 1 more go':'New course tomorrow'+(d.best>0?' · best '+d.best:'');$('dailyBtn').classList.toggle('spent',g===0&&!more)}
 function updMore(){const d=loadDaily(),g=goesLeft(d),card=state==='dead'&&!$('over').classList.contains('hide');$('ovMore').classList.toggle('hide',!(daily&&card&&g===0&&canMore(d)));
  $('ovDaily').textContent='📅 Daily Dash · '+g+(g===1?' go left':' goes left');$('ovDaily').classList.toggle('hide',!(!daily&&card&&g>0))}
 /* a go is used when the run is started, from the title button or "Go again" */
+/* what Daily Dash is: shown the first time it's tapped and whenever today's goes are used up */
+function openDailyInfo(canPlay){$('dailyPlay').classList.toggle('hide',!canPlay);$('dailyAdTxt').classList.toggle('hide',!ads);$('menu').classList.add('hide');$('dailyInfo').classList.remove('hide');syncBanner()}
 function startDaily(){if(adBusy)return;const d=loadDaily();if(goesLeft(d)>0){d.used++;saveDaily(d);daily=true;runDay=d.day;play();return}if(canMore(d))moreGo()}
 async function moreGo(){const d=loadDaily();if(adBusy||goesLeft(d)>0||!canMore(d))return;adBusy=true;rewardReady=false;rewardEarned=false;$('ovMore').classList.add('hide');updDbl();
  const ok=await fullAd(()=>ads.showRewardVideoAd().then(r=>{if(r&&r.type!=null)rewardEarned=true}),['onRewardedVideoAdDismissed','onRewardedVideoAdFailedToShow']);
  adBusy=false;loadReward();if(ok&&rewardEarned){const e=loadDaily();e.extra=true;saveDaily(e);startDaily()}else{updDailyBtn();updMore();updDbl()}}
-$('dailyBtn').addEventListener('click',()=>{A();startDaily()});$('ovMore').addEventListener('click',moreGo);$('ovDaily').addEventListener('click',()=>{A();startDaily()});
+$('dailyBtn').addEventListener('click',()=>{A();const d=loadDaily(),g=goesLeft(d);let seen=false;try{seen=localStorage.getItem('pickleDailySeen')==='1'}catch(e){}if((seen&&g>0)||(g===0&&canMore(d))){startDaily();return}openDailyInfo(g>0)});
+$('dailyPlay').addEventListener('click',()=>{try{localStorage.setItem('pickleDailySeen','1')}catch(e){}$('dailyInfo').classList.add('hide');startDaily()});$('dailyClose').addEventListener('click',()=>{$('dailyInfo').classList.add('hide');$('menu').classList.remove('hide');syncBanner()});$('ovMore').addEventListener('click',moreGo);$('ovDaily').addEventListener('click',()=>{A();startDaily()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){updDailyBtn();updMore()}});updDailyBtn();
 
 /* ---------- input ---------- */
@@ -1511,14 +1515,14 @@ function cHome(){const g=ctx.createLinearGradient(0,0,0,240);g.addColorStop(0,'#
  ctx.strokeStyle=S;ctx.lineCap='round';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(144,150);ctx.lineTo(144-12*Math.cos(1.1+wv),150-16*Math.sin(1.1+wv));ctx.stroke();ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(180,170);ctx.lineTo(180+10*Math.cos(1.1-wv),170-13*Math.sin(1.1-wv));ctx.stroke();
  cpug(92,208,.8,0,true);chearts(92,178);drawCat(270,236,.8,'lick')}
 const COMICS={intro:[
- {s:'A perfect day at the beach…',d:k=>cdraw(k,()=>{cbg(0);ctx.save();ctx.translate(160,216);ctx.scale(1,.42);for(let i=0;i<6;i++)for(let j=0;j<4;j++){ctx.fillStyle=(i+j)%2?'#fff':'#e5484d';ctx.fillRect(-72+i*24,-48+j*24,24,24)}ctx.restore();cpug(128,194,.95,Math.sin(t*2)*.04,false);drawToy(206,206+Math.sin(t*4)*1.5,1.3,-.15)})},
- {s:'SQUAWK! The squeaky pickle!',d:k=>cdraw(k,()=>{cbg(0);for(let i=0;i<4;i++){const a=(t*.7+i/4)%1;ctx.globalAlpha=1-a;ell(120+i*30,90+a*90,4,1.6,'#fff',a*6+i);ctx.globalAlpha=1}cgull(176+Math.sin(t*1.3)*16,76+Math.cos(t*1.3)*6,2.6,true);cpug(70,202,.8,-.35,false)})},
- {s:'One mighty snort…',d:k=>cdraw(k,()=>{cbg(0);for(let i=0;i<7;i++){const a=(t*1.4+i/7)%1;circ(118-i*9-a*30,186+i*4+a*16,5+a*9,`rgba(255,255,255,${.85*(1-a)})`)}
+ {s:'A perfect day at the beach with her favourite toy, the squeaky pickle.',d:k=>cdraw(k,()=>{cbg(0);ctx.save();ctx.translate(160,216);ctx.scale(1,.42);for(let i=0;i<6;i++)for(let j=0;j<4;j++){ctx.fillStyle=(i+j)%2?'#fff':'#e5484d';ctx.fillRect(-72+i*24,-48+j*24,24,24)}ctx.restore();cpug(128,194,.95,Math.sin(t*2)*.04,false);drawToy(206,206+Math.sin(t*4)*1.5,1.3,-.15)})},
+ {s:'SQUAWK! A cheeky seagull swoops down and steals it!',d:k=>cdraw(k,()=>{cbg(0);for(let i=0;i<4;i++){const a=(t*.7+i/4)%1;ctx.globalAlpha=1-a;ell(120+i*30,90+a*90,4,1.6,'#fff',a*6+i);ctx.globalAlpha=1}cgull(176+Math.sin(t*1.3)*16,76+Math.cos(t*1.3)*6,2.6,true);cpug(70,202,.8,-.35,false)})},
+ {s:"Pickle is furious. One mighty snort and she's flying!",d:k=>cdraw(k,()=>{cbg(0);for(let i=0;i<7;i++){const a=(t*1.4+i/7)%1;circ(118-i*9-a*30,186+i*4+a*16,5+a*9,`rgba(255,255,255,${.85*(1-a)})`)}
   ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=2;ctx.lineCap='round';for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(96-i*6,96+i*22);ctx.lineTo(70-i*6,104+i*22);ctx.stroke()}cpug(160,128+Math.sin(t*6)*5,1.3,-.35,false)})},
- {s:'Get it back!',d:k=>cdraw(k,()=>{cbg(zoneIndex('harbour'));cgull(262,48+Math.sin(t*2)*3,1,true);cpug(92,132+Math.sin(t*5)*4,1,-.15,false)})}],
+ {s:'After that seagull! Get the squeaky pickle back!',d:k=>cdraw(k,()=>{cbg(zoneIndex('harbour'));cgull(262,48+Math.sin(t*2)*3,1,true);cpug(92,132+Math.sin(t*5)*4,1,-.15,false)})}],
  ending:[
- {s:'Got it back!',d:k=>cdraw(k,()=>{cbg(zoneIndex('downs'));cpug(160,122+Math.sin(t*5)*4,1.25,Math.sin(t*4)*.08,true);chearts(160,86)})},
- {s:'Home at last. The cat is not impressed.',d:k=>cdraw(k,cHome)}]};
+ {s:'She caught up with the seagull and got her squeaky pickle back!',d:k=>cdraw(k,()=>{cbg(zoneIndex('downs'));cpug(160,122+Math.sin(t*5)*4,1.25,Math.sin(t*4)*.08,true);chearts(160,86)})},
+ {s:'Home at last, tired and happy. The cat is not impressed.',d:k=>cdraw(k,cHome)}]};
 /* each page ignores taps for half a second, so reflex taps after a crash or a double-tap on Play can't rush past it (Skip always works) */
 function showPanel(){comicReadyAt=performance.now()+500;$('comicT').textContent=COMICS[comicName][comicI].s;if(comicI>0)sfx.pick();if(comicName==='ending'&&comicI===COMICS.ending.length-1)sfx.cheer()}
 function drawComic(){COMICS[comicName][comicI].d($('comicC').getContext('2d'))}
