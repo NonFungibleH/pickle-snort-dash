@@ -70,7 +70,7 @@ The game also runs as a static file with no API; the leaderboard just hides itse
   - `runPk`: most pickles in one run;
   - `runTreat`: most treats in one run.
 
-  Journey goals (explorer hat "Head off on the trip", superhero cape "Make it back home") use `R(at,label)`. The royal robe is "Play 50 games" (`G('games',50,…)`). Their score comes from the route via `reachAt('trip'|'home'|'loop')`, which looks for the `leg:'trip'` and `leg:'home'` flags in `ZONES`, so keep those flags on the first trip place and the first home-again place when the route changes.
+  Journey goals (explorer hat "Head off on the trip", superhero cape "Make it back home") use `R(at,label)`. The royal robe is "Play 50 games" (`G('games',50,…)`). The Gold medal collar is "Score 40" and the Astronaut suit "Score 100". New trail shapes go in `partShape` (`leaf`, `pk` uses `drawPkIcon`, `burst`); a two-colour trail gives `TRAIL[id][0]` as an array. Their score comes from the route via `reachAt('trip'|'home'|'loop')`, which looks for the `leg:'trip'` and `leg:'home'` flags in `ZONES`, so keep those flags on the first trip place and the first home-again place when the route changes.
 
   Locked tiles show `🔒 goal · have/n`. Lifetime stats are in `pickleStats` (`top`, `earned`, `runPk`, `runTreat`). Unlocks are checked by `goalUnlocks()` at every game-over and announced on the game-over card only.
 
