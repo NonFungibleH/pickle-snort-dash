@@ -132,6 +132,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .wgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:start;gap:8px;margin:10px 0 12px;overflow:auto;min-height:0;flex:1 1 auto;padding:2px}
 .wtile{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:6px 4px 8px;border-radius:14px;background:#fff;border:2px solid #e6dcc6;color:#22381a;font:800 14px Nunito,sans-serif}
 #wardPug,.wtile canvas{position:static;inset:auto;touch-action:auto;pointer-events:none}.wtile canvas{width:72px;height:54px}.wtile .wp{font-size:13px;color:var(--g);text-align:center;overflow-wrap:anywhere}.wtile.on{border-color:var(--p);background:#fff0f3}.wtile.on .wp{color:var(--p)}
+.badge{position:relative}.badge::after{content:'';position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:#ff6f8e;box-shadow:0 0 0 2px #fff}
 .wtile.poor,.wtile.lock{opacity:.55}.wtile.shake{animation:wsh .35s}@keyframes wsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #wardDone{flex:none;align-self:center;padding:10px 48px;min-height:50px}
 @media (max-height:700px){#wardPug{width:105px;height:70px}.wcard .wh{font-size:26px}}#best1:not(:empty)+#menuBank:not(:empty)::before{content:'  ·  ';white-space:pre}
@@ -158,7 +159,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <li><canvas data-i="gull"></canvas><span>Steer clear of the <b>birds</b></span></li>
 </ul><button class="go" id="go2">Let's go!</button></div></div>
 <div class="ov hide" id="over"><div class="card"><h2 id="ovT">Bonk!</h2><div class="big" id="ovS">0</div>
-<div class="row"><span id="ovB">Best 0</span><span id="ovP">0 pickles</span></div><div class="medal hide" id="ovM"></div><p class="small hide" id="ovU" style="margin:0 0 10px;color:#b5651d;font-weight:800;opacity:1"></p>
+<div class="row"><span id="ovB">Best 0</span><span id="ovP">0 pickles</span></div><p class="small hide" id="ovBuy" style="margin:0 0 8px;color:#e0455f;font-weight:800;opacity:1">You can buy something new!</p><div class="medal hide" id="ovM"></div><p class="small hide" id="ovU" style="margin:0 0 10px;color:#b5651d;font-weight:800;opacity:1"></p>
 <div class="acts"><button class="go" id="again">Again</button><button class="go sm icon hide" id="shareBtn" aria-label="Share your score">📤</button><button class="go sm icon" id="ovWard" aria-label="Open the wardrobe">🎩</button></div><button class="go sm dbl hide" id="ovDbl">🎬 Double pickles</button><button class="go sm dbl hide" id="ovMore">🎬 One more go</button><p class="small hide" id="ovDblMsg" style="margin:0 0 10px;font-weight:800;opacity:1"></p><button class="linkbtn hide" id="ovDaily"></button><button class="linkbtn hide" id="ovNoAds">Remove ads</button><p class="small" id="ovIapMsg" style="margin:0;font-weight:800"></p>
 <div id="ovF" class="hide"><canvas id="famC" width="320" height="260" style="position:static;inset:auto;width:120px;height:98px;display:block;margin:0 auto 6px"></canvas><p class="small" style="margin:0 0 12px">New best! Pickle is unstoppable! 🐾</p></div><div id="ovA" class="hide"><canvas id="catC" width="320" height="260" style="position:static;inset:auto;width:120px;height:98px;display:block;margin:0 auto"></canvas><p class="small" id="catMsg" style="margin:0 0 12px">Not impressed.</p></div>
 <div class="lbw hide" id="lbForm"><p class="small" style="margin:0 0 8px">Put your initials on the board</p><div class="ini"><input id="ini" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your name (up to 6 letters)"><button class="go sm" id="save">Save</button></div><p class="small" id="lbMsg" style="margin:0 0 10px" aria-live="polite"></p></div><h3 class="hide" id="lbOverH" style="margin:4px 0 6px">Today's board</h3><ol class="lb hide" id="lbOver"></ol></div></div>
@@ -225,7 +226,12 @@ function buy(c,id){const it=shopItem(c,id);if(!it)return'locked';if(W8.owned.has
 function wear(c,id){if(!shopItem(c,id)||!W8.owned.has(id))return;W8.wear[c]=c!=='collar'&&W8.wear[c]===id?null:id;saveWard()}
 let wearPeek=null;
 function wearing(c){if(wearPeek&&wearPeek[0]===c)return wearPeek[1];const id=W8.wear[c];return id&&W8.owned.has(id)&&shopItem(c,id)?id:(c==='collar'?'pink':null)}
-function updBank(){$('menuBank').textContent=W8.bank>0?'🥒 '+W8.bank:''}
+function spendText(n){return'🥒 '+n+' to spend'}
+function canBuyNew(){for(const c in SHOP)for(const it of SHOP[c])if(!it.goal&&it.p>0&&!W8.owned.has(it.id)&&it.p<=W8.bank)return true;return false}
+function wardOrder(tab){const on=wearing(tab),rank=it=>W8.owned.has(it.id)?1:it.goal?3:it.p<=W8.bank?0:2;
+ return SHOP[tab].map((it,i)=>({it,i,r:rank(it)})).sort((a,b)=>a.r-b.r||(a.r===1?(b.it.id===on)-(a.it.id===on):a.r===0||a.r===2?a.it.p-b.it.p:0)||a.i-b.i).map(x=>x.it)}
+function updBadge(){const f=canBuyNew();for(const id of['wardBtn','ovWard']){const e=$(id);if(e)e.classList.toggle('badge',f)}const o=$('ovBuy');if(o)o.classList.toggle('hide',!f)}
+function updBank(){$('menuBank').textContent=W8.bank>0?spendText(W8.bank):'';updBadge()}
 let hapticOn=true;try{hapticOn=localStorage.getItem('pickleHaptic')!=='off'}catch(e){}
 function haptic(ms){if(!hapticOn)return;if(IS_NATIVE)nativeHaptic(Array.isArray(ms)?'HEAVY':ms<=25?'LIGHT':'MEDIUM');else try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 /* difficulty: one lever at a time, then a flat plateau from 50 (like Flappy Bird, skill decides the score).
@@ -332,7 +338,7 @@ function endRun(){const nb=!daily&&score>best;if(nb){best=score;try{localStorage
  try{localStorage.setItem('pickleGames',String((+localStorage.getItem('pickleGames')||0)+1))}catch(e){}
   const tot=bankRun(pickles);if(!daily)ST.top=Math.max(ST.top,score);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();runUn=newLooks.concat(goalUnlocks());newLooks=[];updIap();$('ovIapMsg').textContent='';sayUnlocks(runUn);updBank();
  $('ovT').textContent=nb&&score>0?'New best!':['Bonk!','Splat!','Oof!','Snrrk!'][Math.random()*4|0];
- $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').textContent='+'+pickles+(pickles===1?' pickle':' pickles')+' · '+tot+' saved';
+ $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').textContent='+'+pickles+' 🥒 · '+tot+' to spend';
  const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<10&&!famEnd;catSmug=smug;$('ovA').classList.toggle('hide',!smug);if(smug){const cm=score===0?'Not a single jar.':score<3?'My nap was more impressive.':score<6?'Not impressed.':score<8?'Could be worse. Marginally.':'Bold of you to call that flying.';try{$('catMsg').textContent=cm}catch(e){}drawCatCard()}
  if(daily){const d=loadDaily();if(d.day===runDay&&score>d.best){d.best=score;saveDaily(d)}$('ovT').textContent='Daily Dash';$('ovB').textContent="Today's best "+(d.day===runDay?d.best:score)}
  {const g=daily?goesLeft(loadDaily()):0;$('again').innerHTML=g>0?'Go again <span class="dsub">'+g+' left</span>':'Again'}
@@ -1328,7 +1334,7 @@ function updDbl(){const on=!!ads&&rewardReady&&!adBusy&&!dblUsed&&state==='dead'
 async function doubleUp(){if(adBusy||dblUsed||!ads||!rewardReady)return;dblUsed=true;adBusy=true;rewardReady=false;rewardEarned=false;$('ovDbl').classList.add('hide');updMore();$('ovDblMsg').classList.add('hide');
  const ok=await fullAd(()=>ads.showRewardVideoAd().then(r=>{if(r&&r.type!=null)rewardEarned=true}),['onRewardedVideoAdDismissed','onRewardedVideoAdFailedToShow']);
  adBusy=false;loadReward();updMore();
- if(ok&&rewardEarned){const n=pickles|0;bankRun(n);ST.earned+=n;saveStats();$('ovP').textContent='+'+2*n+' pickles · '+W8.bank+' saved';runUn=runUn.concat(goalUnlocks());sayUnlocks(runUn);updBank();sfx.cheer();haptic(20)}
+ if(ok&&rewardEarned){const n=pickles|0;bankRun(n);ST.earned+=n;saveStats();$('ovP').textContent='+'+2*n+' 🥒 · '+W8.bank+' to spend';runUn=runUn.concat(goalUnlocks());sayUnlocks(runUn);updBank();sfx.cheer();haptic(20)}
  else{$('ovDblMsg').textContent='No pickles this time';$('ovDblMsg').classList.remove('hide')}}
 async function again(){if(adBusy)return;sinceInter++;let games=0;try{games=+localStorage.getItem('pickleGames')||0}catch(e){}
  if(ads&&!noAds&&interReady&&games>=INTER_AFTER_GAMES&&sinceInter>=INTER_EVERY&&Date.now()-lastFullAd>=INTER_GAP){adBusy=true;interReady=false;sinceInter=0;
@@ -1399,12 +1405,12 @@ function wardIcon(cv2,c,id){const k=cv2.getContext('2d'),old=ctx;ctx=k;k.setTran
  if(c==='trail'){k.setTransform(2,0,0,2,0,0);const ps=trailParts(id,60,30);for(const p of ps){p.x+=p.vx*.18-6;p.y+=p.vy*.18;p.life=.55}for(const p of ps)partShape(p);wearPeek=null;k.setTransform(1.4,0,0,1.4,0,0);drawPickle(70,44,0,1,false,false)}
  else if(c==='hat'){k.setTransform(2,0,0,2,0,0);drawPickle(36,48,0,1,false,false)}else if(c==='outfit'){k.setTransform(1.15,0,0,1.15,0,0);drawPickle(60,46,0,1,false,false)}else{k.setTransform(2.6,0,0,2.6,0,0);drawPickle(26,14,0,1,false,false)}
  wearPeek=null;ctx=old}
-function renderWard(tab){wardTab=tab;$('wardBank').textContent='🥒 '+W8.bank+' saved';for(const b of document.querySelectorAll('#wardTabs button')){const on=b.dataset.c===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
- const g=$('wardGrid');g.textContent='';for(const it of SHOP[tab]){const own=W8.owned.has(it.id),on=wearing(tab)===it.id,b=document.createElement('button');b.className='wtile'+(on?' on':own?' own':it.goal?' lock':W8.bank<it.p?' poor':'');b.dataset.id=it.id;
+function renderWard(tab){wardTab=tab;$('wardBank').textContent=spendText(W8.bank);for(const b of document.querySelectorAll('#wardTabs button')){const on=b.dataset.c===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
+ const g=$('wardGrid');g.textContent='';for(const it of wardOrder(tab)){const own=W8.owned.has(it.id),on=wearing(tab)===it.id,b=document.createElement('button');b.className='wtile'+(on?' on':own?' own':it.goal?' lock':W8.bank<it.p?' poor':'');b.dataset.id=it.id;
   const cv2=document.createElement('canvas');cv2.width=144;cv2.height=108;const n=document.createElement('span');n.className='wn';n.textContent=it.n;const pr=document.createElement('span');pr.className='wp';
-  pr.textContent=on?'On':own?'Wear':it.goal?(gp=>'🔒 '+it.goal.d+' · '+gp.have+'/'+gp.n)(goalProgress(it)):'🥒 '+it.p;b.setAttribute('aria-label',it.n+', '+pr.textContent);b.append(cv2,n,pr);g.append(b);wardIcon(cv2,tab,it.id)}}
+  pr.textContent=on?'On':own?'Wear':it.goal?(gp=>'🔒 '+it.goal.d+' · '+gp.have+'/'+gp.n)(goalProgress(it)):'Buy · 🥒 '+it.p;b.setAttribute('aria-label',it.n+', '+pr.textContent);b.append(cv2,n,pr);g.append(b);wardIcon(cv2,tab,it.id)}}
 function wardTap(id){const own=W8.owned.has(id);if(own){wear(wardTab,id);sfx.pick();haptic(12);renderWard(wardTab);return}
- const r=buy(wardTab,id);if(r==='bought'){sfx.pick();haptic(15);renderWard(wardTab);return}
+ const r=buy(wardTab,id);if(r==='bought'){sfx.pick();haptic(15);updBank();renderWard(wardTab);return}
  const b=document.querySelector('.wtile[data-id="'+id+'"]');if(b){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}haptic(30)}
 $('wardBtn').addEventListener('click',openWard);$('ovWard').addEventListener('click',openWard);$('wardDone').addEventListener('click',closeWard);
 $('wardTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)renderWard(b.dataset.c)});
