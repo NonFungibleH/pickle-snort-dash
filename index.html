@@ -349,7 +349,7 @@ function resumeRun(){if(state!=='pause')return;$('pause').classList.add('hide');
 function quitRun(){if(state!=='pause')return;$('pause').classList.add('hide');cat=null;power=0;
  try{localStorage.setItem('pickleGames',String((+localStorage.getItem('pickleGames')||0)+1))}catch(e){}
  bankRun(pickles);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();newLooks=newLooks.concat(goalUnlocks());
- pickles=0;daily=false;state='menu';$('menu').classList.remove('hide');updBank();updDailyBtn();updExit();syncBanner()}
+ pickles=0;daily=false;reset();state='menu';$('menu').classList.remove('hide');updBank();updDailyBtn();updExit();syncBanner()}
 function updExit(){$('exitBtn').classList.toggle('hide',!['play','ready','resume'].includes(state))}
 function die(){if(state!=='play')return;cat=null;power=0;lastRunMs=performance.now()-runStart;state='dead';updExit();shake=.35;flash=1;deadT=0;sfx.bonk();haptic([55,30,55]);P.vy=-340;P.rotV=18;
  setTimeout(()=>{if(state!=='dead')return;if(ads&&rewardReady&&!continued&&!daily&&score>=3)showCont();else endRun()},800)}
@@ -386,6 +386,9 @@ function drawMenuPug(){const c=$("menuPug");if(!c)return;const k=c.getContext("2
 function play(){famCardOn=false;catSmug=false;$('cont').classList.add('hide');A();$('howto').classList.add('hide');if(lbOn)lbLoad();$('menu').classList.add('hide');$('over').classList.add('hide');reset();state='ready';updExit();syncBanner()}
 function hitRect(cx,cy,r,x1,y1,x2,y2){const nx=clamp(cx,x1,x2),ny=clamp(cy,y1,y2);return(cx-nx)**2+(cy-ny)**2<r*r}
 
+/* a rain pickle's x: a random spot in the open air between the giant pickles on screen (they scroll together, so it never falls inside one) */
+function rainX(){const lo=P.x+40,hi=LW-10,M=20,open=[];let a=lo;for(const j of[...jars].sort((u,v)=>u.x-v.x)){const b=Math.min(hi,j.x-M);if(b>a)open.push([a,b]);a=Math.max(a,j.x+JW+M)}if(hi>a)open.push([a,hi]);
+ const tot=open.reduce((n,[u,v])=>n+v-u,0);let r=rain.rnd()*tot;for(const [u,v] of open){if(r<=v-u)return u+r;r-=v-u}return lo}
 function update(dt){
  const D=diff();speed=D.speed;if(power>0)power-=dt;if(hurtT>0)hurtT-=dt;
  wheeze=Math.max(0,wheeze-30*dt);
@@ -397,7 +400,7 @@ function update(dt){
  for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat){catN++;cat={t:0,done:false,state:'sit',kind:catN%2?'treat':'carrot'};catCd=12+(cRand()*6|0);sfx.meow()}const z=zoneFor(score+zOff);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(!hasToy&&!daily){if(ZONES[z].leg==='home')startThief(true);else if(ZONES[z].rg!==ZONES[prevZone].rg)startThief(false)}}}}
  jars=jars.filter(j=>j.x>-120);if(zone!==cardZ){cardZ=zone;winCard(ZONES[zone].id)}
  if(rain&&rain.t<0&&score>=rain.at){rain.t=0;txt("It's raining pickles! 🥒",LW/2,210,'#c8f59a',34,2.4);tipOnce('rain','Pickle rain! Every one is worth 1 🥒');sfx.zone()}
- if(rain&&rain.t>=0){rain.t+=dt;while(rain.left>0&&rain.t>=(RAIN_N-rain.left)*RAIN_S/RAIN_N){rain.left--;pks.push({x:P.x+40+rain.rnd()*(LW-P.x+120),y:-20,fall:true,vf:150+rain.rnd()*60})}}
+ if(rain&&rain.t>=0){rain.t+=dt;while(rain.left>0&&rain.t>=(RAIN_N-rain.left)*RAIN_S/RAIN_N){rain.left--;pks.push({x:rainX(),y:-20,fall:true,vf:150+rain.rnd()*60})}}
  for(const p of pks){if(p.rise&&p.tx!=null){p.x+=(p.tx-p.x)*Math.min(1,dt*4);p.y+=(p.ty-p.y)*Math.min(1,dt*4);if(Math.abs(p.tx-p.x)<3){p.rise=false;p.tx=null}continue}p.x-=speed*dt;if(p.fall)p.y+=p.vf*dt;if(p.rise){p.y+=(p.ty-p.y)*Math.min(1,dt*6);if(Math.abs(p.ty-p.y)<1)p.rise=false}}
  
  
@@ -1491,7 +1494,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){updDailyB
 
 /* ---------- input ---------- */
 stage.addEventListener('pointerdown',e=>{if(e.target!==cv)return;e.preventDefault();A();flap()});
-addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter')lbSave();return}if(e.code==='Escape'){if(state==='pause')resumeRun();else pauseRun();return}if(!['Space','ArrowUp','KeyW','Enter'].includes(e.code))return;e.preventDefault();if(comicOpen){if(!e.repeat)comicNext();return}if(e.repeat||state==='pause'||!$('cont').classList.contains('hide')||!$('ward').classList.contains('hide'))return;A();
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter')lbSave();return}if(e.code==='Escape'){if(state==='pause')resumeRun();else pauseRun();return}if(!['Space','ArrowUp','KeyW','Enter'].includes(e.code))return;e.preventDefault();if(comicOpen){if(!e.repeat)comicNext();return}if(e.repeat||state==='pause'||['cont','ward','scrap','dailyInfo','settings'].some(id=>!$(id).classList.contains('hide')))return;A();
  if(state==='menu')playFromMenu();else if(state==='dead'){if(!$('over').classList.contains('hide'))again()}else flap()});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 /* leaving the app mid-run freezes Pickle in place; a tap carries on */
