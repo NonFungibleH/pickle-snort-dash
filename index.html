@@ -1370,7 +1370,7 @@ $('privBtn').addEventListener('click',async()=>{try{await CAP('AdMob')?.showPriv
 function openSett(){$('settings').classList.remove('hide');$('menu').classList.add('hide');$('settSfx').setAttribute('aria-checked',String(sfxOn));$('settMus').setAttribute('aria-checked',String(musicOn));$('settHap').setAttribute('aria-checked',String(hapticOn));if(navigator.vibrate||IS_NATIVE)$('haptRow').style.display=''}
 let wardFrom='menu',wardOpen=false,wardTab='hat',wardP=[],wardPT=0;
 function openWard(){wardFrom=state==='menu'?'menu':'over';wardOpen=true;$('ward').classList.remove('hide');$('menu').classList.add('hide');$('over').classList.add('hide');renderWard(wardTab);syncBanner()}
-function closeWard(){wardOpen=false;$('ward').classList.add('hide');updBank();if(wardFrom==='over'&&state==='dead')$('over').classList.remove('hide');else if(state==='menu')$('menu').classList.remove('hide');syncBanner()}
+function closeWard(){wardOpen=false;$('ward').classList.add('hide');updBank();if(wardFrom==='over'&&state==='dead'){$('over').classList.remove('hide');updDbl()}else if(state==='menu')$('menu').classList.remove('hide');syncBanner()}
 function drawWardPug(dt){const c=$('wardPug'),k=c.getContext('2d'),old=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,360,240);k.setTransform(2.4,0,0,2.4,0,0);
  wardPT-=dt;const tr=wearing('trail');if(tr&&wardPT<=0){wardPT=.6;wardP.push(...trailParts(tr,92,52))}for(const p of wardP){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.life-=dt}wardP=wardP.filter(p=>p.life>0);for(const p of wardP)partShape(p);
  drawPickle(92,52+Math.sin(t*5)*2.5,Math.sin(t*5)*.06,t%.55,false,false);ctx=old}
