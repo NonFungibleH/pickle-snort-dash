@@ -23,6 +23,7 @@
   },
   "scripts": {
     "build": "mkdir -p www && cp -R index.html fonts www/",
-    "sync": "npm run build && npx cap sync"
+    "sync": "npm run build && npx cap sync",
+    "postinstall": "node scripts/patch-plugins.js"
   }
 }
