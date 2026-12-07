@@ -183,7 +183,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="modes wtabs" id="wardTabs"><button data-c="xmas" aria-label="Christmas"><svg class="ic" aria-hidden="true"><use href="#i-tree"/></svg> Xmas</button><button data-c="hat">Hats</button><button data-c="specs">Specs</button><button data-c="outfit">Outfits</button><button data-c="collar">Collars</button><button data-c="trail">Trails</button></div>
 <div class="wgrid" id="wardGrid"></div><button class="go" id="wardDone">Done</button></div></div>
 <div class="ov hide" id="scrap"><div class="card wcard"><h2 class="wh"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg> Postcards</h2><p class="wbank" id="scrapN">0 / 10</p><p class="small" style="margin:0 0 4px">Fly further to collect a postcard from every landmark.</p><div class="wgrid" id="scrapGrid"></div><button class="go" id="scrapDone">Done</button></div></div>
-<div class="ov hide" id="pause"><div class="card"><h2>Paused</h2><button class="go" id="resumeBtn" style="width:100%">Resume</button><button class="go sm" id="quitBtn" style="width:100%;margin-top:12px">Menu</button><p class="small">Leaving keeps the pickles you grabbed this run.</p></div></div>
+<div class="ov hide" id="pause"><div class="card"><h2>Paused</h2><button class="go" id="resumeBtn" style="width:100%">Resume</button><button class="go sm" id="quitBtn" style="width:100%;margin-top:12px">Menu</button><p class="small" style="margin:16px 0 0">Leaving keeps the pickles you grabbed this run.</p></div></div>
 <div class="ov hide" id="dailyInfo"><div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg> Daily Dash</h2><p id="dailyTxt" style="font-weight:700;line-height:1.4;margin:0 0 16px">A new course every day, the same for everyone. 3 goes a day<span id="dailyAdTxt"> (watch an ad for 1 more)</span>. Your best goes on today's board. New course at midnight.</p><button class="go" id="dailyPlay" style="width:100%">Play</button><button class="linkbtn" id="dailyClose">Back</button></div></div>
 <div class="ov hide" id="comic"><div class="card ccard"><canvas id="comicC" width="640" height="480"></canvas><p id="comicT"></p><p class="small chint">Tap to carry on</p><button class="linkbtn" id="comicSkip">Skip</button></div></div>
 <div class="ov hide" id="settings"><div class="card" style="max-width:340px;padding:24px 20px"><h2 style="margin:0 0 20px;font-size:22px"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg> Settings</h2>
@@ -217,6 +217,7 @@ let daily=false,runDay='',zOff=0;
 let cardZ=-1,runCards=[];
 /* the weather cat pops up three points before a pickle storm */
 let wcat=null;
+const SNAP=document.createElement('canvas');let snapA=0,snapT=0;
 let best=0,lastRunMs=0,famCardOn=false,catSmug=false,continued=false,dblUsed=false,runUn=[];
 /* the story: a seagull pinched the squeaky pickle; it crosses the sky with it until Pickle gets home and catches it */
 let thief=null,toy=null,hasToy=false,endingDue=false;const zAt=[];
@@ -286,7 +287,7 @@ function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15
 function hashDay(d){let h=2166136261;for(let i=0;i<d.length;i++){h^=d.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 const dayKey=()=>new Date().toISOString().slice(0,10),dailyRegion=d=>Math.floor(Date.parse(d+'T00:00:00Z')/864e5)%7,runMode=()=>daily?'std':mode;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mod=(a,b)=>((a%b)+b)%b;
-function reset(){wcat=null;P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];gRand=Math.random;cRand=daily?mulberry32(hashDay(runDay)^0x5bd1e995):Math.random;jn=0;zOff=daily?ZSTART[ZONES.findIndex(z=>z.rg===dailyRegion(runDay))]:0;zone=prevZone=daily?zoneFor(zOff):0;zBlend=1;cardZ=-1;runCards=[];cat=null;catCd=10+(cRand()*8|0);catN=0;rain=cRand()<RAIN_P?{at:15+(cRand()*46|0),t:-1,left:RAIN_N,rnd:daily?mulberry32(hashDay(runDay)^0x2545f491):Math.random}:null;hp=MODES[runMode()].hearts;hurtT=0;power=0;runTreats=0;thief=null;toy=null;hasToy=false;score=0;pickles=0;wheeze=0;speed=165;continued=false;dblUsed=false;$('ovDblMsg').classList.add('hide');scrollX=0;zAt.length=0;zAt[zone]=0;shake=0;flash=0;deadT=0}
+function reset(){if(state==='menu'||state==='dead'||state==='pause')snapScene();wcat=null;P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];gRand=Math.random;cRand=daily?mulberry32(hashDay(runDay)^0x5bd1e995):Math.random;jn=0;zOff=daily?ZSTART[ZONES.findIndex(z=>z.rg===dailyRegion(runDay))]:0;zone=prevZone=daily?zoneFor(zOff):0;zBlend=1;cardZ=-1;runCards=[];cat=null;catCd=10+(cRand()*8|0);catN=0;rain=cRand()<RAIN_P?{at:15+(cRand()*46|0),t:-1,left:RAIN_N,rnd:daily?mulberry32(hashDay(runDay)^0x2545f491):Math.random}:null;hp=MODES[runMode()].hearts;hurtT=0;power=0;runTreats=0;thief=null;toy=null;hasToy=false;score=0;pickles=0;wheeze=0;speed=165;continued=false;dblUsed=false;$('ovDblMsg').classList.add('hide');scrollX=0;zAt.length=0;zAt[zone]=0;shake=0;flash=0;deadT=0}
 reset();
 
 /* ---------- sound ---------- */
@@ -1331,8 +1332,9 @@ function drawPickleSit(x,y,s,wear=false){const FAWN='#e8c596',CREAM='#f4e3c3',SH
  for(const ex of[-9,9]){circ(ex,-54,5,'#2c1b12');circ(ex+.4,-54,3.5,'#0b0705');circ(ex+1.8,-56,1.6,'#fff');circ(ex-1.4,-52.4,.7,'rgba(255,255,255,.8)')}
  ell(0,-47,5.5,3.8,'#0b0706');circ(-1.6,-48.4,1.2,'rgba(255,255,255,.35)');
  ctx.strokeStyle='#5a4638';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(0,-43);ctx.lineTo(0,-40);ctx.moveTo(-6,-38.5);ctx.quadraticCurveTo(0,-36,6,-38.5);ctx.stroke();
+ ctx.fillStyle='#ff7f9a';ctx.beginPath();ctx.moveTo(-1.6,-37.4);ctx.lineTo(1.6,-37.4);ctx.quadraticCurveTo(1.9,-34.3,0,-34.1);ctx.quadraticCurveTo(-1.9,-34.3,-1.6,-37.4);ctx.fill();ctx.strokeStyle='#e0607e';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(0,-37.2);ctx.lineTo(0,-35.4);ctx.stroke();ctx.strokeStyle='#5a4638';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(-6,-38.5);ctx.quadraticCurveTo(0,-36,6,-38.5);ctx.stroke();
  ctx.strokeStyle='#ff5fa2';ctx.lineWidth=4.5;ctx.beginPath();ctx.ellipse(0,-35,13.5,4.5,0,.15,Math.PI-.15);ctx.stroke();
- ell(1.5,-35.5,3.2,4.6,'#ff7f9a');ctx.strokeStyle='#e0607e';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(1.5,-38.5);ctx.lineTo(1.5,-33.5);ctx.stroke();
+ 
  circ(-7,-30.6,2.6,'#f2c94c');circ(-7.7,-31.4,.8,'#fff6c8');
  for(const [wx,wy] of[[-6,-44],[-8,-41],[6,-44],[8,-41]])circ(wx,wy,.7,'rgba(255,255,255,.28)');
  if(wear){const sp=W8.wear.specs,ht=W8.wear.hat;if(sp&&itemFor('specs',sp)&&W8.owned.has(sp)){ctx.save();ctx.translate(-12.5,-47.5);drawSpecs(sp);ctx.restore()}if(ht&&itemFor('hat',ht)&&W8.owned.has(ht)){ctx.save();ctx.translate(0,-70);drawHat(ht);ctx.restore()}}
@@ -1391,6 +1393,9 @@ function drawPowerBar(){const w=LW*.6,x=LW/2-w/2,y=95,f=w*clamp(power/POWER_S,0,
 function outlinedFit(s,x,y,sz,c,lw){ctx.font=`${sz}px "Lilita One",sans-serif`;const mw=LW-24;if(ctx.measureText(s).width<=mw)return outlined(s,x,y,sz,c,lw);
  let k=-1;for(let i=0;i<s.length;i++)if(s[i]===' '&&(k<0||Math.abs(i-s.length/2)<Math.abs(k-s.length/2)))k=i;const L=k<0?[s]:[s.slice(0,k),s.slice(k+1)];
  const sz2=Math.min(sz,sz*mw/Math.max(...L.map(l=>ctx.measureText(l).width)));L.forEach((l,i)=>outlined(l,x,y+(i-(L.length-1)/2)*sz2*1.1,sz2,c,lw))}
+/* when reset() moves the scene back to the start, the old view dissolves away instead of jumping */
+function snapScene(){if(!cv.width||!cv.height)return;SNAP.width=cv.width;SNAP.height=cv.height;SNAP.getContext('2d').drawImage(cv,0,0);snapA=1;snapT=performance.now()}
+function drawSnap(){if(snapA<=0)return;snapA=Math.max(0,1-(performance.now()-snapT)/350);if(snapA<=0)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=snapA;ctx.drawImage(SNAP,0,0);ctx.restore()}
 function draw(){
  ctx.setTransform(dpr*K,0,0,dpr*K,0,0);
  if(shake>0)ctx.translate(rnd(-6,6),rnd(-6,6));
@@ -1406,7 +1411,8 @@ function draw(){
  if(state==='play'&&power>0)drawPowerBar();
  if(state==='ready'||state==='resume'){outlined('Tap to snort!',LW/2,P.y+92,30,'#fff',7);const hy=P.y+130+Math.sin(t*8)*6;circ(LW/2,hy,14,'rgba(255,255,255,.9)');circ(LW/2,hy,22,'rgba(255,255,255,.3)')}
  if(flash>0){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=`rgba(255,255,255,${flash*.8})`;ctx.fillRect(0,0,W,H)}
-}
+
+ drawSnap()}
 function frame(ts){
  const dt=last?Math.min(.033,(ts-last)/1000):0;last=ts;t+=dt;
  if(state==='play')update(dt);
