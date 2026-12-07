@@ -175,6 +175,7 @@ const GH=600,GROUND=540,JW=62,SPACING=250;
 let W=400,H=600,K=1,dpr=1,LW=400;
 let state='menu',t=0,last=0,muted=false,ac=null;
 let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,cat=null,catCd=6,hp=3,hurtT=0,power=0;
+let daily=false,runDay='',zOff=0;
 let best=0,lastRunMs=0,famCardOn=false,catSmug=false,continued=false,dblUsed=false,runUn=[];
 /* the story: a seagull pinched the squeaky pickle; it crosses the sky with it until Pickle gets home and catches it */
 let thief=null,toy=null,hasToy=false,endingDue=false;const zAt=[];
@@ -226,7 +227,7 @@ function haptic(ms){if(!hapticOn)return;if(IS_NATIVE)nativeHaptic(Array.isArray(
 /* difficulty: one lever at a time, then a flat plateau from 50 (like Flappy Bird, skill decides the score).
    every gap pair stays physically reachable: swing 150 vs ~250 units Pickle can climb or drop between jars */
 const ramp=(s,a,b,v0,v1)=>v0+(v1-v0)*clamp((s-a)/(b-a),0,1);
-function diff(){const m=MODES[mode],s=score*m.ramp;return{swing:ramp(s,0,20,80,150),gap:ramp(s,20,30,180,160)-ramp(s,40,50,0,16)+m.gapAdd,speed:ramp(s,30,40,165,190),spacing:ramp(s,40,50,250,232),gull:ramp(s,20,50,.12,.25)}}
+function diff(){const m=MODES[runMode()],s=score*m.ramp;return{swing:ramp(s,0,20,80,150),gap:ramp(s,20,30,180,160)-ramp(s,40,50,0,16)+m.gapAdd,speed:ramp(s,30,40,165,190),spacing:ramp(s,40,50,250,232),gull:ramp(s,20,50,.12,.25)}}
 const MODES={easy:{hearts:5,gapAdd:28,ramp:.6},std:{hearts:1,gapAdd:0,ramp:1}};
 let mode='std';try{if(localStorage.getItem('pickleMode')==='easy')mode='easy'}catch(e){}
 function bestKey(){return mode==='easy'?'pickleFlapBestEasy':'pickleBest1Hit'}
@@ -235,8 +236,13 @@ loadBest();
 function resize(){const r=stage.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);K=H/GH;LW=W/K;if(P&&state!=='play')P.x=Math.min(120,LW*.3)}
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 const hash=i=>{const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v)};
+/* gameplay rolls (gaps, pickles, gulls, the cat) go through gRand so a Daily Dash can seed them; looks and sounds stay on Math.random */
+let gRand=Math.random;const grnd=(a,b)=>a+gRand()*(b-a);
+function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hashDay(d){let h=2166136261;for(let i=0;i<d.length;i++){h^=d.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+const dayKey=()=>new Date().toISOString().slice(0,10),dailyRegion=d=>Math.floor(Date.parse(d+'T00:00:00Z')/864e5)%7,runMode=()=>daily?'std':mode;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mod=(a,b)=>((a%b)+b)%b;
-function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];zone=0;prevZone=0;zBlend=1;cat=null;catCd=10+(Math.random()*8|0);hp=MODES[mode].hearts;hurtT=0;power=0;runTreats=0;runCards=0;thief=null;toy=null;hasToy=false;score=0;pickles=0;wheeze=0;speed=165;continued=false;dblUsed=false;$('ovDblMsg').classList.add('hide');zAt[0]=scrollX;shake=0;flash=0;deadT=0}
+function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];gRand=daily?mulberry32(hashDay(runDay)):Math.random;zOff=daily?ZSTART[ZONES.findIndex(z=>z.rg===dailyRegion(runDay))]:0;zone=prevZone=daily?zoneFor(zOff):0;zBlend=1;cat=null;catCd=10+(gRand()*8|0);hp=MODES[runMode()].hearts;hurtT=0;power=0;runTreats=0;runCards=0;thief=null;toy=null;hasToy=false;score=0;pickles=0;wheeze=0;speed=165;continued=false;dblUsed=false;$('ovDblMsg').classList.add('hide');zAt[zone]=scrollX;shake=0;flash=0;deadT=0}
 reset();
 
 /* ---------- sound ---------- */
@@ -302,26 +308,27 @@ const sfx={
 function txt(s,x,y,c='#fff',sz=26,life=.8){texts.push({s,x,y,c,sz,life})}
 function puff(n,weak){const a=P.rot,nx=P.x+Math.cos(a)*30-Math.sin(a)*-2,ny=P.y+Math.sin(a)*30;for(let i=0;i<n;i++)parts.push({x:nx,y:ny,vx:rnd(-40,60)-speed*.3,vy:rnd(30,110),g:-40,life:.5,max:.5,r:rnd(4,weak?6:10),c:'255,255,255'})}
 function flap(){
- if(state==='ready'||state==='resume'){if(state==='ready'){runStart=performance.now();startThief(false);if(winCard(ZONES[0].id)){runCards++;txt('📮 New postcard!',LW/2,140,'#fff',24,1.6)}}state='play';if(!jars.length)jars.push(newJar(LW+140))}
+ if(state==='ready'||state==='resume'){if(state==='ready'){runStart=performance.now();if(!daily)startThief(false);if(winCard(ZONES[zone].id)){runCards++;txt('📮 New postcard!',LW/2,140,'#fff',24,1.6)}}state='play';if(!jars.length)jars.push(newJar(LW+140))}
  if(state!=='play')return;
  P.vy=-430;P.flapT=0;wheeze=Math.min(100,wheeze+12);trailPuff();
  sfx.snort(false);puff(6,false);
 }
-function rollGy(D,prev){return clamp(prev+rnd(-D.swing,D.swing),70+D.gap/2,GROUND-60-D.gap/2)}
+function rollGy(D,prev){return clamp(prev+grnd(-D.swing,D.swing),70+D.gap/2,GROUND-60-D.gap/2)}
 function newJar(x){const D=diff(),gh=D.gap,pj=jars[jars.length-1];const gy=pj?clamp(pj.ny,70+gh/2,GROUND-60-gh/2):rollGy(D,GH*.45),ny=rollGy(D,gy);
- if(Math.random()<.5){const treat=score>=5&&Math.random()<.1;const heart=!treat&&score>=15&&hp<MODES[mode].hearts&&Math.random()<.1;pks.push({x:x+JW/2,y:gy+rnd(-gh*.2,gh*.2),treat,heart})}
- if(score>=20&&Math.abs(ny-gy)<70&&Math.random()<D.gull){const my=(gy+ny)/2,off=gh/2+46;let by=Math.random()<.5?my-off:my+off;if(by<70||by>GROUND-90)by=2*my-by;if(by>=70&&by<=GROUND-90)gulls.push({x:x+JW+(D.spacing-JW)/2,y:by,ph:rnd(0,6),pg:!!ZONES[zone].pigeon})}
+ if(gRand()<.5){const treat=score>=5&&gRand()<.1;const heart=!treat&&score>=15&&hp<MODES[runMode()].hearts&&gRand()<.1;pks.push({x:x+JW/2,y:gy+grnd(-gh*.2,gh*.2),treat,heart})}
+ if(score>=20&&Math.abs(ny-gy)<70&&gRand()<D.gull){const my=(gy+ny)/2,off=gh/2+46;let by=gRand()<.5?my-off:my+off;if(by<70||by>GROUND-90)by=2*my-by;if(by>=70&&by<=GROUND-90)gulls.push({x:x+JW+(D.spacing-JW)/2,y:by,ph:grnd(0,6),pg:!!ZONES[zone].pigeon})}
  return{x,gy,gh,ny,passed:false}}
 function hurt(){hp--;if(hp<=0){die();return true}hurtT=1.6;shake=.25;sfx.bonk();haptic(25);P.vy=-380;txt('Ouch!',P.x+30,P.y-40,'#ff8fb8',26);return false}
 function die(){if(state!=='play')return;cat=null;power=0;lastRunMs=performance.now()-runStart;state='dead';shake=.35;flash=1;deadT=0;sfx.bonk();haptic([55,30,55]);P.vy=-340;P.rotV=18;
- setTimeout(()=>{if(state!=='dead')return;if(ads&&rewardReady&&!continued&&score>=3)showCont();else endRun()},800)}
-function endRun(){const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),String(best))}catch(e){}try{const gc=(parseInt(localStorage.getItem('pickleGc')||0)+1);localStorage.setItem('pickleGc',gc);if(gc===3||gc===10||gc===25)requestReview()}catch(e){}}
+ setTimeout(()=>{if(state!=='dead')return;if(ads&&rewardReady&&!continued&&!daily&&score>=3)showCont();else endRun()},800)}
+/* a Daily Dash counts for pickles, postcards and games played, not for the best score, medals or the lifetime top */
+function endRun(){const nb=!daily&&score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),String(best))}catch(e){}try{const gc=(parseInt(localStorage.getItem('pickleGc')||0)+1);localStorage.setItem('pickleGc',gc);if(gc===3||gc===10||gc===25)requestReview()}catch(e){}}
  try{localStorage.setItem('pickleGames',String((+localStorage.getItem('pickleGames')||0)+1))}catch(e){}
-  const tot=bankRun(pickles);ST.top=Math.max(ST.top,score);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();runUn=newLooks.concat(goalUnlocks());newLooks=[];updIap();$('ovIapMsg').textContent='';sayUnlocks(runUn);$('ovC').textContent='📮 '+runCards+(runCards===1?' new postcard':' new postcards');$('ovC').classList.toggle('hide',!runCards);updBank();
+  const tot=bankRun(pickles);if(!daily)ST.top=Math.max(ST.top,score);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();runUn=newLooks.concat(goalUnlocks());newLooks=[];updIap();$('ovIapMsg').textContent='';sayUnlocks(runUn);$('ovC').textContent='📮 '+runCards+(runCards===1?' new postcard':' new postcards');$('ovC').classList.toggle('hide',!runCards);updBank();
  $('ovT').textContent=nb&&score>0?'New best!':['Bonk!','Splat!','Oof!','Snrrk!'][Math.random()*4|0];
  $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').textContent='+'+pickles+(pickles===1?' pickle':' pickles')+' · '+tot+' saved';
  const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<10&&!famEnd;catSmug=smug;$('ovA').classList.toggle('hide',!smug);if(smug){const cm=score===0?'Not a single jar.':score<3?'My nap was more impressive.':score<6?'Not impressed.':score<8?'Could be worse. Marginally.':'Bold of you to call that flying.';try{$('catMsg').textContent=cm}catch(e){}drawCatCard()}
- const m=score>=50?'Legend':score>=30?'Top dog':score>=20?'Snort star':score>=10?'Good pup':'';$('ovM').textContent=m;$('ovM').classList.toggle('hide',!m);
+ const m=daily?'':score>=50?'Legend':score>=30?'Top dog':score>=20?'Snort star':score>=10?'Good pup':'';$('ovM').textContent=m;$('ovM').classList.toggle('hide',!m);
  lbAfterRun(nb);$('shareBtn').classList.toggle('hide',!(score>0&&(IS_NATIVE||navigator.share)));
  /* the first time Pickle gets the toy home, the ending comic plays before the game-over card */
  if(endingDue){endingDue=false;openComic('ending',()=>{$('over').classList.remove('hide');syncBanner();updDbl()})}else{$('over').classList.remove('hide');syncBanner();updDbl()}}
@@ -348,7 +355,7 @@ function update(dt){
  P.rot+=(clamp(P.vy/850,-.45,1.2)-P.rot)*Math.min(1,dt*12);
  scrollX+=speed*dt;
  if(jars[jars.length-1].x<LW+40-D.spacing)jars.push(newJar(jars[jars.length-1].x+D.spacing));
- for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat){cat={t:0,done:false,state:'sit'};catCd=25+(Math.random()*11|0);sfx.meow()}const z=zoneFor(score);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(winCard(ZONES[z].id)){runCards++;txt('📮 New postcard!',LW/2,140,'#fff',24,1.6)}if(!hasToy){if(ZONES[z].leg==='home')startThief(true);else if(ZONES[z].rg!==ZONES[prevZone].rg)startThief(false)}}}}
+ for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat){cat={t:0,done:false,state:'sit'};catCd=25+(gRand()*11|0);sfx.meow()}const z=zoneFor(score+zOff);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(winCard(ZONES[z].id)){runCards++;txt('📮 New postcard!',LW/2,140,'#fff',24,1.6)}if(!hasToy&&!daily){if(ZONES[z].leg==='home')startThief(true);else if(ZONES[z].rg!==ZONES[prevZone].rg)startThief(false)}}}}
  jars=jars.filter(j=>j.x>-120);
  for(const p of pks){if(p.rise&&p.tx!=null){p.x+=(p.tx-p.x)*Math.min(1,dt*4);p.y+=(p.ty-p.y)*Math.min(1,dt*4);if(Math.abs(p.tx-p.x)<3){p.rise=false;p.tx=null}continue}p.x-=speed*dt;if(p.rise){p.y+=(p.ty-p.y)*Math.min(1,dt*6);if(Math.abs(p.ty-p.y)<1)p.rise=false}}
  
@@ -365,7 +372,7 @@ function update(dt){
  if(hurtT<=0&&power<=0)for(const j of jars){if(hitJar(j,cx,cy,r)){if(hurt())return;break}}
  if(hurtT<=0&&power<=0)for(const g of gulls){if(Math.hypot(g.x-cx,g.y+Math.sin(t*3+g.ph)*6-cy)<19){txt('SQUAWK!',g.x,g.y-24,'#fff',26);if(hurt())return;break}}
  if(P.y+20>=GROUND){P.y=GROUND-20;if(hurtT<=0&&power<=0&&hurt())return;P.vy=-430}
- pks=pks.filter(p=>{if(!(p.rise&&p.heart)&&Math.hypot(p.x-cx,p.y-cy)<30){if(p.heart){if(hp<MODES[mode].hearts){hp++;txt('+1 life',p.x,p.y-20,'#ff8fb8',24)}else{pickles+=3;txt('+3',p.x,p.y-20,'#ffd23f',24)}sfx.pick();return false}if(p.treat){runTreats++;power=5;wheeze=0;txt('Treat power!',p.x,p.y-20,'#ffd23f',26);sfx.zone()}else{pickles++;wheeze=Math.max(0,wheeze-30);txt('+1',p.x,p.y-20,'#c8f59a',22)}sfx.pick();for(let i=0;i<7;i++)parts.push({x:p.x,y:p.y,vx:rnd(-100,100),vy:rnd(-130,40),g:350,life:.45,max:.45,r:rnd(2,4),c:'150,225,100'});return false}return p.x>-40});
+ pks=pks.filter(p=>{if(!(p.rise&&p.heart)&&Math.hypot(p.x-cx,p.y-cy)<30){if(p.heart){if(hp<MODES[runMode()].hearts){hp++;txt('+1 life',p.x,p.y-20,'#ff8fb8',24)}else{pickles+=3;txt('+3',p.x,p.y-20,'#ffd23f',24)}sfx.pick();return false}if(p.treat){runTreats++;power=5;wheeze=0;txt('Treat power!',p.x,p.y-20,'#ffd23f',26);sfx.zone()}else{pickles++;wheeze=Math.max(0,wheeze-30);txt('+1',p.x,p.y-20,'#c8f59a',22)}sfx.pick();for(let i=0;i<7;i++)parts.push({x:p.x,y:p.y,vx:rnd(-100,100),vy:rnd(-130,40),g:350,life:.45,max:.45,r:rnd(2,4),c:'150,225,100'});return false}return p.x>-40});
  if(wheeze>70&&Math.random()<dt*10)parts.push({x:P.x+10,y:P.y-26,vx:rnd(-60,20),vy:-rnd(60,120),g:500,life:.6,max:.6,r:3,c:'120,195,255'});
 }
 function step(dt){
@@ -628,7 +635,7 @@ function drawCarrot(k,x,y,s){k.save();k.translate(x,y);k.rotate(.6);k.scale(s,s)
  k.fillStyle='#ff8a2a';k.beginPath();k.moveTo(-6,-12);k.quadraticCurveTo(-7,0,0,16);k.quadraticCurveTo(7,0,6,-12);k.closePath();k.fill();
  k.strokeStyle='#d8661a';k.lineWidth=1.3;k.beginPath();k.moveTo(-4,-5);k.lineTo(-1,-5);k.moveTo(1,1);k.lineTo(4,1);k.moveTo(-3,6);k.lineTo(0,6);k.stroke();k.restore()}
 function drawHeartPk(p){const y=p.y+(p.rise?0:Math.sin(t*4+p.x*.05)*4);circ(p.x,y,21,'rgba(255,220,170,.5)');drawCarrot(ctx,p.x,y,1.05)}
-function drawHearts(){const mx=MODES[mode].hearts;for(let i=0;i<mx;i++)pawPath(ctx,22+i*24,30,.95,i<hp?'#ff5fa2':'rgba(34,56,26,.35)')}
+function drawHearts(){const mx=MODES[runMode()].hearts;for(let i=0;i<mx;i++)pawPath(ctx,22+i*24,30,.95,i<hp?'#ff5fa2':'rgba(34,56,26,.35)')}
 
 /* ---------- the city along the coast (no names): huts on the lawns, the old pier skeleton and the tall tower, regency terraces, the onion-domed palace, the pier at night ---------- */
 const HUT2=['#ff8fa3','#8fd3c7','#ffd36b','#9fb8ff','#ffffff','#ffb37a','#c7a6ff','#7fd18b'];
@@ -1237,7 +1244,7 @@ function draw(){
  if(state!=='menu'){if(state==='play'&&hurtT>0&&Math.floor(t*14)%2)ctx.globalAlpha=.35;drawPickle(P.x,P.y,P.rot,P.flapT,state==='play'&&wheeze>55,state==='dead');if(hasToy){const c=Math.cos(P.rot),sn=Math.sin(P.rot);drawToy(P.x+c*30-sn*13,P.y+sn*30+c*13,.75,P.rot+.15)}ctx.globalAlpha=1}
  if(state==='dead'&&P.y>=GROUND-22&&deadT>.5){for(let k=0;k<3;k++){const a=t*4.5+k*2.094,sx=P.x+Math.cos(a)*28,sy=P.y-18+Math.sin(a)*7;ctx.save();ctx.translate(sx,sy);ctx.rotate(t*7+k*2.1);ctx.fillStyle='#ffe27a';ctx.beginPath();for(let j=0;j<8;j++){const rv=j%2?2.5:7.5,aa=j*Math.PI/4;j===0?ctx.moveTo(Math.cos(aa)*rv,Math.sin(aa)*rv):ctx.lineTo(Math.cos(aa)*rv,Math.sin(aa)*rv)}ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(180,100,0,.4)';ctx.lineWidth=.5;ctx.stroke();ctx.restore()}}
  for(const m of texts){ctx.globalAlpha=Math.min(1,m.life*2.5);outlined(m.s,m.x,m.y,m.sz,m.c,6)}ctx.globalAlpha=1;
- if(state==='play'||state==='dead'||state==='resume'){outlined(String(score),LW/2,84,60,'#fff',9);if(MODES[mode].hearts>1)drawHearts()}
+ if(state==='play'||state==='dead'||state==='resume'){outlined(String(score),LW/2,84,60,'#fff',9);if(MODES[runMode()].hearts>1)drawHearts()}
  if(state==='ready'||state==='resume'){outlined('Tap to snort!',LW/2,P.y+92,30,'#fff',7);const hy=P.y+130+Math.sin(t*8)*6;circ(LW/2,hy,14,'rgba(255,255,255,.9)');circ(LW/2,hy,22,'rgba(255,255,255,.3)')}
  if(flash>0){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=`rgba(255,255,255,${flash*.8})`;ctx.fillRect(0,0,W,H)}
 }
