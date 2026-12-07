@@ -194,6 +194,8 @@ let state='menu',t=0,last=0,muted=false,ac=null;
 let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,cat=null,catCd=6,catN=0,hp=3,hurtT=0,power=0;
 let daily=false,runDay='',zOff=0;
 let cardZ=-1,runCards=[];
+/* the weather cat pops up three points before a pickle storm */
+let wcat=null;
 let best=0,lastRunMs=0,famCardOn=false,catSmug=false,continued=false,dblUsed=false,runUn=[];
 /* the story: a seagull pinched the squeaky pickle; it crosses the sky with it until Pickle gets home and catches it */
 let thief=null,toy=null,hasToy=false,endingDue=false;const zAt=[];
@@ -263,7 +265,7 @@ function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15
 function hashDay(d){let h=2166136261;for(let i=0;i<d.length;i++){h^=d.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 const dayKey=()=>new Date().toISOString().slice(0,10),dailyRegion=d=>Math.floor(Date.parse(d+'T00:00:00Z')/864e5)%7,runMode=()=>daily?'std':mode;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mod=(a,b)=>((a%b)+b)%b;
-function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];gRand=Math.random;cRand=daily?mulberry32(hashDay(runDay)^0x5bd1e995):Math.random;jn=0;zOff=daily?ZSTART[ZONES.findIndex(z=>z.rg===dailyRegion(runDay))]:0;zone=prevZone=daily?zoneFor(zOff):0;zBlend=1;cardZ=-1;runCards=[];cat=null;catCd=10+(cRand()*8|0);catN=0;rain=cRand()<RAIN_P?{at:15+(cRand()*46|0),t:-1,left:RAIN_N,rnd:daily?mulberry32(hashDay(runDay)^0x2545f491):Math.random}:null;hp=MODES[runMode()].hearts;hurtT=0;power=0;runTreats=0;thief=null;toy=null;hasToy=false;score=0;pickles=0;wheeze=0;speed=165;continued=false;dblUsed=false;$('ovDblMsg').classList.add('hide');scrollX=0;zAt.length=0;zAt[zone]=0;shake=0;flash=0;deadT=0}
+function reset(){wcat=null;P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];gRand=Math.random;cRand=daily?mulberry32(hashDay(runDay)^0x5bd1e995):Math.random;jn=0;zOff=daily?ZSTART[ZONES.findIndex(z=>z.rg===dailyRegion(runDay))]:0;zone=prevZone=daily?zoneFor(zOff):0;zBlend=1;cardZ=-1;runCards=[];cat=null;catCd=10+(cRand()*8|0);catN=0;rain=cRand()<RAIN_P?{at:15+(cRand()*46|0),t:-1,left:RAIN_N,rnd:daily?mulberry32(hashDay(runDay)^0x2545f491):Math.random}:null;hp=MODES[runMode()].hearts;hurtT=0;power=0;runTreats=0;thief=null;toy=null;hasToy=false;score=0;pickles=0;wheeze=0;speed=165;continued=false;dblUsed=false;$('ovDblMsg').classList.add('hide');scrollX=0;zAt.length=0;zAt[zone]=0;shake=0;flash=0;deadT=0}
 reset();
 
 /* ---------- sound ---------- */
@@ -346,12 +348,12 @@ function hurt(){hp--;if(hp<=0){die();return true}hurtT=1.6;shake=.25;sfx.bonk();
 let pausedFrom='play';
 function pauseRun(){if(!['play','ready','resume'].includes(state))return;pausedFrom=state;state='pause';$('pause').classList.remove('hide');updExit()}
 function resumeRun(){if(state!=='pause')return;$('pause').classList.add('hide');if(pausedFrom==='play'){P.ry=P.y;state='resume'}else state=pausedFrom;updExit()}
-function quitRun(){if(state!=='pause')return;$('pause').classList.add('hide');cat=null;power=0;
+function quitRun(){if(state!=='pause')return;$('pause').classList.add('hide');cat=null;wcat=null;power=0;
  try{localStorage.setItem('pickleGames',String((+localStorage.getItem('pickleGames')||0)+1))}catch(e){}
  bankRun(pickles);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();newLooks=newLooks.concat(goalUnlocks());
  pickles=0;daily=false;reset();state='menu';$('menu').classList.remove('hide');updBank();updDailyBtn();updExit();syncBanner()}
 function updExit(){$('exitBtn').classList.toggle('hide',!['play','ready','resume'].includes(state))}
-function die(){if(state!=='play')return;cat=null;power=0;lastRunMs=performance.now()-runStart;state='dead';updExit();shake=.35;flash=1;deadT=0;sfx.bonk();haptic([55,30,55]);P.vy=-340;P.rotV=18;
+function die(){if(state!=='play')return;cat=null;wcat=null;power=0;lastRunMs=performance.now()-runStart;state='dead';updExit();shake=.35;flash=1;deadT=0;sfx.bonk();haptic([55,30,55]);P.vy=-340;P.rotV=18;
  setTimeout(()=>{if(state!=='dead')return;if(ads&&rewardReady&&!continued&&!daily&&score>=3)showCont();else endRun()},800)}
 /* a Daily Dash counts for pickles and games played, not for the best score, medals or the lifetime top */
 function endRun(){const nb=!daily&&score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),String(best))}catch(e){}try{const gc=(parseInt(localStorage.getItem('pickleGc')||0)+1);localStorage.setItem('pickleGc',gc);if(gc===3||gc===10||gc===25)requestReview()}catch(e){}}
@@ -389,6 +391,11 @@ function play(){famCardOn=false;catSmug=false;$('cont').classList.add('hide');A(
 function hitRect(cx,cy,r,x1,y1,x2,y2){const nx=clamp(cx,x1,x2),ny=clamp(cy,y1,y2);return(cx-nx)**2+(cy-ny)**2<r*r}
 
 /* a rain pickle's x: a random spot in the open air between the giant pickles on screen (they scroll together, so it never falls inside one) */
+/* a rain pickle comes in from the right edge, in open air, falling slowly so it reaches her at a height she can fly to */
+function rainDrop(){let x=LW+10;const js=[...jars].sort((u,v)=>u.x-v.x);for(const j of js)if(x>j.x-20&&x<j.x+JW+20)x=j.x+JW+20;
+ let a=null,b=null;for(const j of js){if(j.x+JW<x)a=j;else if(!b&&j.x>x)b=j}
+ const mid=a&&b?a.gy+(b.gy-a.gy)*(x-a.x-JW)/Math.max(1,b.x-a.x-JW):a?a.gy:b?b.gy:GH*.45,ty=clamp(mid+(rain.rnd()-.5)*140,130,430),d=Math.max(1,x-P.x),vf=Math.min(60+rain.rnd()*20,(ty-40)*speed/d);
+ return{x,y:ty-vf*d/speed,fall:true,vf}}
 function rainX(){const lo=P.x+40,hi=LW-10,M=20,open=[];let a=lo;for(const j of[...jars].sort((u,v)=>u.x-v.x)){const b=Math.min(hi,j.x-M);if(b>a)open.push([a,b]);a=Math.max(a,j.x+JW+M)}if(hi>a)open.push([a,hi]);
  const tot=open.reduce((n,[u,v])=>n+v-u,0);let r=rain.rnd()*tot;for(const [u,v] of open){if(r<=v-u)return u+r;r-=v-u}return lo}
 function update(dt){
@@ -399,10 +406,12 @@ function update(dt){
  P.rot+=(clamp(P.vy/850,-.45,1.2)-P.rot)*Math.min(1,dt*12);
  scrollX+=speed*dt;if(gulls.length)tipOnce('bird','Dodge the birds!');
  if(jars[jars.length-1].x<LW+40-D.spacing)jars.push(newJar(jars[jars.length-1].x+D.spacing));
- for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat){catN++;cat={t:0,done:false,state:'sit',kind:catN%2?'treat':'carrot'};catCd=12+(cRand()*6|0);sfx.meow()}const z=zoneFor(score+zOff);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(!hasToy&&!daily){if(ZONES[z].leg==='home')startThief(true);else if(ZONES[z].rg!==ZONES[prevZone].rg)startThief(false)}}}}
+ for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat&&!wcat){catN++;cat={t:0,done:false,state:'sit',kind:catN%2?'treat':'carrot'};catCd=12+(cRand()*6|0);sfx.meow()}const z=zoneFor(score+zOff);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(!hasToy&&!daily){if(ZONES[z].leg==='home')startThief(true);else if(ZONES[z].rg!==ZONES[prevZone].rg)startThief(false)}}}}
  jars=jars.filter(j=>j.x>-120);if(zone!==cardZ){cardZ=zone;winCard(ZONES[zone].id)}
- if(rain&&rain.t<0&&score>=rain.at){rain.t=0;txt("It's raining pickles! 🥒",LW/2,210,'#c8f59a',34,2.4);tipOnce('rain','Pickle rain! Every one is worth 1 🥒');sfx.zone()}
- if(rain&&rain.t>=0){rain.t+=dt;while(rain.left>0&&rain.t>=(RAIN_N-rain.left)*RAIN_S/RAIN_N){rain.left--;pks.push({x:rainX(),y:-20,fall:true,vf:150+rain.rnd()*60})}}
+ if(rain&&rain.t<0&&!rain.warned&&score>=rain.at-3&&!cat){rain.warned=true;wcat={t:0,say:'Pickle storm ahead!'};sfx.meow()}
+ if(wcat){wcat.t+=dt;if(wcat.t>2.6)wcat=null}
+ if(rain&&rain.t<0&&rain.warned&&!wcat&&score>=rain.at){rain.t=0;txt("It's raining pickles! 🥒",LW/2,210,'#c8f59a',34,2.4);tipOnce('rain','Pickle rain! Every one is worth 1 🥒');sfx.zone()}
+ if(rain&&rain.t>=0){rain.t+=dt;while(rain.left>0&&rain.t>=(RAIN_N-rain.left)*RAIN_S/RAIN_N){rain.left--;pks.push(rainDrop())}}
  for(const p of pks){if(p.rise&&p.tx!=null){p.x+=(p.tx-p.x)*Math.min(1,dt*4);p.y+=(p.ty-p.y)*Math.min(1,dt*4);if(Math.abs(p.tx-p.x)<3){p.rise=false;p.tx=null}continue}p.x-=speed*dt;if(p.fall)p.y+=p.vf*dt;if(p.rise){p.y+=(p.ty-p.y)*Math.min(1,dt*6);if(Math.abs(p.ty-p.y)<1)p.rise=false}}
  
  
@@ -593,6 +602,14 @@ function drawCat(x,y,s,pose){
  if(pose==='lick')ell(-10,-36,2.4,3,'#ff8fa3');
  ctx.restore();
 }
+/* the cat as a weather presenter: hat, tie and a pointer, with the warning */
+function drawWeatherCat(){const a=wcat.t,off=a<.35?(1-a/.35)**2*150:a>2.2?((a-2.2)/.4)**2*150:0,x=LW-60,y=GH+8+off,s=1.7;
+ drawCat(x,y,s,'bat');ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.lineCap='round';
+ ctx.fillStyle='#2b4a8a';ctx.beginPath();ctx.moveTo(-5,-31);ctx.lineTo(-9,-22);ctx.lineTo(-5,-14);ctx.lineTo(-1,-22);ctx.fill();ctx.fillStyle='#3d63b3';rr(-8,-33,6,4,1.5);ctx.fill();
+ ctx.fillStyle='#2a2a33';ell(-6,-59,15,3.2,'#2a2a33');rr(-14,-72,16,13,3);ctx.fill();ctx.fillStyle='#c8463c';ctx.fillRect(-14,-63,16,3);
+ ctx.save();ctx.translate(-8,-24);ctx.rotate(-1.3);ctx.strokeStyle='#6b4316';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(0,-14);ctx.lineTo(0,-44);ctx.stroke();circ(0,-45,2.4,'#e8463c');ctx.restore();
+ ctx.restore();
+ if(a>.35&&a<2.1){ctx.globalAlpha=Math.min(1,(2.1-a)*3);outlinedFit(wcat.say,LW/2,GH-170+off,30,'#c8f59a',7);ctx.globalAlpha=1}}
 function drawCatCard(){const c=$('catC'),k=c.getContext('2d'),old=ctx;ctx=k;k.setTransform(2,0,0,2,0,0);k.clearRect(0,0,160,130);drawCat(80,118,1.5,'lick');ctx=old}
 
 function drawFamilyCard(){const c=$('famC'),k=c.getContext('2d'),old=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,320,260);k.setTransform(2.2,0,0,2.2,0,0);const bob=Math.sin(t*6)*2.5;drawPickle(73,64+bob,Math.sin(t*4)*.1,t%0.55,false,false);k.setTransform(1,0,0,1,0,0);const hy=50-Math.abs(Math.sin(t*3))*8;k.save();k.translate(220,hy);k.fillStyle='#ff5fa2';k.beginPath();k.moveTo(0,12);k.bezierCurveTo(-24,-6,-12,-24,0,-10);k.bezierCurveTo(12,-24,24,-6,0,12);k.fill();k.restore();ctx=old}
@@ -1357,6 +1374,7 @@ function draw(){
  ctx.setTransform(dpr*K,0,0,dpr*K,0,0);
  if(shake>0)ctx.translate(rnd(-6,6),rnd(-6,6));
  layer(bgZ);drawRain();drawThief();jars.forEach(drawJar);pks.forEach(drawPk);gulls.forEach(drawGull);layer(groundZ);if(cat){const a=cat.t,off=a<.35?(1-a/.35)**2*150:a>2.2?((a-2.2)/.4)**2*150:0;drawCat(LW-60,GH+8+off,1.7,cat.state);if(a>.35&&a<1.8){ctx.globalAlpha=Math.min(1,(1.8-a)*3);outlined('Meow!',LW-80,GH-150+off,34,'#ffb35c',7);ctx.globalAlpha=1}}
+ if(wcat)drawWeatherCat();
  if(state!=='menu')ell(P.x+2,GROUND+4,26*clamp(1-(GROUND-P.y)/500,.3,1),5,'rgba(60,40,20,.22)');
  for(const p of parts){ctx.fillStyle=`rgba(${p.c},${Math.max(0,p.life/p.max)})`;if(p.sh){partShape(p);continue}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
  if(state==='play'&&power>0){drawShield();if(Math.random()<.5)parts.push({x:P.x-10+rnd(-10,10),y:P.y+rnd(-14,14),vx:-speed*.5,vy:rnd(-30,30),g:0,life:.5,max:.5,r:rnd(1.5,3.5),c:'255,214,90'})}
