@@ -19,6 +19,7 @@ const redis = {
   zremrangebyrank: async (key, start, stop) => (await rc()).zRemRangeByRank(key, start, stop),
   zrevrank: async (key, member) => (await rc()).zRevRank(key, member),
   set: async (key, value, opts = {}) => (await rc()).set(key, String(value), { NX: opts.nx || false, EX: opts.ex }),
+  expire: async (key, seconds) => (await rc()).expire(key, seconds),
 };
 
 export default makeHandler(redis);
