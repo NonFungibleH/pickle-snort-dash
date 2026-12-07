@@ -413,51 +413,28 @@ function hills(c,par,base,a1,a2){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(0,GR
 /* Pickle's journey: the home town and the city along the coast, then a road trip round the country (never named,
    players spot the landmarks), then home along the coast and round again. a: ambience [filter Hz, volume, waves], br: music brightness */
 const ZONES=[ /* the route in order; rg = region (0 home coast, 1-5 the trip, 6 home again); keep ids fixed, saves use them */
- {id:'beach',rg:0,bg:bgBeach,gr:grBeach,len:5,a:[900,.5,1],br:5200,gull:1},
- {id:'harbour',rg:0,bg:bgHarbour,gr:grHarbour,len:5,a:[520,.3,1],br:3800,gull:1,clink:1},
- {id:'air',rg:0,bg:bgAir,gr:grAir,len:5,a:[1400,.16,0],br:3000,pigeon:1},
- {id:'huts',rg:0,bg:bgHuts,gr:grTown,len:5,a:[500,.22,0],br:5000,gull:1},
- {id:'oldpier',rg:0,bg:bgOldPier,gr:grBeach,len:5,a:[850,.45,1],br:4700,gull:1},
- {id:'palace',rg:0,bg:bgPalace,gr:grFort,len:5,a:[1500,.14,0],br:3800,song:1,pigeon:1},
- {id:'nightpier',rg:0,bg:bgNightPier,gr:grNight,len:5,a:[600,.35,1],br:2000,gull:1,clink:1},
- {id:'stones',rg:1,bg:bgStones,leg:'trip',gr:grGrass,len:6,a:[1700,.22,0],br:3600,song:1,pigeon:1},
- {id:'crescent',rg:1,bg:bgCrescent,gr:grGrass,len:6,a:[1700,.22,0],br:3600,song:1,pigeon:1},
- {id:'arch',rg:1,bg:bgArch,gr:grSand,len:6,a:[900,.45,1],br:5000,gull:1},
- {id:'village',rg:1,bg:bgVillage,gr:grQuay,len:6,a:[850,.4,1],br:4600,gull:1,clink:1},
- {id:'isle',rg:1,bg:bgIsle,gr:grSand,len:6,a:[900,.45,1],br:5000,gull:1},
- {id:'dragon',rg:2,bg:bgDragonCastle,gr:grGrass,len:6,a:[1200,.2,0],br:4600,song:1,pigeon:1},
- {id:'mountain',rg:2,bg:bgMountain,gr:grGrass,len:6,a:[1600,.2,0],br:4400,song:1,pigeon:1},
- {id:'lakes',rg:2,bg:bgLakes,gr:grGrass,len:6,a:[1500,.18,0],br:4200,song:1,pigeon:1},
- {id:'tower',rg:2,bg:bgRedTower,gr:grSand,len:6,a:[850,.4,1],br:3000,gull:1},
- {id:'waterfront',rg:2,bg:bgWaterfront,gr:grQuay,len:6,a:[600,.3,1],br:4200,gull:1,clink:1},
- {id:'rockcastle',rg:3,bg:bgRockCastle,gr:grCobble,len:6,a:[700,.2,0],br:4000,pigeon:1},
- {id:'horses',rg:3,bg:bgHorses,gr:grGrass,len:6,a:[1300,.18,0],br:4200,song:1,pigeon:1},
- {id:'bridge',rg:3,bg:bgBridge,gr:grQuay,len:6,a:[900,.42,1],br:4600,gull:1},
- {id:'loch',rg:3,bg:bgLoch,gr:grHeather,len:6,a:[1100,.24,0],br:3400,song:1,pigeon:1},
- {id:'viaduct',rg:3,bg:bgViaduct,gr:grHeather,len:6,a:[1100,.25,0],br:4600,song:1,pigeon:1},
- {id:'columns',rg:4,bg:bgColumns,gr:grColumns,len:6,a:[900,.5,1],br:4000,gull:1},
- {id:'cranes',rg:4,bg:bgCranes,gr:grQuay,len:6,a:[600,.3,1],br:3800,gull:1,clink:1},
- {id:'wall',rg:4,bg:bgWall,gr:grGrass,len:6,a:[1700,.2,0],br:4400,song:1,pigeon:1},
- {id:'angel',rg:4,bg:bgAngel,gr:grGrass,len:6,a:[1600,.18,0],br:4400,song:1,pigeon:1},
- {id:'abbey',rg:4,bg:bgAbbey,gr:grQuay,len:6,a:[850,.42,1],br:3600,gull:1},
- {id:'spires',rg:5,bg:bgSpires,gr:grPave,len:6,a:[1500,.2,0],br:4400,song:1,pigeon:1},
- {id:'skyline',rg:5,bg:bgSkyline,gr:grPave,len:6,a:[450,.22,0],br:4000,pigeon:1},
- {id:'bascule',rg:5,bg:bgBascule,gr:grQuay,len:6,a:[600,.3,1],br:4200,gull:1,clink:1},
- {id:'clocktower',rg:5,bg:bgClockTower,gr:grPave,len:6,a:[450,.2,0],br:4400,pigeon:1},
- {id:'cliffs',rg:5,bg:bgCliffs,gr:grBeach,len:6,a:[900,.5,1],br:5000,gull:1},
- {id:'wide',rg:6,bg:bgWide,leg:'home',gr:grWide,len:5,a:[650,.38,1],br:4800,gull:1},
- {id:'fort',rg:6,bg:bgFort,gr:grFort,len:5,a:[900,.45,1],br:4600,gull:1},
- {id:'town',rg:6,bg:bgTown,gr:grTown,len:5,a:[350,.14,0],br:3400,song:1,pigeon:1},
- {id:'regency',rg:6,bg:bgRegency,gr:grRail,len:5,a:[500,.24,0],br:4400,gull:1},
- {id:'downs',rg:6,bg:bgDowns,gr:grDowns,len:5,a:[1700,.22,0],br:2200,song:1,pigeon:1}];
+ {id:'beach',rg:0,bg:bgBeach,gr:grBeach,len:15,a:[900,.5,1],br:5200,gull:1},
+ {id:'harbour',rg:0,bg:bgHarbour,gr:grHarbour,len:15,a:[520,.3,1],br:3800,gull:1,clink:1},
+ {id:'stones',rg:1,bg:bgStones,leg:'trip',gr:grGrass,len:15,a:[1700,.22,0],br:3600,song:1,pigeon:1},
+ {id:'arch',rg:1,bg:bgArch,gr:grSand,len:15,a:[900,.45,1],br:5000,gull:1},
+ {id:'dragon',rg:2,bg:bgDragonCastle,gr:grGrass,len:15,a:[1200,.2,0],br:4600,song:1,pigeon:1},
+ {id:'mountain',rg:2,bg:bgMountain,gr:grGrass,len:15,a:[1600,.2,0],br:4400,song:1,pigeon:1},
+ {id:'rockcastle',rg:3,bg:bgRockCastle,gr:grCobble,len:15,a:[700,.2,0],br:4000,pigeon:1},
+ {id:'bridge',rg:3,bg:bgBridge,gr:grQuay,len:15,a:[900,.42,1],br:4600,gull:1},
+ {id:'columns',rg:4,bg:bgColumns,gr:grColumns,len:15,a:[900,.5,1],br:4000,gull:1},
+ {id:'angel',rg:4,bg:bgAngel,gr:grGrass,len:15,a:[1600,.18,0],br:4400,song:1,pigeon:1},
+ {id:'spires',rg:5,bg:bgSpires,gr:grPave,len:15,a:[1500,.2,0],br:4400,song:1,pigeon:1},
+ {id:'clocktower',rg:5,bg:bgClockTower,gr:grPave,len:15,a:[450,.2,0],br:4400,pigeon:1},
+ {id:'wide',rg:6,bg:bgWide,leg:'home',gr:grWide,len:15,a:[650,.38,1],br:4800,gull:1},
+ {id:'downs',rg:6,bg:bgDowns,gr:grDowns,len:15,a:[1700,.22,0],br:2200,song:1,pigeon:1}];
 const ZSTART=[];let ZLOOP=0;for(const Z of ZONES){ZSTART.push(ZLOOP);ZLOOP+=Z.len}
 const zoneIndex=id=>ZONES.findIndex(z=>z.id===id);
 const reachAt=at=>at==='loop'?ZLOOP:ZSTART[ZONES.findIndex(Z=>Z.leg===at)];
 const zoneFor=s=>{const m=s%ZLOOP;let i=ZONES.length-1;while(ZSTART[i]>m)i--;return i};
 function bgZ(z){ZONES[z].bg(z)}
 function groundZ(z){ZONES[z].gr()}
-/* a landmark enters on the right as its area starts and drifts left, so it's always seen */
-function lm(z,par,f=.78){return LW*f-(scrollX-(zAt[z]||0))*par}
+/* a landmark enters on the right as its area starts and drifts left, so it's always seen; places last 15 jars, so the drift stops after 1080px and it rests in view */
+function lm(z,par,f=.78){return LW*f-Math.min(scrollX-(zAt[z]||0),1080)*par}
 
 /* Beach: sea, offshore turbines, white lighthouse on the harbour arm, shingle */
 function bgBeach(){
