@@ -172,6 +172,20 @@ About 18 new items, priced among the existing ones. All drawn in code on the exi
 - The cat stays where she is now, at the bottom-right, never in the flight path. A carrot, like a treat, only goes into open air, never into a jar.
 - The cat's "Meow!" stays. The first carrot shows "Carrot! Worth 5 🥒" (section 4).
 
+### 12. Free looks and a starting wallet (added by the owner mid-build)
+- **More free looks.** These are owned and wearable from the start, for every player, shown as "Free":
+  - Party hat
+  - Baseball cap
+  - Round specs
+  - Nerdy glasses
+  - Striped jumper
+  - Blue collar
+  - Green collar
+  - Daisy chain
+  - Bubbles trail
+  - The pink collar, as now.
+- **Pickles to start with.** Every save gets **100 🥒 once**, existing players included. The title shows **"🎁 100 🥒 to start you off! Spend them in the Wardrobe"** until the player first opens the wardrobe. *(Builder's call: the amount and the message.)*
+
 ## Left to the builder
 
 - Exact pixel layout of the countdown bar, badge and bubble.

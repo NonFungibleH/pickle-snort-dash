@@ -335,6 +335,31 @@
   - Export `icon-only.png`, then `icon-foreground.png` (the pug only, transparent, inside the centre 66% safe zone). Make the 180/192/512 PNGs with `sips -z`.
 - [ ] **Step 5: Look at all the pictures** (Read each PNG), run `fb/t10.js` (2 PASS), the suite and `route/names.sh`, then commit: `"Sitting pug: new share picture and app icon"`
 
+### Task 12: Free looks and a starting gift (run after Task 10, before Task 11)
+
+**Files:**
+- Modify: `index.html`:
+  - `SHOP` prices: `party`, `cap`, `round`, `nerdy`, `jumper`, `blue`, `green`, `daisy` and `bubbles` get `p:0`;
+  - `loadWard` adds every `p:0` id to `owned`;
+  - the wardrobe tile price text shows `'Free'` for an unworn `p:0` item;
+  - the gift on load, and `#giftMsg` on the title.
+- Modify: `CLAUDE.md`, the wardrobe bullet.
+- Test: `$S/fb/t12.js`. Expected changes in old tests: `fb/t4` (orders, badge), `ward/t1`–`t3` and `dbl/t1`, wherever they assume those items cost pickles or a bank of 0 on a fresh save. Update those expectations.
+
+**Interfaces:**
+- Produces: `FREE_IDS`, derived from `SHOP` (every item with `p===0`). `GIFT=100`. The localStorage flag `pickleGift='1'`.
+
+- [ ] **Step 1: Write `fb/t12.js`** with these tests:
+  - `'free owned'`: after clearing storage and calling `loadWard()`, every one of the 10 ids (including `pink`) is owned. With an old `pickleOwned=["bobble"]`, the result is still `bobble` plus all 10.
+  - `'free label'`: in the hat tab, the party tile's price text is `'Free'` when not worn and `'On'` when worn
+  - `'gift once'`: on a fresh save, after the startup code (`loadWard();giveGift()`), `W8.bank===100` and the flag is set. Running `giveGift()` again leaves it at `100`. An old save with bank 50 and no flag gives `150` once.
+  - `'gift message'`: after the gift, `#giftMsg` is visible on the title with text `'🎁 100 🥒 to start you off! Spend them in the Wardrobe'`. It is hidden after `openWard()`, and it stays hidden after the title is shown again.
+  - `'free not counted as buyable'`: `canBuyNew()` ignores items that are already owned, including the free ones.
+- [ ] **Step 2: Run it.** Expected: FAIL.
+- [ ] **Step 3: Implement.** `giveGift()` runs once at startup after `loadWard()`. The message stays until the first time the wardrobe is opened, so store `pickleGiftSeen='1'` when it's dismissed.
+- [ ] **Step 4: Run** `fb/t12.js` (5 PASS), then the suite with the expected test updates.
+- [ ] **Step 5: Commit:** `"More free looks and 100 pickles to start with"`
+
 ### Task 11: Wrap-up
 
 - [ ] **Step 1:** Run the full suite, `node $S/daily/server.mjs` (8/8), `route/names.sh` and `npm run build`. Expected: all green.
