@@ -27,7 +27,7 @@ Get the game live on a public Vercel URL with a working leaderboard, then give t
 index.html          the whole game (canvas, sprites drawn in code, Web Audio sounds)
 api/scores.js       Vercel function: GET top 10, POST {initials, score, duration}
 lib/leaderboard.js  validation, rude-initials block, 5s per-IP rate limit, keeps top 100
-manifest.webmanifest + app-icons/  make the web build installable (Add to Home Screen / Install app) for web testers; icons are PNGs from assets/icon-only.png (icons/ is git-ignored)
+manifest.webmanifest + app-icons/  make the web build installable (Add to Home Screen / Install app) for web testers; icons are PNGs from assets/icon-only.png (icons/ is git-ignored). The link preview picture is `share-pug.png` (1200×630) and the app icon is the front-facing sitting pug `drawPickleSit(x,y,s)`, which both come from that function
 package.json        dependency: @upstash/redis (ESM, "type": "module")
 ```
 
