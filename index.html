@@ -123,7 +123,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .tog[aria-checked=true]{background:#5ec860}
 .tog::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .18s}
 .tog[aria-checked=true]::after{left:calc(100% - 27px)}
-.srow{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(60,100,40,.12)}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(60,100,40,.12)}
 .srow:last-of-type{border-bottom:0}
 .srow.hide{display:none}.mrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 #ward{padding-top:72px}.ccard{width:100%;max-width:360px;padding:14px 14px 10px;cursor:pointer}#comicC{position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:14px}#comicT{font:400 24px/1.15 'Lilita One',sans-serif;color:#22381a;margin:12px 0 0;min-height:56px}.chint{margin:10px 0 0}#ward .card{max-height:calc(100dvh - 96px - var(--ad-h))}.wcard{display:flex;flex-direction:column;width:100%;max-width:380px;padding:16px 14px 14px;overflow:hidden!important}.wcard .wh{font-size:30px;margin:0}
@@ -137,12 +137,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #wardDone{flex:none;align-self:center;padding:10px 48px;min-height:50px}
 @media (max-height:700px){#wardPug{width:105px;height:70px}.wcard .wh{font-size:26px}}#best1:not(:empty)+#menuBank:not(:empty)::before{content:'  ·  ';white-space:pre}
 @media (max-height:860px){#menuPug{width:96px!important;height:96px!important}.ov.title{padding-top:62px}.logo .l1{font-size:clamp(40px,11vw,52px)}.strap{margin-top:8px;font-size:15px}.modes{margin-bottom:8px}.go.big{padding:12px 52px;min-height:56px}.lbw.mini h3{margin:6px 0 2px}.lbw.mini .lb li:nth-child(n+4){display:none}}
-@media (max-height:700px){#menuPug{width:52px!important;height:52px!important}.logo .l1{font-size:38px}.lbw.mini .lb li{padding:4px 10px}}
+@media (max-height:700px){#menuPug{width:52px!important;height:52px!important}.logo .l1{font-size:38px}.lbw.mini .lb li{padding:4px 10px;height:30px;box-sizing:border-box}.lbw.mini .lb{height:90px}}
 .srow label{font-weight:800;font-size:16px;color:#3c5e28}
 .go.danger{background:transparent;color:#b02020;border:2px solid rgba(180,30,30,.4);box-shadow:none;font-size:15px;padding:9px 18px;min-height:44px}
 .go.danger:active{transform:translateY(2px);background:rgba(220,30,30,.07);box-shadow:none}
 </style>
-<main class="stage" id="stage"><canvas id="cv" aria-label="Pickle's Dash — tap to make Pickle the pug snort and fly between pickle jars"></canvas>
+<main class="stage" id="stage"><canvas id="cv" aria-label="Pickle's Dash — tap to make Pickle the pug snort and fly between giant pickles"></canvas>
 <div class="snd"><button id="muM" aria-pressed="true" aria-label="Music"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></button><button id="muS" aria-pressed="true" aria-label="Sound effects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
 <div class="ov title" id="menu">
 <button class="gear-btn" id="settBtn" aria-label="Open settings">⚙️</button>
@@ -174,9 +174,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <p class="small" id="iapMsg" style="margin:4px 0 0;font-weight:800"></p>
 <div class="srow hide" id="privRow"><label>Privacy choices</label><button class="go sm" id="privBtn" style="font-size:16px;min-height:44px">Manage</button></div>
 <div class="srow" id="haptRow" style="display:none"><label>Vibration</label><button class="tog" id="settHap" role="switch" aria-checked="true" aria-label="Vibration toggle"></button></div>
-<div class="srow"><label>The story</label><button class="go sm" id="settStory" style="font-size:16px;min-height:44px">▶ Watch the story</button></div>
-<div class="srow hide" id="settEndRow"><label>The ending</label><button class="go sm hide" id="settEnd" style="font-size:16px;min-height:44px">▶ Watch the ending</button></div>
-<div style="margin-top:20px;text-align:center"><button class="go danger" id="resetBest" style="width:100%">Reset best score</button><p class="small" id="resetMsg" style="margin:8px 0 0;min-height:18px" aria-live="polite"></p></div>
+<div class="srow"><label>The story</label><button class="go sm" id="settStory" style="font-size:16px;min-height:44px">▶ Watch</button></div>
+<div class="srow hide" id="settEndRow"><label>The ending</label><button class="go sm hide" id="settEnd" style="font-size:16px;min-height:44px">▶ Watch</button></div>
 <div style="margin-top:16px"><button class="go" id="settClose" style="width:100%">Done</button></div>
 </div></div>
 </main>
@@ -258,7 +257,7 @@ function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15
 function hashDay(d){let h=2166136261;for(let i=0;i<d.length;i++){h^=d.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 const dayKey=()=>new Date().toISOString().slice(0,10),dailyRegion=d=>Math.floor(Date.parse(d+'T00:00:00Z')/864e5)%7,runMode=()=>daily?'std':mode;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mod=(a,b)=>((a%b)+b)%b;
-function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];gRand=Math.random;cRand=daily?mulberry32(hashDay(runDay)^0x5bd1e995):Math.random;jn=0;zOff=daily?ZSTART[ZONES.findIndex(z=>z.rg===dailyRegion(runDay))]:0;zone=prevZone=daily?zoneFor(zOff):0;zBlend=1;cat=null;catCd=10+(cRand()*8|0);catN=0;hp=MODES[runMode()].hearts;hurtT=0;power=0;runTreats=0;thief=null;toy=null;hasToy=false;score=0;pickles=0;wheeze=0;speed=165;continued=false;dblUsed=false;$('ovDblMsg').classList.add('hide');zAt[zone]=scrollX;shake=0;flash=0;deadT=0}
+function reset(){P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];gRand=Math.random;cRand=daily?mulberry32(hashDay(runDay)^0x5bd1e995):Math.random;jn=0;zOff=daily?ZSTART[ZONES.findIndex(z=>z.rg===dailyRegion(runDay))]:0;zone=prevZone=daily?zoneFor(zOff):0;zBlend=1;cat=null;catCd=10+(cRand()*8|0);catN=0;hp=MODES[runMode()].hearts;hurtT=0;power=0;runTreats=0;thief=null;toy=null;hasToy=false;score=0;pickles=0;wheeze=0;speed=165;continued=false;dblUsed=false;$('ovDblMsg').classList.add('hide');scrollX=0;zAt.length=0;zAt[zone]=0;shake=0;flash=0;deadT=0}
 reset();
 
 /* ---------- sound ---------- */
@@ -345,7 +344,7 @@ function endRun(){const nb=!daily&&score>best;if(nb){best=score;try{localStorage
   const tot=bankRun(pickles);if(!daily)ST.top=Math.max(ST.top,score);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();runUn=newLooks.concat(goalUnlocks());newLooks=[];updIap();$('ovIapMsg').textContent='';sayUnlocks(runUn);updBank();
  $('ovT').textContent=nb&&score>0?'New best!':['Bonk!','Splat!','Oof!','Snrrk!'][Math.random()*4|0];
  $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').textContent='+'+pickles+' 🥒 · '+tot+' to spend';
- const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<10&&!famEnd;catSmug=smug;$('ovA').classList.toggle('hide',!smug);if(smug){const cm=score===0?'Not a single jar.':score<3?'My nap was more impressive.':score<6?'Not impressed.':score<8?'Could be worse. Marginally.':'Bold of you to call that flying.';try{$('catMsg').textContent=cm}catch(e){}drawCatCard()}
+ const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<10&&!famEnd;catSmug=smug;$('ovA').classList.toggle('hide',!smug);if(smug){const cm=score===0?'Not a single pickle.':score<3?'My nap was more impressive.':score<6?'Not impressed.':score<8?'Could be worse. Marginally.':'Bold of you to call that flying.';try{$('catMsg').textContent=cm}catch(e){}drawCatCard()}
  if(daily){const d=loadDaily();if(d.day===runDay&&score>d.best){d.best=score;saveDaily(d)}$('ovT').textContent='Daily Dash';$('ovB').textContent="Today's best "+(d.day===runDay?d.best:score)}
  {const g=daily?goesLeft(loadDaily()):0;$('again').innerHTML=g>0?'Go again <span class="dsub">'+g+' left</span>':'Again'}
  const m=daily?'':score>=50?'Legend':score>=30?'Top dog':score>=20?'Snort star':score>=10?'Good pup':'';$('ovM').textContent=m;$('ovM').classList.toggle('hide',!m);
@@ -1460,7 +1459,7 @@ function shareCard(){const c=document.createElement('canvas');c.width=1080;c.hei
  if(m){k.font="800 44px Nunito,sans-serif";const w=k.measureText(m).width+64;k.fillStyle='#ffe27a';k.beginPath();k.roundRect(cx-w/2,SH+282,w,70,35);k.fill();k.fillStyle='#6b4a00';k.fillText(m,cx,SH+332)}
  k.fillStyle='#fff8ea';k.font="800 50px Nunito,sans-serif";k.fillText('Can you beat it? 🐾',540,1240);k.fillStyle='#c8f59a';k.font="700 34px Nunito,sans-serif";k.fillText('pickles-snort-dash.vercel.app',540,1298);
  return c}
-async function shareScore(){const url='https://pickles-snort-dash.vercel.app',text=daily?`Daily Dash 🐾 ${score} jars · ${REGION_EMOJI[ZONES[zone].rg]}`:`I scored ${score} in Pickle's Dash! Can you beat it? 🐾`;let tried=false;
+async function shareScore(){const url='https://pickles-snort-dash.vercel.app',text=daily?`Daily Dash 🐾 ${score} points · ${REGION_EMOJI[ZONES[zone].rg]}`:`I scored ${score} in Pickle's Dash! Can you beat it? 🐾`;let tried=false;
  try{const data=shareCard().toDataURL('image/png');
   if(IS_NATIVE){const FS=CAP('Filesystem'),S=CAP('Share');if(FS&&S){const r=await FS.writeFile({path:'pickle-score.png',data:data.split(',')[1],directory:'CACHE'});tried=true;await S.share({text,url,files:[r.uri],dialogTitle:"Pickle's Dash"});return}}
   else if(navigator.canShare){const b=await (await fetch(data)).blob(),f=new File([b],'pickle-score.png',{type:'image/png'});if(navigator.canShare({files:[f]})){tried=true;await navigator.share({files:[f],text:text+' '+url});return}}
@@ -1537,8 +1536,6 @@ $('settClose').addEventListener('click',closeSett);
 $('settSfx').addEventListener('click',()=>{setSfx(!sfxOn);$('settSfx').setAttribute('aria-checked',String(sfxOn))});
 $('settMus').addEventListener('click',()=>{setMusic(!musicOn);$('settMus').setAttribute('aria-checked',String(musicOn))});
 $('settHap').addEventListener('click',()=>{hapticOn=!hapticOn;try{localStorage.setItem('pickleHaptic',hapticOn?'on':'off')}catch(e){}$('settHap').setAttribute('aria-checked',String(hapticOn));haptic(30)});
-let _rState='';
-$('resetBest').addEventListener('click',()=>{if(_rState==='pending'){try{localStorage.removeItem('pickleBest1Hit');localStorage.removeItem('pickleFlapBestEasy')}catch(e){}best=0;$('best1').textContent='';$('resetMsg').textContent='Done — fresh start! 🐾';_rState='';$('resetBest').textContent='Reset best score';setTimeout(()=>{$('resetMsg').textContent=''},2500)}else{_rState='pending';$('resetBest').textContent='Tap again to confirm';$('resetMsg').textContent='This clears your high score permanently.';setTimeout(()=>{if(_rState==='pending'){_rState='';$('resetBest').textContent='Reset best score';$('resetMsg').textContent=''}},3000)}});
 function setMode(m){mode=m;try{localStorage.setItem('pickleMode',m)}catch(e){}for(const b of document.querySelectorAll('#modes button')){const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}loadBest();$('best1').textContent=best>0?`Best: ${best}`:'';lbTop=[];lbLoad()}
 for(const b of document.querySelectorAll('#modes button'))b.addEventListener('click',()=>setMode(b.dataset.m));
 loadWard();loadStats();giveGift();newLooks=goalUnlocks();updBank();setMode(mode);
