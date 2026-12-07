@@ -148,7 +148,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="row"><span id="ovB">Best 0</span><span id="ovP">0 pickles</span></div><div class="medal hide" id="ovM"></div><p class="small hide" id="ovU" style="margin:0 0 10px;color:#b5651d;font-weight:800;opacity:1"></p><p class="small hide" id="ovC" style="margin:0 0 10px;font-weight:800;opacity:1"></p>
 <div class="acts"><button class="go" id="again">Again</button><button class="go sm icon hide" id="shareBtn" aria-label="Share your score">📤</button><button class="go sm icon" id="ovWard" aria-label="Open the wardrobe">🎩</button></div><button class="go sm dbl hide" id="ovDbl">🎬 Double pickles</button><button class="go sm dbl hide" id="ovMore">🎬 One more go</button><p class="small hide" id="ovDblMsg" style="margin:0 0 10px;font-weight:800;opacity:1"></p><button class="linkbtn hide" id="ovNoAds">Remove ads</button><p class="small" id="ovIapMsg" style="margin:0;font-weight:800"></p>
 <div id="ovF" class="hide"><canvas id="famC" width="320" height="260" style="position:static;inset:auto;width:120px;height:98px;display:block;margin:0 auto 6px"></canvas><p class="small" style="margin:0 0 12px">New best! Pickle is unstoppable! 🐾</p></div><div id="ovA" class="hide"><canvas id="catC" width="320" height="260" style="position:static;inset:auto;width:120px;height:98px;display:block;margin:0 auto"></canvas><p class="small" id="catMsg" style="margin:0 0 12px">Not impressed.</p></div>
-<div class="lbw hide" id="lbForm"><p class="small" style="margin:0 0 8px">Put your initials on the board</p><div class="ini"><input id="ini" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your name (up to 6 letters)"><button class="go sm" id="save">Save</button></div><p class="small" id="lbMsg" style="margin:0 0 10px" aria-live="polite"></p></div><ol class="lb hide" id="lbOver"></ol></div></div>
+<div class="lbw hide" id="lbForm"><p class="small" style="margin:0 0 8px">Put your initials on the board</p><div class="ini"><input id="ini" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your name (up to 6 letters)"><button class="go sm" id="save">Save</button></div><p class="small" id="lbMsg" style="margin:0 0 10px" aria-live="polite"></p></div><h3 class="hide" id="lbOverH" style="margin:4px 0 6px">Today's board</h3><ol class="lb hide" id="lbOver"></ol></div></div>
 <div class="ov hide" id="cont"><div class="card"><h2>Keep going?</h2><div class="big" id="contS">0</div><p>Watch a short video and Pickle carries on from here.</p><button class="go" id="contYes">▶ Continue</button><div class="cbar"><i id="contBar"></i></div><button class="linkbtn" id="contNo">No thanks</button></div></div>
 <div class="ov hide" id="ward"><div class="card wcard"><h2 class="wh">Wardrobe</h2><canvas id="wardPug" width="360" height="240"></canvas><p class="wbank" id="wardBank">🥒 0 saved</p>
 <div class="modes wtabs" id="wardTabs"><button data-c="hat">Hats</button><button data-c="specs">Specs</button><button data-c="outfit">Outfits</button><button data-c="collar">Collars</button><button data-c="trail">Trails</button></div>
@@ -1257,22 +1257,28 @@ function frame(ts){
 }
 
 /* ---------- leaderboard (works when deployed with /api/scores; hides itself elsewhere) ---------- */
-let lbOn=false,lbTop=[],lbMine=null,lbSent=false,runStart=0;
-async function lbFetch(opts={}){const c=new AbortController(),tm=setTimeout(()=>c.abort(),5000);
- try{const r=await fetch(LB_BASE+'?mode='+mode,{...opts,signal:c.signal,headers:{'Content-Type':'application/json'}});let j={};try{j=await r.json()}catch(e){}return{ok:r.ok,j}}finally{clearTimeout(tm)}}
-function lbRender(){for(const [id,n] of[['lbMenu',5],['lbOver',5]]){const ol=$(id);ol.textContent='';
-  lbTop.slice(0,n).forEach((r,i)=>{const li=document.createElement('li');if(r.id===lbMine)li.className='me';const a=document.createElement('span');a.textContent=(i+1)+'. '+r.initials;const b=document.createElement('b');b.textContent=r.score;li.append(a,b);ol.append(li)});
-  if(!lbTop.length){const li=document.createElement('li');li.textContent='No scores yet. Be the first!';ol.append(li)}}
+let lbOn=false,lbTop=[],lbMine=null,lbSent=false,runStart=0,lbDayTop=[];
+/* a Daily Dash posts to the board of the day it started on, even if it ends after midnight */
+const lbQuery=()=>daily?'mode=daily&day='+runDay:'mode='+mode;
+async function lbFetch(opts={},q='mode='+mode){const c=new AbortController(),tm=setTimeout(()=>c.abort(),5000);
+ try{const r=await fetch(LB_BASE+'?'+q,{...opts,signal:c.signal,headers:{'Content-Type':'application/json'}});let j={};try{j=await r.json()}catch(e){}return{ok:r.ok,j}}finally{clearTimeout(tm)}}
+function lbRender(){for(const [id,n] of[['lbMenu',5],['lbOver',5]]){const ol=$(id);ol.textContent='';const rows=id==='lbOver'&&daily?lbDayTop:lbTop;
+  rows.slice(0,n).forEach((r,i)=>{const li=document.createElement('li');if(r.id===lbMine)li.className='me';const a=document.createElement('span');a.textContent=(i+1)+'. '+r.initials;const b=document.createElement('b');b.textContent=r.score;li.append(a,b);ol.append(li)});
+  if(!rows.length){const li=document.createElement('li');li.textContent='No scores yet. Be the first!';ol.append(li)}}
  $('lbMenuWrap').classList.toggle('hide',!lbOn);$('lbH').textContent='Top pups · '+(mode==='easy'?'Easy':'Standard')}
 async function lbLoad(){try{const {ok,j}=await lbFetch();if(ok&&Array.isArray(j.top)){lbOn=true;lbTop=j.top;lbRender()}}catch(e){lbOn=false}}
-function lbAfterRun(nb){lbSent=false;$('lbMsg').textContent='';$('save').disabled=false;$('lbForm').querySelector('.ini').classList.remove('hide');
+function lbAfterRun(nb){lbSent=false;$('lbMsg').textContent='';$('save').disabled=false;$('lbForm').querySelector('.ini').classList.remove('hide');$('lbOverH').classList.add('hide');
+ if(daily){$('lbForm').classList.add('hide');$('lbOver').classList.add('hide');lbDayTop=[];lbDayAfterRun();return}
  let last='';try{last=localStorage.getItem('pickleInitials')||''}catch(e){}$('ini').value=last;
  const last10=lbTop[9],show=lbOn&&score>0&&(nb||!last10||score>last10.score);$('lbForm').classList.toggle('hide',!show);$('lbOver').classList.toggle('hide',!lbOn);if(lbOn)lbRender()}
+async function lbDayAfterRun(){const day=runDay;let r;try{r=await lbFetch({},lbQuery())}catch(e){return}if(!daily||runDay!==day||state!=='dead'||!r.ok||!Array.isArray(r.j.top))return;
+ lbDayTop=r.j.top;let last='';try{last=localStorage.getItem('pickleInitials')||''}catch(e){}$('ini').value=last;
+ const last10=lbDayTop[9];$('lbForm').classList.toggle('hide',!(score>0&&(!last10||score>last10.score)));$('lbOverH').classList.remove('hide');$('lbOver').classList.remove('hide');lbRender()}
 async function lbSave(){if(lbSent)return;const ini=$('ini').value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,6);
  if(!ini){$('lbMsg').textContent='Type 1 to 6 letters';return}
  $('save').disabled=true;$('lbMsg').textContent='Saving...';
- try{const {ok,j}=await lbFetch({method:'POST',body:JSON.stringify({mode,initials:ini,score,duration:(lastRunMs/1000)})});
-  if(ok){lbSent=true;lbMine=j.id;lbTop=j.top||lbTop;try{localStorage.setItem('pickleInitials',ini)}catch(e){}$('lbMsg').textContent=j.rank?`You're number ${j.rank}!`:'Saved!';$('lbForm').querySelector('.ini').classList.add('hide');lbRender()}
+ try{const {ok,j}=await lbFetch({method:'POST',body:JSON.stringify(daily?{mode:'daily',day:runDay,initials:ini,score,duration:(lastRunMs/1000)}:{mode,initials:ini,score,duration:(lastRunMs/1000)})},lbQuery());
+  if(ok){lbSent=true;lbMine=j.id;if(daily)lbDayTop=j.top||lbDayTop;else lbTop=j.top||lbTop;try{localStorage.setItem('pickleInitials',ini)}catch(e){}$('lbMsg').textContent=j.rank?`You're number ${j.rank}!`:'Saved!';$('lbForm').querySelector('.ini').classList.add('hide');lbRender()}
   else{$('save').disabled=false;$('lbMsg').textContent=j.error||"Couldn't save, try again"}}
  catch(e){$('save').disabled=false;$('lbMsg').textContent="Couldn't reach the leaderboard"}}
 
@@ -1374,18 +1380,21 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='p
 $('start').addEventListener('click',()=>playFromMenu());$('go2').addEventListener('click',()=>playFromMenu());$('save').addEventListener('click',lbSave);$('howBtn').addEventListener('click',showHow);lbLoad();$('again').addEventListener('click',again);
 $('contYes').addEventListener('click',acceptCont);$('ovDbl').addEventListener('click',doubleUp);$('contNo').addEventListener('click',declineCont);
 $('muM').addEventListener('click',()=>setMusic(!musicOn));$('muS').addEventListener('click',()=>setSfx(!sfxOn));setMusic(musicOn);setSfx(sfxOn);
+/* one emoji per region for the Daily Dash share line: never a place name */
+const REGION_EMOJI=['🏖️','🗿','🐉','🏰','🏗️','🎡','🏡'];
+const dayLabel=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
 function shareCard(){const c=document.createElement('canvas');c.width=1080;c.height=1350;const k=c.getContext('2d'),SH=810;
  const sy=cv.height*.12,sh=cv.height-sy,s=Math.max(1080/cv.width,SH/sh),dw=cv.width*s,dh=sh*s;k.drawImage(cv,0,sy,cv.width,sh,(1080-dw)/2,(SH-dh)/2,dw,dh);
  k.textAlign='center';k.lineJoin='round';k.font="400 120px 'Lilita One',sans-serif";k.lineWidth=22;k.strokeStyle='#22381a';k.strokeText("Pickle's Dash",540,170);k.fillStyle='#fff';k.fillText("Pickle's Dash",540,170);
  k.fillStyle='#22381a';k.beginPath();k.roundRect(0,SH-40,1080,600,[56,56,0,0]);k.fill();
  const old=ctx;ctx=k;k.setTransform(5.5,0,0,5.5,0,0);drawPickle(300/5.5,(SH-10)/5.5,-.18,(t%.55),false,false);k.setTransform(1,0,0,1,0,0);ctx=old;
- const cx=720,m=score>=50?'Legend':score>=30?'Top dog':score>=20?'Snort star':score>=10?'Good pup':'';
- k.fillStyle='#ffe27a';k.font="800 46px Nunito,sans-serif";k.fillText(mode==='easy'?'I scored (Easy)':'I scored',cx,SH+50);
+ const cx=720,m=daily?'':score>=50?'Legend':score>=30?'Top dog':score>=20?'Snort star':score>=10?'Good pup':'';
+ k.fillStyle='#ffe27a';k.font="800 46px Nunito,sans-serif";k.fillText(daily?'Daily Dash · '+dayLabel(runDay):mode==='easy'?'I scored (Easy)':'I scored',cx,SH+50);
  k.fillStyle='#fff';k.font="400 230px/1 'Lilita One',sans-serif";k.fillText(String(score),cx,SH+250);
  if(m){k.font="800 44px Nunito,sans-serif";const w=k.measureText(m).width+64;k.fillStyle='#ffe27a';k.beginPath();k.roundRect(cx-w/2,SH+282,w,70,35);k.fill();k.fillStyle='#6b4a00';k.fillText(m,cx,SH+332)}
  k.fillStyle='#fff8ea';k.font="800 50px Nunito,sans-serif";k.fillText('Can you beat it? 🐾',540,1240);k.fillStyle='#c8f59a';k.font="700 34px Nunito,sans-serif";k.fillText('pickles-snort-dash.vercel.app',540,1298);
  return c}
-async function shareScore(){const url='https://pickles-snort-dash.vercel.app',text=`I scored ${score} in Pickle's Dash! Can you beat it? 🐾`;let tried=false;
+async function shareScore(){const url='https://pickles-snort-dash.vercel.app',text=daily?`Daily Dash 🐾 ${score} jars · ${REGION_EMOJI[ZONES[zone].rg]}`:`I scored ${score} in Pickle's Dash! Can you beat it? 🐾`;let tried=false;
  try{const data=shareCard().toDataURL('image/png');
   if(IS_NATIVE){const FS=CAP('Filesystem'),S=CAP('Share');if(FS&&S){const r=await FS.writeFile({path:'pickle-score.png',data:data.split(',')[1],directory:'CACHE'});tried=true;await S.share({text,url,files:[r.uri],dialogTitle:"Pickle's Dash"});return}}
   else if(navigator.canShare){const b=await (await fetch(data)).blob(),f=new File([b],'pickle-score.png',{type:'image/png'});if(navigator.canShare({files:[f]})){tried=true;await navigator.share({files:[f],text:text+' '+url});return}}
