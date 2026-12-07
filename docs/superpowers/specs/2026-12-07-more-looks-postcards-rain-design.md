@@ -98,7 +98,14 @@ Five new outfits the owner asked for, plus extras, all drawn in the existing sty
   - "Reset best score" is removed, button and code.
 - **Wording:** the cat's line "Not a single jar." becomes "Not a single pickle." Every other player-visible "jar" changes too: the share text "N jars" becomes "N points", and the page description's "pickle jars" becomes "giant pickles".
 
-## 6. Rebuild
+## 6. Preview picture: Pickle centre stage
+`share-pug.png` (1200×630) is redrawn with Pickle as the clear focus:
+- She sits dead centre and is much bigger, about 85% of the picture's height, with her feet near the bottom edge.
+- The title "Pickle's Dash" runs behind her head, large, so she overlaps it but it still reads.
+- There's less clutter: no jar columns at the edges, a soft glow behind her, and at most two small gherkins.
+- The tagline pill stays bottom-right and small.
+
+## 7. Rebuild
 - After the merge to main (the owner OKs the push), `npm run build` and `npx cap sync`.
 - Then debug-build Android (`./gradlew assembleDebug`) and iOS (`xcodebuild` for the simulator), to prove both apps compile with the changes.
 - Signing, archiving and uploading to the stores stay with the owner.
