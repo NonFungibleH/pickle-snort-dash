@@ -348,8 +348,10 @@ function sayUnlocks(un){$('ovU').textContent=un.length===1?un[0]+' unlocked!':un
 function revive(){continued=true;state='resume';hp=1;hurtT=2;power=0;P.y=P.ry=GH*.42;P.vy=0;P.rot=0;P.rotV=0;flash=.6;
  jars=jars.filter(j=>j.x>P.x+240);gulls=gulls.filter(g=>g.x>P.x+240);pks=pks.filter(p=>p.x>P.x+60);txt('Keep going!',LW/2,GH*.28,'#ffe27a',34)}
 let howFirst=false;
-let tipSeen=null;
-function tipOnce(id,text){if(!tipSeen){tipSeen=new Set();try{const a=JSON.parse(localStorage.getItem('pickleTips')||'[]');if(Array.isArray(a))a.forEach(x=>tipSeen.add(x))}catch(e){}}if(tipSeen.has(id))return false;tipSeen.add(id);try{localStorage.setItem('pickleTips',JSON.stringify([...tipSeen]))}catch(e){}txt(text,LW/2,150,'#fff',30,2.2);return true}
+let tipSeen=null,tipQ=[];
+// at most one tip on screen: a tip due while another shows waits in tipQ (step() shows it in play once the live one has gone)
+function showTip(s){txt(s,LW/2,150,'#fff',30,2.2);texts[texts.length-1].tip=true}
+function tipOnce(id,text){if(!tipSeen){tipSeen=new Set();try{const a=JSON.parse(localStorage.getItem('pickleTips')||'[]');if(Array.isArray(a))a.forEach(x=>tipSeen.add(x))}catch(e){}}if(tipSeen.has(id))return false;tipSeen.add(id);try{localStorage.setItem('pickleTips',JSON.stringify([...tipSeen]))}catch(e){}if(texts.some(m=>m.tip))tipQ.push(text);else showTip(text);return true}
 function showHow(){howFirst=false;A();$('menu').classList.add('hide');$('howto').classList.remove('hide');drawIcons()}
 function drawIcons(){for(const c of document.querySelectorAll('.how2 canvas')){c.width=112;c.height=112;const k=c.getContext('2d'),old=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,112,112);const i=c.dataset.i;
  if(i==='pug'){k.setTransform(1.25,0,0,1.25,0,0);drawPickle(46,48,-.2,0,false,false)}
@@ -397,7 +399,7 @@ function step(dt){
  for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.life-=dt}
  parts=parts.filter(p=>p.life>0);
  for(const m of texts){m.y-=50*dt;m.life-=dt}
- texts=texts.filter(m=>m.life>0);
+ texts=texts.filter(m=>m.life>0);if(state==='play'&&tipQ.length&&!texts.some(m=>m.tip))showTip(tipQ.shift());
  if(shake>0)shake-=dt;zBlend=Math.min(1,zBlend+dt/5);if(flash>0)flash-=dt*4;
 }
 
