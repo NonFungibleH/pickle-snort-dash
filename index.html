@@ -122,7 +122,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .lbw h3{font:400 20px 'Lilita One',sans-serif;color:var(--g);margin:16px 0 6px}
 .lb{list-style:none;margin:0 0 14px;padding:0;text-align:left;font-weight:800;position:relative;overflow-y:auto;overscroll-behavior:contain}#lbOver{max-height:min(26vh,172px)}
 .lb li{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:10px}
-.lb li:nth-child(odd){background:rgba(63,107,42,.08)}.lb li.me{background:#ffe27a}
+.lb li:nth-child(odd){background:rgba(63,107,42,.08)}.lb li[role=button]{cursor:pointer}.lb li[role=button]:focus-visible{outline:3px solid var(--p);outline-offset:-3px}#pugCard{z-index:5}#pugCv{position:static;inset:auto;width:240px;height:160px;display:block;margin:0 auto;pointer-events:none}.lb li.me{background:#ffe27a}
 .lb b{font-variant-numeric:tabular-nums}
 .ini{display:flex;gap:8px;justify-content:center;margin-bottom:6px}
 .ini input{font:400 28px 'Lilita One',sans-serif;width:120px;text-align:center;letter-spacing:6px;text-transform:uppercase;border:3px solid #3f6b2a;border-radius:14px;min-height:54px;color:#22381a;background:#fff;padding:0 6px}
@@ -189,6 +189,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="ov hide" id="pause"><div class="card"><h2>Paused</h2><button class="go" id="resumeBtn" style="width:100%">Resume</button><button class="go sm ghost" id="quitBtn" style="width:100%;margin-top:12px">Menu</button><p class="small" style="margin:16px 0 0">Leaving keeps the pickles you grabbed this run.</p></div></div>
 <div class="ov hide" id="dailyInfo"><div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg> Daily Dash</h2><p id="dailyTxt" style="font-weight:700;line-height:1.4;margin:0 0 16px">A short tour abroad, the same for everyone. Finish the course to win its postcard, then keep going round for a bigger score. 3 goes a day<span id="dailyAdTxt"> (watch an ad for 1 more)</span>. Your best goes on today's board.</p><button class="go" id="dailyPlay" style="width:100%">Play</button><button class="linkbtn" id="dailyClose">Back</button></div></div>
 <div class="ov hide" id="comic"><div class="card ccard"><canvas id="comicC" width="640" height="480"></canvas><p id="comicT"></p><p class="small chint">Tap to carry on</p><button class="linkbtn" id="comicSkip">Skip</button></div></div>
+<div class="ov hide" id="pugCard" role="dialog" aria-labelledby="pugName"><div class="card"><h2 id="pugName"></h2><canvas id="pugCv" width="360" height="240"></canvas><p class="small" id="pugScore"></p><button class="go" id="pugDone">Close</button></div></div>
 <div class="ov hide" id="settings"><div class="card" style="max-width:340px;padding:24px 20px"><h2 style="margin:0 0 20px;font-size:22px"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg> Settings</h2>
 <div class="srow"><label>Sound effects</label><button class="tog" id="settSfx" role="switch" aria-checked="true" aria-label="Sound effects toggle"></button></div>
 <div class="srow"><label>Music</label><button class="tog" id="settMus" role="switch" aria-checked="true" aria-label="Music toggle"></button></div>
@@ -2243,9 +2244,17 @@ const lbKey=r=>r.daily?'d:'+r.day:r.mode;
 const lbQuery=()=>daily?'mode=daily&day='+runDay:pick==='daily'?'mode=daily&day='+dayKey():'mode='+mode;
 async function lbFetch(opts={},q='mode='+mode){const c=new AbortController(),tm=setTimeout(()=>c.abort(),5000);
  try{const r=await fetch(LB_BASE+'?'+q,{...opts,signal:c.signal,headers:{'Content-Type':'application/json'}});let j={};try{j=await r.json()}catch(e){}return{ok:r.ok,status:r.status,j}}finally{clearTimeout(tm)}}
+/* a board row opens a card with that player's pug in what they wore (old rows: a plain pug) */
+const lbWear=()=>Object.fromEntries(['hat','specs','outfit','collar','trail'].map(c=>[c,wearing(c)]));
+function drawPugAs(wear){const keep=W8,w={...WEAR0};for(const c in WEAR0)if(wear&&typeof wear[c]==='string')w[c]=wear[c];W8={bank:keep.bank,owned:new Set(Object.values(w).filter(Boolean)),wear:w};
+ const c=$('pugCv'),k=c.getContext('2d'),old=ctx;ctx=k;try{k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,360,240);k.setTransform(2.4,0,0,2.4,0,0);const tr=w.trail&&itemFor('trail',w.trail)?w.trail:null;
+  if(tr){let ps=[];for(let i=0;i<5;i++){const q=trailParts(tr,92-i*7,52);for(const p of q){p.x+=p.vx*i*.03;p.y+=p.vy*i*.03;p.life=.7-i*.1}ps=ps.concat(q)}for(const p of ps)partShape(p)}
+  drawPickle(92,52,0,.3,false,false)}finally{ctx=old;W8=keep}}
+function openPug(r){$('pugName').textContent=r.initials;$('pugScore').textContent=r.score+' points';$('pugCard').classList.remove('hide');drawPugAs(r.wear);$('pugDone').focus()}
+function closePug(){$('pugCard').classList.add('hide')}
 function lbRender(){$('lbMenuWrap').classList.toggle('hide',!lbOn);$('lbH').textContent=pick==='daily'?"Today's board":'Top pups · '+(mode==='easy'?'Easy':'Standard');
  for(const id of['lbMenu','lbOver']){const ol=$(id);ol.textContent='';const rows=id==='lbOver'&&daily?lbDayTop:lbTop;
-  rows.forEach((r,i)=>{const li=document.createElement('li');if(r.id===lbMine)li.className='me';const a=document.createElement('span');a.textContent=(i+1)+'. '+r.initials;const b=document.createElement('b');b.textContent=r.score;li.append(a,b);ol.append(li)});
+  rows.forEach((r,i)=>{const li=document.createElement('li');if(r.id===lbMine)li.className='me';li.setAttribute('role','button');li.tabIndex=0;li.setAttribute('aria-label',r.initials+', '+r.score+': see their pug');li.onclick=()=>openPug(r);li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPug(r)}};const a=document.createElement('span');a.textContent=(i+1)+'. '+r.initials;const b=document.createElement('b');b.textContent=r.score;li.append(a,b);ol.append(li)});
   if(!rows.length){const li=document.createElement('li');li.textContent='No scores yet. Be the first!';ol.append(li)}
   const me=ol.querySelector('.me');ol.scrollTop=me?me.offsetTop-(ol.clientHeight-me.offsetHeight)/2:0}
 }
@@ -2266,7 +2275,7 @@ function lbLeave(){if(lbRun&&!lbSent&&!$('lbForm').classList.contains('hide')&&$
 async function lbSave(auto){if(lbSent||!lbRun)return;const R=lbRun,typed=cleanName($('ini').value),stored=lbName();let nm=stored||typed,pup=false;
  if(!nm||!/[A-Z]/.test(nm)){if(auto!==true){say('lbMsg','Type 1 to 6 letters',1);return}nm=pupName();pup=true}
  lbSent=true;$('save').disabled=true;say('lbMsg','Saving...');
- const send=async(name,tries)=>{const b={pid:lbPid,name,initials:name,score:R.score,duration:R.dur};if(R.daily){b.mode='daily';b.day=R.day}else b.mode=R.mode;
+ const send=async(name,tries)=>{const b={pid:lbPid,name,initials:name,score:R.score,duration:R.dur,wear:lbWear()};if(R.daily){b.mode='daily';b.day=R.day}else b.mode=R.mode;
   let r;try{r=await lbFetch({method:'POST',body:JSON.stringify(b)},R.daily?'mode=daily&day='+R.day:'mode='+R.mode)}catch(e){r=null}
   if(r&&r.ok){const j=r.j;try{localStorage.setItem('pickleName',j.name||name);const B=lbBests();B[lbKey(R)]=Math.max(B[lbKey(R)]||0,R.score);localStorage.setItem('pickleLbBest',JSON.stringify(B))}catch(e){}
    lbMine=j.id||lbMine;if(R.daily)lbDayTop=j.top||lbDayTop;else lbTop=j.top||lbTop;if(lbRun===R){say('lbMsg',j.rank?`You're number ${j.rank}!`:'Saved!');$('lbForm').querySelector('.ini').classList.add('hide');$('lbFormH').classList.add('hide')}lbRender();updName();return}
@@ -2378,7 +2387,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){updDailyB
 
 /* ---------- input ---------- */
 stage.addEventListener('pointerdown',e=>{if(e.target!==cv)return;e.preventDefault();A();flap()});
-addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter'){if(e.target.id==='nameIn')nameSave();else lbSave(false)}return}if(e.code==='Escape'){if(state==='pause')resumeRun();else pauseRun();return}if(!['Space','ArrowUp','KeyW','Enter'].includes(e.code))return;e.preventDefault();if(comicOpen){if(!e.repeat)comicNext();return}if(e.repeat||state==='pause'||['cont','ward','scrap','dailyInfo','settings'].some(id=>!$(id).classList.contains('hide')))return;A();
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter'){if(e.target.id==='nameIn')nameSave();else lbSave(false)}return}if(e.code==='Escape'&&!$('pugCard').classList.contains('hide')){closePug();return}if(e.code==='Escape'){if(state==='pause')resumeRun();else pauseRun();return}if(!['Space','ArrowUp','KeyW','Enter'].includes(e.code))return;e.preventDefault();if(comicOpen){if(!e.repeat)comicNext();return}if(e.repeat||state==='pause'||['cont','ward','scrap','dailyInfo','settings'].some(id=>!$(id).classList.contains('hide')))return;A();
  if(state==='menu')playFromMenu();else if(state==='dead'){if(!$('over').classList.contains('hide'))again()}else flap()});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 /* leaving the app mid-run freezes Pickle in place; a tap carries on */
@@ -2441,7 +2450,7 @@ function renderScrap(){const set=loadCards(),ds=loadDailyCards(),g=$('scrapGrid'
  for(const c of list){const d=document.createElement('div');if(c.have){d.className='stile';if(!scrapShots[c.k])scrapShots[c.k]=sceneShot(zoneIndex(c.z),320,220);const cv2=document.createElement('canvas');cv2.width=320;cv2.height=220;cv2.getContext('2d').drawImage(scrapShots[c.k],0,0);const n=document.createElement('span');n.textContent='Greetings from '+c.n;d.append(cv2,n);d.setAttribute('aria-label','Postcard: greetings from '+c.n)}else{d.className='stile miss';d.textContent='?';d.setAttribute('aria-label','Postcard not found yet')}g.append(d)}}
 function openScrap(){A();$('menu').classList.add('hide');renderScrap();$('scrap').classList.remove('hide');syncBanner()}
 function closeScrap(){$('scrap').classList.add('hide');if(state==='menu'){$('menu').classList.remove('hide');updDailyBtn()}syncBanner()}
-$('scrapBtn').addEventListener('click',openScrap);$('scrapTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){scrapTab=b.dataset.t;renderScrap()}});$('scrapDone').addEventListener('click',closeScrap);
+$('pugDone').addEventListener('click',closePug);$('scrapBtn').addEventListener('click',openScrap);$('scrapTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){scrapTab=b.dataset.t;renderScrap()}});$('scrapDone').addEventListener('click',closeScrap);
 $('wardBtn').addEventListener('click',openWard);$('ovWard').addEventListener('click',openWard);$('wardDone').addEventListener('click',closeWard);
 $('wardTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){closeAsk();renderWard(b.dataset.c)}});$('buyYes').addEventListener('click',buyAsked);$('buyNo').addEventListener('click',closeAsk);
 $('wardGrid').addEventListener('click',e=>{const b=e.target.closest('.wtile');if(b)wardTap(b.dataset.id)});
