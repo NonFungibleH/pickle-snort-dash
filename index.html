@@ -130,8 +130,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .ini.hide{display:none}
 .ini #ini,.ini #nameIn{width:150px;font-size:22px;letter-spacing:0;padding:0 4px}
 .acts .go.icon{min-width:52px;padding:10px 12px}#again{flex:1 1 auto;padding-left:12px;padding-right:12px;font-size:clamp(19px,6vw,24px)}
-.err{color:#e0455f!important;font-weight:800;opacity:1!important}.nw{white-space:nowrap}.srow label{text-align:left}#ward.asking #wardPug{display:none}
-.go.sm{font-size:20px;padding:10px 18px;min-height:54px}.go.dbl{display:block;margin:0 auto 12px;background:#ffd23f;color:#4a3300;box-shadow:0 5px 0 #c99a12;font-size:19px}.go.dbl.hide{display:none}.dsub{display:block;font:800 13px Nunito,sans-serif;margin-top:3px}#start:disabled{opacity:.5;filter:grayscale(.4)}#again{white-space:nowrap;padding-left:24px;padding-right:24px}@media (max-height:700px){#menu .go.how3{margin-top:5px}}
+.err{color:#e0455f!important;font-weight:800;opacity:1!important}.nw{white-space:nowrap}.srow label{text-align:left}@media (max-height:700px){#ward.asking #wardPug{display:none}}
+.go.sm{font-size:20px;padding:10px 18px;min-height:54px}.go.dbl{display:block;margin:0 auto 12px;background:#ffd23f;color:#4a3300;box-shadow:0 5px 0 #c99a12;font-size:19px}.go.dbl.hide{display:none}.dsub{display:block;font:800 13px Nunito,sans-serif;margin-top:3px}#start:disabled{opacity:.5;filter:grayscale(.4);animation:none}#again{white-space:nowrap;padding-left:24px;padding-right:24px}@media (max-height:700px){#menu .go.how3{margin-top:5px}}
 @keyframes pulse{0%,100%{box-shadow:0 5px 0 #c8456a}55%{box-shadow:0 5px 0 #c8456a,0 0 0 11px rgba(255,111,142,.22)}}
 #start{animation:pulse 2.1s ease-in-out infinite}
 #start:active{animation:none}
@@ -153,9 +153,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .wtile{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:6px 4px 8px;border-radius:14px;background:#fff;border:2px solid #e6dcc6;color:#22381a;font:800 14px Nunito,sans-serif}
 #wardPug,.wtile canvas{position:static;inset:auto;touch-action:auto;pointer-events:none}.wtile canvas{width:72px;height:54px}.wtile .wp{font-size:13px;color:var(--g);text-align:center;overflow-wrap:anywhere}.wtile.own{background:#e8f7ed;border-color:#bfe3cb}.wtile.on{border-color:var(--p);background:#fff0f3}.wtile.on .wp{color:var(--p)}
 .badge{position:relative}.badge::after{content:'';position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:#ff6f8e;box-shadow:0 0 0 2px #fff}
-.wtile.poor canvas,.wtile.lock canvas{opacity:.55}.buyask{flex:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;background:#fff;border:2px solid #e6dcc6;border-radius:16px;padding:6px 8px;margin:0 0 8px}.buyask.hide{display:none}.buyask #buyQ{grid-column:1;margin:0;text-align:left;font:400 18px/1.15 'Lilita One',sans-serif;color:#22381a}.buyask #buyMsg{grid-column:1;margin:0;font-size:13px;text-align:left;color:#e0455f;font-weight:800;opacity:1}.buyask #buyMsg:empty{display:none}.buyask .mrow{grid-column:2;grid-row:1 / span 2;gap:6px;flex-wrap:nowrap}.buyask .go.sm{min-height:44px;padding:6px 12px;margin:0;font-size:16px}#ward.asking .wbank{display:none}.buyask .go.ghost{display:inline-block}#buyYes:disabled{opacity:.45}@media (max-height:700px){#wardPug{width:96px;height:64px}.wcard .wh{font-size:26px}.wtabs{gap:5px;padding:4px}.wtabs button{min-height:44px;padding:5px 4px;font-size:14px}}#scrap{padding-top:72px}#scrap .card{max-height:calc(100dvh - 96px - var(--ad-h))}.stile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;border-radius:12px;background:#fff;border:2px solid #e6dcc6;color:#22381a;font:800 13px/1.2 Nunito,sans-serif;text-align:center;min-height:96px}.stile canvas{position:static;inset:auto;width:100%;height:auto;aspect-ratio:16/11;border-radius:8px;pointer-events:none}.stile.miss{background:#f3ead6;border-style:dashed;color:#b9a882;font:400 34px 'Lilita One',sans-serif}.wtile.shake{animation:wsh .35s}@keyframes wsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.wtile.poor canvas,.wtile.lock canvas{opacity:.55}.buyask{flex:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;background:#fff;border:2px solid #e6dcc6;border-radius:16px;padding:6px 8px;margin:0 0 8px}.buyask.hide{display:none}.buyask #buyQ{grid-column:1;margin:0;text-align:left;font:400 18px/1.15 'Lilita One',sans-serif;color:#22381a}.buyask #buyMsg{grid-column:1;margin:0;font-size:13px;text-align:left;color:#e0455f;font-weight:800;opacity:1}.buyask #buyMsg:empty{display:none}.buyask .mrow{grid-column:2;grid-row:1 / span 2;gap:6px;flex-wrap:nowrap}.buyask .go.sm{min-height:44px;padding:6px 12px;margin:0;font-size:16px}@media (max-height:700px){#ward.asking .wbank{display:none}}.buyask .go.ghost{display:inline-block}#buyYes:disabled{opacity:.45}@media (max-height:700px){#wardPug{width:96px;height:64px}.wcard .wh{font-size:26px}.wtabs{gap:5px;padding:4px}.wtabs button{min-height:44px;padding:5px 4px;font-size:14px}}#scrap{padding-top:72px}#scrap .card{max-height:calc(100dvh - 96px - var(--ad-h))}.stile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;border-radius:12px;background:#fff;border:2px solid #e6dcc6;color:#22381a;font:800 13px/1.2 Nunito,sans-serif;text-align:center;min-height:96px}.stile canvas{position:static;inset:auto;width:100%;height:auto;aspect-ratio:16/11;border-radius:8px;pointer-events:none}.stile.miss{background:#f3ead6;border-style:dashed;color:#b9a882;font:400 34px 'Lilita One',sans-serif}.wtile.shake{animation:wsh .35s}@keyframes wsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #wardDone{flex:none;align-self:center;padding:10px 48px;min-height:50px}
-@media (max-height:700px){#wardPug{width:105px;height:70px}.wcard .wh{font-size:26px}}#best1:not(:empty)+#menuBank:not(:empty)::before{content:'  ·  ';white-space:pre}
+@media (max-height:700px){#wardPug{width:105px;height:70px}.wcard .wh{font-size:26px}}#best1:not(:empty)+#menuBank:not(:empty)::before,#dailySub:not(.hide)+#best1:empty+#menuBank:not(:empty)::before{content:'  ·  ';white-space:pre}
 @media (max-height:860px){#menuPug{width:96px!important;height:96px!important}.ov.title{padding-top:62px}.logo .l1{font-size:clamp(40px,11vw,52px)}.strap{margin-top:8px;font-size:15px}.modes{margin-bottom:8px}.go.big{padding:12px 52px;min-height:56px}.lbw.mini h3{margin:6px 0 2px}.lbw.mini .lb{height:96px}}
 @media (max-height:700px){#menuPug{width:52px!important;height:52px!important}.logo .l1{font-size:38px}.lbw.mini .lb li{padding:4px 10px;height:30px;box-sizing:border-box}.lbw.mini .lb{height:90px}}
 .srow label{font-weight:800;font-size:16px;color:#3c5e28}
@@ -168,7 +168,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <button class="gear-btn" id="settBtn" aria-label="Open settings"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button>
 <header class="logo"><div class="l1">Pickle's Dash</div><div class="strap">Tiny legs. Mighty snorts.</div></header>
 <canvas id="menuPug" width="320" height="320" style="position:static;inset:auto;width:160px;height:160px;display:block;margin:0 auto 4px"></canvas>
-<div class="bottom"><div class="modes" id="modes"><button data-m="easy" aria-pressed="false">Easy</button><button data-m="std" aria-pressed="false">Standard</button><button data-m="daily" aria-pressed="false">Daily</button></div><br><button class="go big" id="start">Play</button><p class="small best"><span id="best1"></span><span id="dailySub" class="hide"></span><span id="menuBank"></span></p><p class="gift hide" id="giftMsg"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> 150 <svg class="ic" aria-hidden="true"><use href="#i-pk"/></svg> to start you off! Spend them in the Wardrobe</p><div class="mrow"><button class="go how3" id="howBtn">? How to play</button><button class="go how3" id="wardBtn"><svg class="ic" aria-hidden="true"><use href="#i-hat"/></svg> Wardrobe</button><button class="go how3" id="scrapBtn"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg> Postcards</button></div>
+<div class="bottom"><div class="modes" id="modes"><button data-m="easy" aria-pressed="false">Easy</button><button data-m="std" aria-pressed="false">Standard</button><button data-m="daily" aria-pressed="false">Daily</button></div><br><button class="go big" id="start">Play</button><p class="small best"><span id="dailySub" class="hide"></span><span id="best1"></span><span id="menuBank"></span></p><p class="gift hide" id="giftMsg"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> 150 <svg class="ic" aria-hidden="true"><use href="#i-pk"/></svg> to start you off! Spend them in the Wardrobe</p><div class="mrow"><button class="go how3" id="howBtn">? How to play</button><button class="go how3" id="wardBtn"><svg class="ic" aria-hidden="true"><use href="#i-hat"/></svg> Wardrobe</button><button class="go how3" id="scrapBtn"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg> Postcards</button></div>
 <div class="lbw mini hide" id="lbMenuWrap"><h3 id="lbH">Top pups</h3><ol class="lb" id="lbMenu"></ol></div></div></div>
 <div class="ov hide" id="howto"><div class="card"><h2>How to play</h2>
 <ul class="how2">
@@ -189,7 +189,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="ov hide" id="pause"><div class="card"><h2>Paused</h2><button class="go" id="resumeBtn" style="width:100%">Resume</button><button class="go sm ghost" id="quitBtn" style="width:100%;margin-top:12px">Menu</button><p class="small" style="margin:16px 0 0">Leaving keeps the pickles you grabbed this run.</p></div></div>
 <div class="ov hide" id="dailyInfo"><div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg> Daily Dash</h2><p id="dailyTxt" style="font-weight:700;line-height:1.4;margin:0 0 16px">A short tour abroad, the same for everyone. Finish the course to win its postcard, then keep going round for a bigger score. 3 goes a day<span id="dailyAdTxt"> (watch an ad for 1 more)</span>. Your best goes on today's board.</p><button class="go" id="dailyPlay" style="width:100%">Play</button><button class="linkbtn" id="dailyClose">Back</button></div></div>
 <div class="ov hide" id="comic"><div class="card ccard"><canvas id="comicC" width="640" height="480"></canvas><p id="comicT"></p><p class="small chint">Tap to carry on</p><button class="linkbtn" id="comicSkip">Skip</button></div></div>
-<div class="ov hide" id="pugCard" role="dialog" aria-labelledby="pugName"><div class="card"><h2 id="pugName"></h2><canvas id="pugCv" width="360" height="240"></canvas><p class="small" id="pugScore"></p><button class="go" id="pugDone">Close</button></div></div>
+<div class="ov hide" id="pugCard" role="dialog" aria-modal="true" aria-labelledby="pugName"><div class="card"><h2 id="pugName"></h2><canvas id="pugCv" width="360" height="240"></canvas><p class="small" id="pugScore"></p><button class="go" id="pugDone">Close</button></div></div>
 <div class="ov hide" id="settings"><div class="card" style="max-width:340px;padding:24px 20px"><h2 style="margin:0 0 20px;font-size:22px"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg> Settings</h2>
 <div class="srow"><label>Sound effects</label><button class="tog" id="settSfx" role="switch" aria-checked="true" aria-label="Sound effects toggle"></button></div>
 <div class="srow"><label>Music</label><button class="tog" id="settMus" role="switch" aria-checked="true" aria-label="Music toggle"></button></div>
@@ -220,7 +220,7 @@ let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,speed,scrollX=0,shake=0,fl
 let daily=false,runDay='',zOff=0,pick='std';
 let cardZ=-1,runCards=[];
 /* the weather cat pops up three points before a pickle storm */
-let wcat=null;let skyS=0;let overDue=false,overTO=0,restT=0;
+let wcat=null;let dailyDone=false;let skyS=0;let overDue=false,overTO=0,restT=0;
 const SNAP=document.createElement('canvas');let snapA=0,snapT=0;
 let best=0,lastRunMs=0,famCardOn=false,catSmug=false,continued=false,dblUsed=false,runUn=[];
 /* the story: a seagull pinched the squeaky pickle; it crosses the sky with it until Pickle gets home and catches it */
@@ -276,9 +276,9 @@ function haptic(ms){if(!hapticOn)return;if(IS_NATIVE)nativeHaptic(Array.isArray(
 /* difficulty: 0-50 ramps one lever at a time (unchanged since launch). 50-2000 tightens very gently (gap -12, speed +15),
    checked by a perfect-play bot that survives to 2000. After 2000 it closes fast: by about 2550 no bot can get through. */
 const ramp=(s,a,b,v0,v1)=>v0+(v1-v0)*clamp((s-a)/(b-a),0,1);
-function diff(at=score){const m=MODES[runMode()],s=at*m.ramp,x=ramp(s,2000,2600,0,1);return{swing:ramp(s,0,20,80,150)+ramp(s,50,2000,0,20)+x*80,gap:ramp(s,20,30,180,160)-ramp(s,40,50,0,16)-ramp(s,50,2000,0,12)-x*110+m.gapAdd,speed:ramp(s,30,40,165,190)+ramp(s,50,2000,0,15)+x*120,spacing:ramp(s,40,50,250,232),gull:ramp(s,20,50,.12,.25)+ramp(s,50,300,0,.1)}}
+function diff(at=score){if(daily)at=Math.min(at,30);const m=MODES[runMode()],s=at*m.ramp,x=ramp(s,2000,2600,0,1);return{swing:ramp(s,0,20,80,150)+ramp(s,50,2000,0,20)+x*80,gap:ramp(s,20,30,180,160)-ramp(s,40,50,0,16)-ramp(s,50,2000,0,12)-x*110+m.gapAdd,speed:ramp(s,30,40,165,190)+ramp(s,50,2000,0,15)+x*120,spacing:ramp(s,40,50,250,232),gull:ramp(s,20,50,.12,.25)+ramp(s,50,300,0,.1)}}
 /* a bird sits above or below the line between two gaps; after 50 it sits a little nearer and on steeper lines too */
-function birdAt(D,gh,sc,gy,ny,rnd){if(!(sc>=20&&Math.abs(ny-gy)<(sc<50?70:80)&&rnd()<D.gull))return null;const my=(gy+ny)/2,off=gh/2+(sc<50?46:34);let by=rnd()<.5?my-off:my+off;if(by<70||by>GROUND-90)by=2*my-by;return by>=70&&by<=GROUND-90?by:null}
+function birdAt(D,gh,sc,gy,ny,rnd){const late=sc*MODES[runMode()].ramp>50;if(!(sc>=20&&Math.abs(ny-gy)<(late?80:70)&&rnd()<D.gull))return null;const my=(gy+ny)/2,off=gh/2+(late?34:46);let by=rnd()<.5?my-off:my+off;if(by<70||by>GROUND-90)by=2*my-by;return by>=70&&by<=GROUND-90?by:null}
 const MODES={easy:{hearts:5,gapAdd:28,ramp:.6},std:{hearts:1,gapAdd:0,ramp:1}};
 let mode='std';try{if(localStorage.getItem('pickleMode')==='easy')mode='easy'}catch(e){}
 function bestKey(){return mode==='easy'?'pickleFlapBestEasy':'pickleBest1Hit'}
@@ -293,7 +293,7 @@ function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15
 function hashDay(d){let h=2166136261;for(let i=0;i<d.length;i++){h^=d.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 const dayKey=()=>new Date().toISOString().slice(0,10),runMode=()=>daily?'std':mode;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mod=(a,b)=>((a%b)+b)%b;
-function reset(){skyS=0;overDue=false;clearTimeout(overTO);if(state==='menu'||state==='dead'||state==='pause')snapScene();wcat=null;P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];gRand=Math.random;cRand=daily?mulberry32(hashDay(runDay)^0x5bd1e995):Math.random;jn=0;zOff=0;zone=prevZone=daily?zoneFor(0):0;zBlend=1;cardZ=-1;runCards=[];cat=null;catCd=10+(cRand()*8|0);catN=0;rain=cRand()<RAIN_P?{at:15+(cRand()*46|0),t:-1,left:RAIN_N,rnd:daily?mulberry32(hashDay(runDay)^0x2545f491):Math.random}:null;hp=MODES[runMode()].hearts;hurtT=0;power=0;runTreats=0;thief=null;toy=null;hasToy=false;score=0;pickles=0;wheeze=0;speed=165;continued=false;dblUsed=false;$('ovDblMsg').classList.add('hide');scrollX=0;zAt.length=0;zAt[zone]=0;shake=0;flash=0;deadT=0}
+function reset(){dailyDone=false;skyS=0;overDue=false;clearTimeout(overTO);if(state==='menu'||state==='dead'||state==='pause')snapScene();wcat=null;P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];gRand=Math.random;cRand=daily?mulberry32(hashDay(runDay)^0x5bd1e995):Math.random;jn=0;zOff=0;zone=prevZone=daily?zoneFor(0):0;zBlend=1;cardZ=-1;runCards=[];cat=null;catCd=10+(cRand()*8|0);catN=0;rain=cRand()<RAIN_P?{at:15+(cRand()*46|0),t:-1,left:RAIN_N,rnd:daily?mulberry32(hashDay(runDay)^0x2545f491):Math.random}:null;hp=MODES[runMode()].hearts;hurtT=0;power=0;runTreats=0;thief=null;toy=null;hasToy=false;score=0;pickles=0;wheeze=0;speed=165;continued=false;dblUsed=false;$('ovDblMsg').classList.add('hide');scrollX=0;zAt.length=0;zAt[zone]=0;shake=0;flash=0;deadT=0}
 reset();
 
 /* ---------- sound ---------- */
@@ -417,7 +417,7 @@ function drawIcons(){for(const c of document.querySelectorAll('.how2 canvas')){c
 /* while hovering (title, wardrobe, Tap to snort) she flaps once per bob, centred on its lowest point, so it reads as a stroke that lifts her */
 function hoverFlapT(){return mod(t-Math.PI/10+.08,2*Math.PI/5)}
 function drawMenuPug(){const c=$("menuPug");if(!c)return;const k=c.getContext("2d"),old=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,320,320);k.setTransform(2.6,0,0,2.6,0,0);const flapT=hoverFlapT(),rot=Math.sin(t*5)*.08,bob=Math.sin(t*5)*3;drawPickle(61,60+bob,rot,flapT,false,false);ctx=old}
-function play(){if(state==='dead')lbLeave();famCardOn=false;catSmug=false;$('cont').classList.add('hide');A();$('howto').classList.add('hide');if(lbOn)lbLoad();$('menu').classList.add('hide');$('over').classList.add('hide');reset();state='ready';updExit();syncBanner()}
+function play(){closePug();if(state==='dead')lbLeave();famCardOn=false;catSmug=false;$('cont').classList.add('hide');A();$('howto').classList.add('hide');if(lbOn)lbLoad();$('menu').classList.add('hide');$('over').classList.add('hide');reset();state='ready';updExit();syncBanner()}
 function hitRect(cx,cy,r,x1,y1,x2,y2){const nx=clamp(cx,x1,x2),ny=clamp(cy,y1,y2);return(cx-nx)**2+(cy-ny)**2<r*r}
 
 /* a rain pickle comes in from the right edge, in open air, falling slowly so it reaches her at a height she can fly to */
@@ -434,7 +434,7 @@ function update(dt){
  scrollX+=speed*dt;if(gulls.length)tipOnce('bird','Dodge the birds!');
  if(jars[jars.length-1].x<LW+40-D.spacing)jars.push(newJar(jars[jars.length-1].x+D.spacing));
  for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat&&!wcat){catN++;cat={t:0,done:false,state:'sit',kind:catN%2?'treat':'carrot'};catCd=12+(cRand()*6|0);sfx.meow()}const z=zoneFor(score+zOff);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(!hasToy&&!daily){if(ZONES[z].leg==='home')startThief(true);else if(ZONES[z].rg!==ZONES[prevZone].rg)startThief(false)}}}}
- jars=jars.filter(j=>j.x>-120);if(zone!==cardZ){cardZ=zone;winCard(ZONES[zone].id)}if(daily&&score>=DAILY.len)winDaily(DAILY.c);
+ jars=jars.filter(j=>j.x>-120);if(zone!==cardZ){cardZ=zone;winCard(ZONES[zone].id)}if(daily&&!dailyDone&&score>=DAILY.len){dailyDone=true;winDaily(DAILY.c)}
  if(rain&&rain.t<0&&!rain.warned&&score>=rain.at-3&&!cat){rain.warned=true;wcat={t:0,say:'Pickle storm ahead!'};sfx.meow()}
  if(wcat){wcat.t+=dt;if(wcat.t>2.6)wcat=null}
  if(rain&&rain.t<0&&rain.warned&&!wcat&&score>=rain.at){rain.t=0;txt("It's raining pickles!",LW/2,210,'#c8f59a',34,2.4);tipOnce('rain','Pickle rain! Every one is worth 1 pickle');sfx.zone()}
@@ -550,8 +550,9 @@ function bgDomes_dome(cx,base,r,h){const ry=r*h;ctx.save();ctx.beginPath();ctx.e
   for(let j=0;j<5;j++){const a=-Math.PI*.95+j*Math.PI*.22;ell(px+2+Math.cos(a)*10,base-ph+Math.sin(a)*4+3,11,3.4,'#5aa05a',a)}}
  for(let k=0;k<8;k++)circ(cx-r+k*r/3.5,base-2,r*.16,k%2?'#62a55c':'#73b766');
  ctx.fillStyle='rgba(236,246,248,.45)';ctx.fillRect(cx-r,base-ry,r*2,ry);
- const s=r/5.2,dy=s*Math.sqrt(3);let n=0;ctx.strokeStyle='#ffffff';ctx.lineWidth=1.6;
- for(let i=-1;i*s*1.5<r*2+s;i++)for(let j=-1;j*dy<ry+dy;j++){const hx=cx-r+i*s*1.5,hy=base-j*dy-(i%2?dy/2:0);ctx.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;ctx.lineTo(hx+Math.cos(a)*s,hy+Math.sin(a)*s)}ctx.closePath();if(hash(i*31+j*7+r)<.18){ctx.fillStyle='rgba(255,255,255,.55)';ctx.fill()}ctx.stroke()}
+ const s=r/5.2,dy=s*Math.sqrt(3),lit=new Path2D(),all=new Path2D();
+ for(let i=-1;i*s*1.5<r*2+s;i++)for(let j=-1;j*dy<ry+dy;j++){const hx=cx-r+i*s*1.5,hy=base-j*dy-(i%2?dy/2:0),on=hash(i*31+j*7+r)<.18;for(let k=0;k<6;k++){const a=k*Math.PI/3,px=hx+Math.cos(a)*s,py=hy+Math.sin(a)*s;k?all.lineTo(px,py):all.moveTo(px,py);if(on)k?lit.lineTo(px,py):lit.moveTo(px,py)}all.closePath();if(on)lit.closePath()}
+ ctx.fillStyle='rgba(255,255,255,.55)';ctx.fill(lit);ctx.strokeStyle='#ffffff';ctx.lineWidth=1.6;ctx.stroke(all)
  ctx.restore();ctx.strokeStyle='#e8eef0';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(cx,base,r,ry,0,Math.PI,0);ctx.stroke()}
 /* giant bubble-shaped greenhouse domes made of hexagon panels, nestled in the bottom of a green terraced pit, jungle plants peeping through the glass */
 function bgDomes(z){sky(26);sun(LW*.78,104,30,'#ffe9a0','rgba(255,236,170,.35)');clouds('rgba(255,255,255,.9)');
@@ -1272,7 +1273,7 @@ const zoneFor=s=>{if(daily)return DAILY.zones[Math.floor((s%DAILY.len)/15)];if(s
 const sm=(a,b,v)=>clamp((v-a)/(b-a),0,1);
 function skyTint(s){if(daily)return null;const s0=ZSTART[zoneIndex('downs')+1];if(s<s0)return null;if(s>=ZLOOP)return{sun:0,night:1,dawn:0};
  const p=((s-s0)%300)/300,sun=sm(.5,.6,p)*(1-sm(.68,.74,p)),dawn=sm(.86,.9,p)*(1-sm(.95,1,p));let night=sm(.66,.74,p)*(1-sm(.86,.92,p));
- night=Math.max(night,sm(ZLOOP-90,ZLOOP,s));return{sun:+sun.toFixed(3),night:+night.toFixed(3),dawn:+dawn.toFixed(3)}}
+ night=Math.max(night,sm(ZLOOP-150,ZLOOP-60,s));return{sun:+sun.toFixed(3),night:+night.toFixed(3),dawn:+dawn.toFixed(3)}}
 function drawSkyTint(ground){const k=skyTint(skyS);if(!k)return;const y0=ground?GROUND:0,y1=ground?GH:GROUND,f=ground?.6:1;
  if(k.sun){ctx.fillStyle=`rgba(255,120,60,${.2*k.sun*f})`;ctx.fillRect(0,y0,LW,y1-y0)}
  if(k.dawn){ctx.fillStyle=`rgba(255,150,175,${.16*k.dawn*f})`;ctx.fillRect(0,y0,LW,y1-y0)}
@@ -2240,8 +2241,8 @@ const cleanName=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,
 function lbName(){try{return localStorage.getItem('pickleName')||cleanName(localStorage.getItem('pickleInitials'))}catch(e){return''}}
 function lbBests(){try{return JSON.parse(localStorage.getItem('pickleLbBest')||'{}')||{}}catch(e){return{}}}
 const lbKey=r=>r.daily?'d:'+r.day:r.mode;
-/* a Daily Dash posts to the board of the day it started on, even if it ends after midnight */
-const lbQuery=()=>daily?'mode=daily&day='+runDay:pick==='daily'?'mode=daily&day='+dayKey():'mode='+mode;
+/* the title board follows the chip, never the run in progress (a Daily started from a Standard card keeps the Standard board) */
+const lbQuery=()=>pick==='daily'?'mode=daily&day='+dayKey():'mode='+mode;
 async function lbFetch(opts={},q='mode='+mode){const c=new AbortController(),tm=setTimeout(()=>c.abort(),5000);
  try{const r=await fetch(LB_BASE+'?'+q,{...opts,signal:c.signal,headers:{'Content-Type':'application/json'}});let j={};try{j=await r.json()}catch(e){}return{ok:r.ok,status:r.status,j}}finally{clearTimeout(tm)}}
 /* a board row opens a card with that player's pug in what they wore (old rows: a plain pug) */
@@ -2250,15 +2251,18 @@ function drawPugAs(wear){const keep=W8,w={...WEAR0};for(const c in WEAR0)if(wear
  const c=$('pugCv'),k=c.getContext('2d'),old=ctx;ctx=k;try{k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,360,240);k.setTransform(2.4,0,0,2.4,0,0);const tr=w.trail&&itemFor('trail',w.trail)?w.trail:null;
   if(tr){let ps=[];for(let i=0;i<5;i++){const q=trailParts(tr,92-i*7,52);for(const p of q){p.x+=p.vx*i*.03;p.y+=p.vy*i*.03;p.life=.7-i*.1}ps=ps.concat(q)}for(const p of ps)partShape(p)}
   drawPickle(92,52,0,.3,false,false)}finally{ctx=old;W8=keep}}
-function openPug(r){$('pugName').textContent=r.initials;$('pugScore').textContent=r.score+' points';$('pugCard').classList.remove('hide');drawPugAs(r.wear);$('pugDone').focus()}
-function closePug(){$('pugCard').classList.add('hide')}
+function openPug(r){pugFrom=document.activeElement;$('pugName').textContent=r.initials;$('pugScore').textContent=r.score+' points';$('pugCard').classList.remove('hide');drawPugAs(r.wear);$('pugDone').focus()}
+function closePug(){const e=$('pugCard');if(!e||e.classList.contains('hide'))return;e.classList.add('hide');if(pugFrom&&document.contains(pugFrom))pugFrom.focus();pugFrom=null}
+let pugFrom=null;
 function lbRender(){$('lbMenuWrap').classList.toggle('hide',!lbOn);$('lbH').textContent=pick==='daily'?"Today's board":'Top pups · '+(mode==='easy'?'Easy':'Standard');
- for(const id of['lbMenu','lbOver']){const ol=$(id);ol.textContent='';const rows=id==='lbOver'&&daily?lbDayTop:lbTop;
-  rows.forEach((r,i)=>{const li=document.createElement('li');if(r.id===lbMine)li.className='me';li.setAttribute('role','button');li.tabIndex=0;li.setAttribute('aria-label',r.initials+', '+r.score+': see their pug');li.onclick=()=>openPug(r);li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPug(r)}};const a=document.createElement('span');a.textContent=(i+1)+'. '+r.initials;const b=document.createElement('b');b.textContent=r.score;li.append(a,b);ol.append(li)});
+ for(const id of['lbMenu','lbOver']){const ol=$(id);ol.textContent='';const rows=id==='lbOver'?(daily?lbDayTop:lbTop):pick==='daily'?lbPickDay:lbTop;
+  rows.forEach((r,i)=>{const li=document.createElement('li');if(r.id===lbMine)li.className='me';li.setAttribute('role','button');li.tabIndex=0;li.setAttribute('aria-label',r.initials+', '+r.score+': see their pug');li.onclick=()=>openPug(r);li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openPug(r)}};const a=document.createElement('span');a.textContent=(i+1)+'. '+r.initials;const b=document.createElement('b');b.textContent=r.score;li.append(a,b);ol.append(li)});
   if(!rows.length){const li=document.createElement('li');li.textContent='No scores yet. Be the first!';ol.append(li)}
   const me=ol.querySelector('.me');ol.scrollTop=me?me.offsetTop-(ol.clientHeight-me.offsetHeight)/2:0}
 }
-async function lbLoad(){try{const {ok,j}=await lbFetch();if(ok&&Array.isArray(j.top)){lbOn=true;lbTop=j.top;lbRender()}}catch(e){lbOn=false}}
+/* the title board: Easy/Standard into lbTop, today's board into lbPickDay when the Daily chip is on; a late answer for another chip is dropped */
+let lbPickDay=[];
+async function lbLoad(){const p=pick;try{const {ok,j}=await lbFetch({},lbQuery());if(p!==pick)return;if(ok&&Array.isArray(j.top)){lbOn=true;if(p==='daily')lbPickDay=j.top;else lbTop=j.top;lbRender()}}catch(e){lbOn=false}}
 function say(id,t,err){const e=$(id);e.textContent=t;e.classList.toggle('err',!!err)}
 function lbAfterRun(nb){lbSent=false;$('lbMsg').classList.remove('err');lbRun={score,dur:lastRunMs/1000,daily,day:runDay,mode};$('lbMsg').textContent='';$('save').disabled=false;$('lbForm').classList.add('hide');$('lbOverH').classList.add('hide');
  if(daily){$('lbOver').classList.add('hide');lbDayTop=[];lbDayAfterRun();return}
@@ -2356,7 +2360,7 @@ async function doubleUp(){if(adBusy||dblUsed||!ads||!rewardReady)return;dblUsed=
  if(ok&&rewardEarned){const n=pickles|0;bankRun(n);ST.earned+=n;saveStats();$('ovP').innerHTML='+'+2*n+' '+ic('pk')+' · '+W8.bank+' to spend';runUn=runUn.concat(goalUnlocks());sayUnlocks(runUn);updBank();sfx.cheer();haptic(20)}
  else{$('ovDblMsg').textContent='No pickles this time';$('ovDblMsg').classList.remove('hide')}}
 /* game-over card → title screen, leaving the run behind */
-function overToMenu(){if(adBusy)return;lbLeave();famCardOn=false;catSmug=false;$('over').classList.add('hide');daily=false;reset();state='menu';$('menu').classList.remove('hide');updBank();updDailyBtn();updExit();syncBanner()}
+function overToMenu(){if(adBusy)return;closePug();lbLeave();famCardOn=false;catSmug=false;$('over').classList.add('hide');daily=false;reset();state='menu';$('menu').classList.remove('hide');updBank();updDailyBtn();updExit();syncBanner()}
 async function again(){if(adBusy)return;lbLeave();sinceInter++;let games=0;try{games=+localStorage.getItem('pickleGames')||0}catch(e){}
  if(ads&&!noAds&&interReady&&games>=INTER_AFTER_GAMES&&sinceInter>=INTER_EVERY&&Date.now()-lastFullAd>=INTER_GAP){adBusy=true;interReady=false;sinceInter=0;
   await fullAd(()=>ads.showInterstitial(),['interstitialAdDismissed','interstitialAdFailedToShow']);adBusy=false;loadInter()}
@@ -2387,7 +2391,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){updDailyB
 
 /* ---------- input ---------- */
 stage.addEventListener('pointerdown',e=>{if(e.target!==cv)return;e.preventDefault();A();flap()});
-addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter'){if(e.target.id==='nameIn')nameSave();else lbSave(false)}return}if(e.code==='Escape'&&!$('pugCard').classList.contains('hide')){closePug();return}if(e.code==='Escape'){if(state==='pause')resumeRun();else pauseRun();return}if(!['Space','ArrowUp','KeyW','Enter'].includes(e.code))return;e.preventDefault();if(comicOpen){if(!e.repeat)comicNext();return}if(e.repeat||state==='pause'||['cont','ward','scrap','dailyInfo','settings'].some(id=>!$(id).classList.contains('hide')))return;A();
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter'){if(e.target.id==='nameIn')nameSave();else lbSave(false)}return}if(!$('pugCard').classList.contains('hide')){if(e.code==='Escape'){closePug();return}if(['Space','Enter'].includes(e.code)&&document.activeElement===$('pugDone')){e.preventDefault();closePug()}return}if(e.code==='Escape'){if(state==='pause')resumeRun();else pauseRun();return}if(!['Space','ArrowUp','KeyW','Enter'].includes(e.code))return;e.preventDefault();if(comicOpen){if(!e.repeat)comicNext();return}if(e.repeat||state==='pause'||['cont','ward','scrap','dailyInfo','settings'].some(id=>!$(id).classList.contains('hide')))return;A();
  if(state==='menu')playFromMenu();else if(state==='dead'){if(!$('over').classList.contains('hide'))again()}else flap()});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 /* leaving the app mid-run freezes Pickle in place; a tap carries on */
@@ -2491,7 +2495,7 @@ function openComic(name,after){comicOpen=true;comicName=name;comicI=0;comicAfter
 function closeComic(skipped){if(!comicOpen)return;comicOpen=false;$('comic').classList.add('hide');const a=comicAfter;comicAfter=null;if(a)a(skipped);syncBanner()}
 function comicNext(){if(!comicOpen||performance.now()<comicReadyAt)return;if(++comicI>=COMICS[comicName].length)closeComic(false);else showPanel()}
 /* the opening comic plays once, the first time Play is tapped; after that Play goes straight to the game */
-function playFromMenu(){if(pick==='daily'){dailyFromMenu();return}daily=false;let seen=false;try{seen=localStorage.getItem('pickleIntro')==='1'}catch(e){}if(seen){play();return}try{localStorage.setItem('pickleIntro','1')}catch(e){}A();openComic('intro',sk=>{let h=false;try{h=localStorage.getItem('pickleHow')==='1'}catch(e){}if(h){play();if(!sk)flap();return}try{localStorage.setItem('pickleHow','1')}catch(e){}showHow(true)})}
+function playFromMenu(){daily=false;let seen=false;try{seen=localStorage.getItem('pickleIntro')==='1'}catch(e){}if(pick==='daily'&&seen){dailyFromMenu();return}if(seen){play();return}try{localStorage.setItem('pickleIntro','1')}catch(e){}A();openComic('intro',sk=>{let h=false;try{h=localStorage.getItem('pickleHow')==='1'}catch(e){}if(h){play();if(!sk)flap();return}try{localStorage.setItem('pickleHow','1')}catch(e){}showHow(true)})}
 $('comic').addEventListener('click',()=>{A();comicNext()});$('comicSkip').addEventListener('click',e=>{e.stopPropagation();closeComic(true)});
 $('settStory').addEventListener('click',()=>openComic('intro',()=>$('settings').classList.remove('hide')));$('settEnd').addEventListener('click',()=>openComic('ending',()=>$('settings').classList.remove('hide')));
 
@@ -2502,7 +2506,7 @@ $('settSfx').addEventListener('click',()=>{setSfx(!sfxOn);$('settSfx').setAttrib
 $('settMus').addEventListener('click',()=>{setMusic(!musicOn);$('settMus').setAttribute('aria-checked',String(musicOn))});
 $('settHap').addEventListener('click',()=>{hapticOn=!hapticOn;try{localStorage.setItem('pickleHaptic',hapticOn?'on':'off')}catch(e){}$('settHap').setAttribute('aria-checked',String(hapticOn));haptic(30)});
 /* the chips: Easy and Standard set the run rules and are remembered; Daily picks today's course (and Today's board) */
-function setMode(m){pick=m;if(m!=='daily'){mode=m;try{localStorage.setItem('pickleMode',m)}catch(e){}}for(const b of document.querySelectorAll('#modes button')){const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}loadBest();$('best1').textContent=best>0?`Best: ${best}`:'';$('best1').classList.toggle('hide',m==='daily');updDailyBtn();lbTop=[];lbRender();lbLoad()}
+function setMode(m){pick=m;if(m!=='daily'){mode=m;try{localStorage.setItem('pickleMode',m)}catch(e){}}for(const b of document.querySelectorAll('#modes button')){const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}loadBest();$('best1').textContent=m!=='daily'&&best>0?`Best: ${best}`:'';updDailyBtn();if(m==='daily')lbPickDay=[];else lbTop=[];lbRender();lbLoad()}
 for(const b of document.querySelectorAll('#modes button'))b.addEventListener('click',()=>setMode(b.dataset.m));
 loadWard();loadStats();giveGift();newLooks=goalUnlocks();updBank();setMode(mode);
 requestAnimationFrame(frame);
