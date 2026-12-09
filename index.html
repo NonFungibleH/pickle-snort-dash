@@ -107,7 +107,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .logo .l2{font-size:clamp(36px,11vw,52px)}
 .strap{display:inline-block;margin-top:14px;background:var(--p);color:#fff;font-weight:800;font-size:17px;padding:8px 16px;border-radius:999px;transform:rotate(-3deg);box-shadow:0 4px 0 #c8456a}
 @keyframes bob{50%{transform:translateY(-6px)}}
-.bottom{width:100%;max-width:340px;text-align:center}
+.bottom{width:100%;max-width:340px;text-align:center}#menuPug{--pug:240px;flex:0 1 var(--pug);height:var(--pug);max-height:var(--pug);min-height:64px;width:auto;aspect-ratio:1}
 .go.big{font-size:30px;padding:16px 56px;min-height:64px}
 .how{margin:14px 0 4px;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4);font-size:15px}
 .small.best{display:table;color:#22381a;background:#fff8ea;font-weight:800;padding:4px 14px;border-radius:999px;margin:8px auto;opacity:1;box-shadow:0 3px 0 rgba(0,0,0,.18)}.best:not(:has(span:not(:empty):not(.hide))){display:none}.gift{display:inline-block;margin:0 0 8px;padding:6px 14px;border-radius:999px;background:#fff8ea;color:#22381a;font-weight:800;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.18)}.gift.hide{display:none}
@@ -158,8 +158,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .wtile.poor canvas,.wtile.lock canvas{opacity:.55}.buyask{flex:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;background:#fff;border:2px solid #e6dcc6;border-radius:16px;padding:6px 8px;margin:0 0 8px}.buyask.hide{display:none}.buyask #buyQ{grid-column:1;margin:0;text-align:left;font:400 18px/1.15 'Lilita One',sans-serif;color:#22381a}.buyask #buyMsg{grid-column:1;margin:0;font-size:13px;text-align:left;color:#e0455f;font-weight:800;opacity:1}.buyask #buyMsg:empty{display:none}.buyask .mrow{grid-column:2;grid-row:1 / span 2;gap:6px;flex-wrap:nowrap}.buyask .go.sm{min-height:44px;padding:6px 12px;margin:0;font-size:16px}@media (max-height:700px){#ward.asking .wbank{display:none}}.buyask .go.ghost{display:inline-block}#buyYes:disabled{opacity:.45}@media (max-height:700px){#wardPug{width:96px;height:64px}.wcard .wh{font-size:26px}.wtabs{gap:5px;padding:4px}.wtabs button{min-height:44px;padding:5px 4px;font-size:14px}}#scrap{padding-top:72px}#scrap .card{max-height:calc(100dvh - 96px - var(--ad-h))}.stile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;border-radius:12px;background:#fff;border:2px solid #e6dcc6;color:#22381a;font:800 13px/1.2 Nunito,sans-serif;text-align:center;min-height:96px}.stile canvas{position:static;inset:auto;width:100%;height:auto;aspect-ratio:16/11;border-radius:8px;pointer-events:none}.stile.miss{background:#f3ead6;border-style:dashed;color:#b9a882;font:400 34px 'Lilita One',sans-serif}.wtile.shake{animation:wsh .35s}@keyframes wsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #wardDone{flex:none;align-self:center;padding:10px 48px;min-height:50px}
 @media (max-height:700px){#wardPug{width:105px;height:70px}.wcard .wh{font-size:26px}}#best1:not(:empty)+#menuBank:not(:empty)::before,#dailySub:not(.hide)+#best1:empty+#menuBank:not(:empty)::before{content:'  ·  ';white-space:pre}
-@media (max-height:860px){#menuPug{width:96px!important;height:96px!important}.ov.title{padding-top:62px}.logo .l1{font-size:clamp(40px,11vw,52px)}.strap{margin-top:8px;font-size:15px}.modes{margin-bottom:8px}.go.big{padding:12px 52px;min-height:56px}.lbw.mini h3{margin:6px 0 2px}.lbw.mini .lb{height:96px}}
-@media (max-height:700px){#menuPug{width:52px!important;height:52px!important}.logo .l1{font-size:38px}.lbw.mini .lb li{padding:4px 10px;height:30px;box-sizing:border-box}.lbw.mini .lb{height:90px}}
+@media (max-height:860px){#menuPug{--pug:180px}.ov.title{padding-top:62px}.logo .l1{font-size:clamp(40px,11vw,52px)}.strap{margin-top:8px;font-size:15px}.modes{margin-bottom:8px}.go.big{padding:12px 52px;min-height:56px}.lbw.mini h3{margin:6px 0 2px}.lbw.mini .lb{height:96px}}
+@media (max-height:700px){#menuPug{--pug:120px}.logo .l1{font-size:38px}.lbw.mini .lb li{padding:4px 10px;height:30px;box-sizing:border-box}.lbw.mini .lb{height:90px}}
 .srow label{font-weight:800;font-size:16px;color:#3c5e28}
 .go.danger{background:transparent;color:#b02020;border:2px solid rgba(180,30,30,.4);box-shadow:none;font-size:15px;padding:9px 18px;min-height:44px}
 .go.danger:active{transform:translateY(2px);background:rgba(220,30,30,.07);box-shadow:none}
@@ -169,12 +169,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="ov title" id="menu">
 <button class="gear-btn" id="settBtn" aria-label="Open settings"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button>
 <header class="logo"><div class="l1">Pickle's Dash</div><div class="strap">Tiny legs. Mighty snorts.</div></header>
-<canvas id="menuPug" width="320" height="320" style="position:static;inset:auto;width:160px;height:160px;display:block;margin:0 auto 4px"></canvas>
+<canvas id="menuPug" width="480" height="480" role="button" aria-label="Pickle: tap to open the Wardrobe" style="position:static;inset:auto;display:block;margin:0 auto 4px;cursor:pointer"></canvas>
 <div class="bottom"><div class="modes" id="modes"><button data-m="easy" aria-pressed="false">Easy</button><button data-m="std" aria-pressed="false">Standard</button><button data-m="daily" class="dchip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg> Daily</button></div><br><button class="go big" id="start">Play</button><p class="small best"><span id="dailySub" class="hide"></span><span id="best1"></span><span id="menuBank"></span></p><p class="gift hide" id="giftMsg"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> 150 <svg class="ic" aria-hidden="true"><use href="#i-pk"/></svg> to start you off! Spend them in the Wardrobe</p><div class="mrow"><button class="go how3" id="howBtn">? How to play</button><button class="go how3" id="wardBtn"><svg class="ic" aria-hidden="true"><use href="#i-hat"/></svg> Wardrobe</button><button class="go how3" id="scrapBtn"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg> Postcards</button></div>
 <div class="lbw mini hide" id="lbMenuWrap"><h3 id="lbH">Top pups</h3><ol class="lb" id="lbMenu"></ol></div></div></div>
 <div class="ov hide" id="howto"><div class="card"><h2>How to play</h2>
 <ul class="how2">
-<li><canvas data-i="pug"></canvas><span><b>Tap</b> to snort up. Fly through the <b>gaps</b>.</span></li>
+<li><canvas data-i="pass"></canvas><span><b>Tap</b> to snort up. Fly through the gaps and <b>don't touch the giant pickles</b>.</span></li>
 <li><canvas data-i="pk"></canvas><span>Grab <b>pickles</b> <svg class="ic" aria-hidden="true"><use href="#i-pk"/></svg> and spend them on clothes in the <b>Wardrobe</b>.</span></li>
 <li><canvas data-i="heart"></canvas><span><b>One bump</b> and it's over. Easy mode gives you <b>5 lives</b>.</span></li>
 </ul><button class="go" id="go2">Let's go!</button></div></div>
@@ -193,8 +193,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="ov hide" id="comic"><div class="card ccard"><canvas id="comicC" width="640" height="480"></canvas><p id="comicT"></p><p class="small chint">Tap to carry on</p><button class="linkbtn" id="comicSkip">Skip</button></div></div>
 <div class="ov hide" id="pugCard" role="dialog" aria-modal="true" aria-labelledby="pugName"><div class="card"><h2 id="pugName"></h2><canvas id="pugCv" width="360" height="240"></canvas><p class="small" id="pugScore"></p><button class="go" id="pugDone">Close</button></div></div>
 <div class="ov hide" id="settings"><div class="card" style="max-width:340px;padding:24px 20px"><h2 style="margin:0 0 20px;font-size:22px"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg> Settings</h2>
-<div class="srow"><label>Sound effects</label><button class="tog" id="settSfx" role="switch" aria-checked="true" aria-label="Sound effects toggle"></button></div>
-<div class="srow"><label>Music</label><button class="tog" id="settMus" role="switch" aria-checked="true" aria-label="Music toggle"></button></div>
 <div class="srow hide" id="iapRow"><label id="iapLbl">Remove ads</label><button class="go sm" id="iapBuy" style="font-size:16px;min-height:44px">£2.99</button></div>
 <div class="hide" id="restRow" style="text-align:center"><button class="linkbtn" id="iapRest">Restore purchases</button></div>
 <p class="small" id="iapMsg" style="margin:4px 0 0;font-weight:800"></p>
@@ -220,7 +218,7 @@ let state='menu',t=0,last=0,muted=false,ac=null;
 let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,cat=null,catCd=6,catN=0,hp=3,hurtT=0,power=0;
 let daily=false,runDay='',zOff=0,pick='std';
 const MEDALS=[[10,'Good pup'],[20,'Snort star'],[30,'Top dog'],[50,'Legend']];
-let tipSeen=null,tipQ=[],pill=null;
+let tipSeen=null,tipQ=[],pill=null,newbie=false;
 let cardZ=-1,runCards=[];
 /* the weather cat pops up three points before a pickle storm */
 let wcat=null;let dailyDone=false;let skyS=0;let overDue=false,overTO=0,restT=0;
@@ -273,7 +271,7 @@ function canBuyNew(){for(const c in SHOP)for(const it of SHOP[c])if(!it.goal&&it
 function wardOrder(tab){const isOn=id=>wearing(slotOf(tab,id))===id,rank=it=>W8.owned.has(it.id)?1:it.goal?3:it.p<=W8.bank?0:2;
  return SHOP[tab].map((it,i)=>({it,i,r:rank(it)})).sort((a,b)=>a.r-b.r||(a.r===1?isOn(b.it.id)-isOn(a.it.id):a.r===0||a.r===2?a.it.p-b.it.p:0)||a.i-b.i).map(x=>x.it)}
 function updBadge(){const f=canBuyNew();for(const id of['wardBtn','ovWard']){const e=$(id);if(e)e.classList.toggle('badge',f)}const o=$('ovBuy');if(o)o.classList.toggle('hide',!f)}
-function updBank(){$('menuBank').innerHTML=W8.bank>0?spendText(W8.bank):'';updBadge();updGift()}
+function updBank(){updGift();const g=$('giftMsg');$('menuBank').innerHTML=W8.bank>0&&!(g&&!g.classList.contains('hide'))?spendText(W8.bank):'';updBadge()}
 let hapticOn=true;try{hapticOn=localStorage.getItem('pickleHaptic')!=='off'}catch(e){}
 function haptic(ms){if(!hapticOn)return;if(IS_NATIVE)nativeHaptic(Array.isArray(ms)?'HEAVY':ms<=25?'LIGHT':'MEDIUM');else try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 /* difficulty: 0-50 ramps one lever at a time (unchanged since launch). 50-2000 tightens very gently (gap -12, speed +15),
@@ -296,7 +294,7 @@ function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15
 function hashDay(d){let h=2166136261;for(let i=0;i<d.length;i++){h^=d.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 const dayKey=()=>new Date().toISOString().slice(0,10),runMode=()=>daily?'std':mode;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mod=(a,b)=>((a%b)+b)%b;
-function reset(){pill=null;tipQ=tipQ.filter(n=>n.kind==='tip');dailyDone=false;skyS=0;overDue=false;clearTimeout(overTO);if(state==='menu'||state==='dead'||state==='pause')snapScene();wcat=null;P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];gRand=Math.random;cRand=daily?mulberry32(hashDay(runDay)^0x5bd1e995):Math.random;jn=0;zOff=0;zone=prevZone=daily?zoneFor(0):0;zBlend=1;cardZ=-1;runCards=[];cat=null;catCd=10+(cRand()*8|0);catN=0;rain=cRand()<RAIN_P?{at:15+(cRand()*46|0),t:-1,left:RAIN_N,rnd:daily?mulberry32(hashDay(runDay)^0x2545f491):Math.random}:null;hp=MODES[runMode()].hearts;hurtT=0;power=0;runTreats=0;thief=null;toy=null;hasToy=false;score=0;pickles=0;wheeze=0;speed=165;continued=false;dblUsed=false;$('ovDblMsg').classList.add('hide');scrollX=0;zAt.length=0;zAt[zone]=0;shake=0;flash=0;deadT=0}
+function reset(){try{newbie=(+localStorage.getItem('pickleGames')||0)<3}catch(e){newbie=false}pill=null;tipQ=tipQ.filter(n=>n.kind==='tip');dailyDone=false;skyS=0;overDue=false;clearTimeout(overTO);if(state==='menu'||state==='dead'||state==='pause')snapScene();wcat=null;P={x:Math.min(120,LW*.3),y:GH*.42,vy:0,rot:0,rotV:0,flapT:1};jars=[];pks=[];parts=[];texts=[];gulls=[];gRand=Math.random;cRand=daily?mulberry32(hashDay(runDay)^0x5bd1e995):Math.random;jn=0;zOff=0;zone=prevZone=daily?zoneFor(0):0;zBlend=1;cardZ=-1;runCards=[];cat=null;catCd=10+(cRand()*8|0);catN=0;rain=cRand()<RAIN_P?{at:15+(cRand()*46|0),t:-1,left:RAIN_N,rnd:daily?mulberry32(hashDay(runDay)^0x2545f491):Math.random}:null;hp=MODES[runMode()].hearts;hurtT=0;power=0;runTreats=0;thief=null;toy=null;hasToy=false;score=0;pickles=0;wheeze=0;speed=165;continued=false;dblUsed=false;$('ovDblMsg').classList.add('hide');scrollX=0;zAt.length=0;zAt[zone]=0;shake=0;flash=0;deadT=0}
 reset();
 
 /* ---------- sound ---------- */
@@ -314,8 +312,8 @@ function unlock(){try{if(navigator.audioSession)navigator.audioSession.type='pla
  const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0);
  nextT=a.currentTime+.1;setInterval(sched,25);startAmb()}
 ['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
-function setMusic(on){musicOn=on;try{localStorage.setItem('pickleMusic',on?'on':'off')}catch(e){}if(ac){mBus.gain.setTargetAtTime(on?.55:0,ac.currentTime,.1);aBus.gain.setTargetAtTime(on?1:0,ac.currentTime,.1)}$('muM').setAttribute('aria-pressed',String(on));for(const id of['pMus','settMus'])$(id).setAttribute('aria-checked',String(on))}
-function setSfx(on){sfxOn=on;try{localStorage.setItem('pickleSfx',on?'on':'off')}catch(e){}if(ac)sBus.gain.setTargetAtTime(on?1:0,ac.currentTime,.05);$('muS').setAttribute('aria-pressed',String(on));for(const id of['pSfx','settSfx'])$(id).setAttribute('aria-checked',String(on))}
+function setMusic(on){musicOn=on;try{localStorage.setItem('pickleMusic',on?'on':'off')}catch(e){}if(ac){mBus.gain.setTargetAtTime(on?.55:0,ac.currentTime,.1);aBus.gain.setTargetAtTime(on?1:0,ac.currentTime,.1)}$('muM').setAttribute('aria-pressed',String(on));for(const id of['pMus'])$(id).setAttribute('aria-checked',String(on))}
+function setSfx(on){sfxOn=on;try{localStorage.setItem('pickleSfx',on?'on':'off')}catch(e){}if(ac)sBus.gain.setTargetAtTime(on?1:0,ac.currentTime,.05);$('muS').setAttribute('aria-pressed',String(on));for(const id of['pSfx'])$(id).setAttribute('aria-checked',String(on))}
 /* music: a cheerful seaside loop (C, Am, F, G), mellower as the day goes on */
 const CH=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],BASS=[36,33,29,31],
  MEL=[[76,79,81,79,76,74,72,0],[72,76,81,79,76,0,74,0],[72,77,81,79,77,76,74,0],[74,79,83,79,74,71,67,0]],
@@ -398,7 +396,7 @@ function endRun(){const nb=!daily&&score>best;if(nb){best=score;try{localStorage
   const tot=bankRun(pickles);if(!daily)ST.top=Math.max(ST.top,score);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();runUn=newLooks.concat(goalUnlocks());newLooks=[];updIap();$('ovIapMsg').textContent='';sayUnlocks(runUn);updBank();$('ovC').innerHTML=ic('card')+(runCards.length>1?' New postcards: ':' New postcard: ')+esc(runCards.join(', '));$('ovC').classList.toggle('hide',!runCards.length);
  $('ovT').textContent=nb&&score>0?'New best!':['Bonk!','Splat!','Oof!','Snrrk!'][Math.random()*4|0];
  $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').innerHTML='+'+pickles+' '+ic('pk')+' · '+tot+' to spend';
- const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<10&&!famEnd;catSmug=smug;$('ovA').classList.toggle('hide',!smug);if(smug){const cm=score===0?'Not a single pickle.':score<3?'My nap was more impressive.':score<6?'Not impressed.':score<8?'Could be worse. Marginally.':'Bold of you to call that flying.';try{$('catMsg').textContent=cm}catch(e){}drawCatCard()}
+ const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<10&&!famEnd;catSmug=smug;$('ovA').classList.toggle('hide',!smug);if(smug){let gms=0;try{gms=+localStorage.getItem('pickleGames')||0}catch(e){}const cm=score===0&&gms<=1?'Every pug starts somewhere.':score===0?'Not a single pickle.':score<3?'My nap was more impressive.':score<6?'Not impressed.':score<8?'Could be worse. Marginally.':'Bold of you to call that flying.';try{$('catMsg').textContent=cm}catch(e){}drawCatCard()}
  if(daily){const d=loadDaily();if(d.day===runDay&&score>d.best){d.best=score;saveDaily(d)}$('ovT').textContent='Daily Dash';$('ovB').textContent="Today's best "+(d.day===runDay?d.best:score)}
  {const g=daily?goesLeft(loadDaily()):0;$('again').innerHTML=g>0?'Go again <span class="dsub">'+g+' left</span>':'Again'}
  const m=daily?'':score>=50?'Legend':score>=30?'Top dog':score>=20?'Snort star':score>=10?'Good pup':'';$('ovM').textContent=m;$('ovM').classList.toggle('hide',!m);
@@ -416,6 +414,7 @@ function tipOnce(id,text){if(!tipSeen){tipSeen=new Set();try{const a=JSON.parse(
 function showHow(first){howFirst=first===true;$('go2').textContent=howFirst?"Let's go!":'Done';A();$('menu').classList.add('hide');$('howto').classList.remove('hide');drawIcons()}
 function drawIcons(){for(const c of document.querySelectorAll('.how2 canvas')){c.width=112;c.height=112;const k=c.getContext('2d'),old=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,112,112);const i=c.dataset.i;
  if(i==='pug'){k.setTransform(1.25,0,0,1.25,0,0);drawPickle(46,48,-.2,0,false,false)}
+ else if(i==='pass'){k.setTransform(.8,0,0,.8,0,0);pickleCol(40,-30,34,'bottom',3);pickleCol(40,106,170,'top',9);drawPickle(64,70,-.1,1,false,false)}
  else if(i==='jar'){pickleCol(25,-20,40,'bottom',3);pickleCol(25,72,150,'top',9)}
  else if(i==='heart'){k.setTransform(2,0,0,2,0,0);for(let n=0;n<5;n++)pawPath(k,7+n*10.5,31,.55,n<4?'#ff5fa2':'rgba(34,56,26,.3)')}
  else if(i==='pk'){drawPkIcon(56,56,2.6)}
@@ -423,7 +422,7 @@ function drawIcons(){for(const c of document.querySelectorAll('.how2 canvas')){c
  ctx=old}}
 /* while hovering (title, wardrobe, Tap to snort) she flaps once per bob, centred on its lowest point, so it reads as a stroke that lifts her */
 function hoverFlapT(){return mod(t-Math.PI/10+.08,2*Math.PI/5)}
-function drawMenuPug(){const c=$("menuPug");if(!c)return;const k=c.getContext("2d"),old=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,320,320);k.setTransform(2.6,0,0,2.6,0,0);const flapT=hoverFlapT(),rot=Math.sin(t*5)*.08,bob=Math.sin(t*5)*3;drawPickle(61,60+bob,rot,flapT,false,false);ctx=old}
+function drawMenuPug(){const c=$("menuPug");if(!c)return;const k=c.getContext("2d"),old=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,c.width,c.height);const s=c.width/123;k.setTransform(s,0,0,s,0,0);const flapT=hoverFlapT(),rot=Math.sin(t*5)*.08,bob=Math.sin(t*5)*3;drawPickle(61,60+bob,rot,flapT,false,false);ctx=old}
 function play(){closePug();if(state==='dead')lbLeave();famCardOn=false;catSmug=false;$('cont').classList.add('hide');A();$('howto').classList.add('hide');if(lbOn)lbLoad();$('menu').classList.add('hide');$('over').classList.add('hide');reset();state='ready';updExit();syncBanner()}
 function hitRect(cx,cy,r,x1,y1,x2,y2){const nx=clamp(cx,x1,x2),ny=clamp(cy,y1,y2);return(cx-nx)**2+(cy-ny)**2<r*r}
 
@@ -461,7 +460,7 @@ function update(dt){
  if(hurtT<=0&&power<=0)for(const j of jars){if(hitJar(j,P.x,P.y)){if(hurt())return;break}}
  if(hurtT<=0&&power<=0)for(const g of gulls){if(hitGull(g.x,g.y+Math.sin(t*3+g.ph)*6,P.x,P.y)){txt('SQUAWK!',g.x,g.y-24,'#fff',26);if(hurt())return;break}}
  if(P.y+20>=GROUND){P.y=GROUND-20;if(hurtT<=0&&power<=0&&hurt())return;P.vy=-430}
- pks=pks.filter(p=>{if(!(p.rise&&p.heart)&&Math.hypot(p.x-cx,p.y-cy)<30){if(p.heart){if(hp<MODES[runMode()].hearts){hp++;txt('+1 life',p.x,p.y-20,'#ff8fb8',24)}else{pickles+=3;txt('+3',p.x,p.y-20,'#ffd23f',24)}sfx.pick();return false}if(p.carrot){pickles+=CARROT_PK;wheeze=Math.max(0,wheeze-30);txt('+'+CARROT_PK,p.x,p.y-20,'#ffa94d',28);if(daily)tipOnce('croissant',`Croissant! Worth ${CARROT_PK} pickles`);else tipOnce('carrot',`Carrot! Worth ${CARROT_PK} pickles`)}else if(p.treat){runTreats++;power=POWER_S;wheeze=0;txt('Treat power!',p.x,p.y-20,'#ffd23f',26);tipOnce('treat',`Treat! Nothing can hurt Pickle for ${POWER_S} seconds`);sfx.zone()}else{pickles++;wheeze=Math.max(0,wheeze-30);txt('+1',p.x,p.y-20,'#c8f59a',22)}sfx.pick();for(let i=0;i<4;i++)parts.push({x:p.x,y:p.y,vx:rnd(-100,100),vy:rnd(-130,40),g:350,life:.5,max:.5,r:rnd(4,5.5),c:'150,225,100',sh:'pk',rot:rnd(-1,1)});return false}return p.x>-40&&!(p.fall&&p.y>GROUND-10)});
+ pks=pks.filter(p=>{if(!(p.rise&&p.heart)&&Math.hypot(p.x-cx,p.y-cy)<30){if(p.heart){if(hp<MODES[runMode()].hearts){hp++;txt('+1 life',p.x,p.y-20,'#ff8fb8',24)}else{pickles+=3;txt('+3',p.x,p.y-20,'#ffd23f',24)}sfx.pick();return false}if(p.carrot){pickles+=CARROT_PK;wheeze=Math.max(0,wheeze-30);txt('+'+CARROT_PK,p.x,p.y-20,'#ffa94d',28);if(daily)tipOnce('croissant',`Croissant! Worth ${CARROT_PK} pickles`);else tipOnce('carrot',`Carrot! Worth ${CARROT_PK} pickles`)}else if(p.treat){runTreats++;power=POWER_S;wheeze=0;txt('Treat power!',p.x,p.y-20,'#ffd23f',26);tipOnce('treat',`Treat! Nothing can hurt Pickle for ${POWER_S} seconds`);sfx.zone()}else{pickles++;wheeze=Math.max(0,wheeze-30);txt('+1',p.x,p.y-20,'#c8f59a',22);tipOnce('pk','Pickles buy outfits in the Wardrobe!')}sfx.pick();for(let i=0;i<4;i++)parts.push({x:p.x,y:p.y,vx:rnd(-100,100),vy:rnd(-130,40),g:350,life:.5,max:.5,r:rnd(4,5.5),c:'150,225,100',sh:'pk',rot:rnd(-1,1)});return false}return p.x>-40&&!(p.fall&&p.y>GROUND-10)});
  if(wheeze>70&&Math.random()<dt*10)parts.push({x:P.x+10,y:P.y-26,vx:rnd(-60,20),vy:-rnd(60,120),g:500,life:.6,max:.6,r:3,c:'120,195,255'});
 }
 function step(dt){
@@ -2239,7 +2238,7 @@ function draw(){
  ctx.save();ctx.translate(0,-TOP);if(state==='play'||state==='dead'||state==='resume'){outlined(String(score),LW/2,84,60,'#fff',9);if(MODES[runMode()].hearts>1)drawHearts()}
  if(state==='play'&&power>0)drawPowerBar();if(pill&&state!=='menu')drawPill();ctx.restore();
  if(state==='play'||state==='resume')drawRunPk();
- if(state==='ready'||state==='resume'){outlined('Tap to snort!',LW/2,P.y+92,30,'#fff',7);const hy=P.y+130+Math.sin(t*8)*6;circ(LW/2,hy,14,'rgba(255,255,255,.9)');circ(LW/2,hy,22,'rgba(255,255,255,.3)')}
+ if(state==='ready'||state==='resume'){outlined('Tap to snort!',LW/2,P.y+92,30,'#fff',7);const hy=P.y+130+Math.sin(t*8)*6;circ(LW/2,hy,14,'rgba(255,255,255,.9)');circ(LW/2,hy,22,'rgba(255,255,255,.3)');if(state==='ready'&&newbie)outlinedFit("Don't touch the giant pickles",LW/2,P.y+190,24,'#fff',6)}
  if(flash>0){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=`rgba(255,255,255,${flash*.8})`;ctx.fillRect(0,0,W,H)}
 
  drawSnap()}
@@ -2395,7 +2394,7 @@ function saveDaily(d){try{localStorage.setItem('pickleDaily',JSON.stringify(d))}
 function goesLeft(d){return Math.max(0,Math.min(4,3+(d.extra?1:0)-d.used))}
 const canMore=d=>!!ads&&rewardReady&&!adBusy&&!d.extra;
 function updDailyBtn(){const d=loadDaily(),g=goesLeft(d),more=g===0&&canMore(d),on=pick==='daily';
- $('dailySub').innerHTML=g>0?g+(g===1?' go left':' goes left')+(d.best>0?' · best '+d.best:''):more?ic('film')+' Watch an ad for 1 more go':'New course tomorrow'+(d.best>0?' · best '+d.best:'');$('dailySub').classList.toggle('hide',!on);$('start').disabled=on&&g===0&&!more&&!extraPend}
+ $('dailySub').innerHTML=g>0?g+(g===1?' go left':' goes left')+(d.best>0?' · best '+d.best:''):more?ic('film')+' Watch an ad for 1 more go':'New course tomorrow'+(d.best>0?' · best '+d.best:'');$('dailySub').classList.toggle('hide',!on);$('start').textContent=on?'Play Daily':'Play';$('start').disabled=on&&g===0&&!more&&!extraPend}
 function updMore(){const d=loadDaily(),g=goesLeft(d),card=state==='dead'&&!$('over').classList.contains('hide');$('ovMore').classList.toggle('hide',!(daily&&card&&g===0&&canMore(d)));
  $('ovDaily').innerHTML=ic('cal')+' Daily Dash · '+g+(g===1?' go left':' goes left');$('ovDaily').classList.toggle('hide',!(!daily&&card&&g>0))}
 /* a go is used when the run is started, from the title button or "Go again" */
@@ -2434,7 +2433,7 @@ addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'){if(e.key
 document.addEventListener('contextmenu',e=>e.preventDefault());
 /* leaving the app mid-run freezes Pickle in place; a tap carries on */
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play'){state='resume';P.ry=clamp(P.y,60,GROUND-90)}});
-$('start').addEventListener('click',()=>playFromMenu());$('go2').addEventListener('click',()=>{if(howFirst){howFirst=false;playPicked()}else{$('howto').classList.add('hide');$('menu').classList.remove('hide');updDailyBtn()}});$('save').addEventListener('click',()=>lbSave(false));$('nameBtn').addEventListener('click',()=>{$('nameEdit').classList.remove('hide');$('nameMsg').textContent='';$('nameIn').value=lbName();$('nameIn').focus()});$('nameSave').addEventListener('click',nameSave);$('howBtn').addEventListener('click',()=>showHow(false));lbLoad();$('again').addEventListener('click',again);$('ovMenu').addEventListener('click',overToMenu);
+$('start').addEventListener('click',()=>playFromMenu());$('menuPug').addEventListener('click',()=>{A();$('wardBtn').click()});$('go2').addEventListener('click',()=>{if(howFirst){howFirst=false;playPicked()}else{$('howto').classList.add('hide');$('menu').classList.remove('hide');updDailyBtn()}});$('save').addEventListener('click',()=>lbSave(false));$('nameBtn').addEventListener('click',()=>{$('nameEdit').classList.remove('hide');$('nameMsg').textContent='';$('nameIn').value=lbName();$('nameIn').focus()});$('nameSave').addEventListener('click',nameSave);$('howBtn').addEventListener('click',()=>showHow(false));lbLoad();$('again').addEventListener('click',again);$('ovMenu').addEventListener('click',overToMenu);
 $('contYes').addEventListener('click',acceptCont);$('ovDbl').addEventListener('click',doubleUp);$('contNo').addEventListener('click',declineCont);
 $('muM').addEventListener('click',()=>setMusic(!musicOn));$('pMus').addEventListener('click',()=>setMusic(!musicOn));$('pSfx').addEventListener('click',()=>setSfx(!sfxOn));$('muS').addEventListener('click',()=>setSfx(!sfxOn));setMusic(musicOn);setSfx(sfxOn);
 /* one emoji per region for the Daily Dash share line: never a place name */
@@ -2460,7 +2459,7 @@ async function shareScore(){const url='https://pickles-snort-dash.vercel.app',te
 $('shareBtn').addEventListener('click',shareScore);
 $('iapBuy').addEventListener('click',buyNoAds);$('ovNoAds').addEventListener('click',buyNoAds);$('iapRest').addEventListener('click',restoreNoAds);
 $('privBtn').addEventListener('click',async()=>{try{await CAP('AdMob')?.showPrivacyOptionsForm()}catch(e){}});
-function openSett(){updName();$('nameEdit').classList.add('hide');say('nameMsg','');$('settings').classList.remove('hide');$('menu').classList.add('hide');$('settSfx').setAttribute('aria-checked',String(sfxOn));$('settMus').setAttribute('aria-checked',String(musicOn));$('settHap').setAttribute('aria-checked',String(hapticOn));if(navigator.vibrate||IS_NATIVE)$('haptRow').style.display=''}
+function openSett(){updName();$('nameEdit').classList.add('hide');say('nameMsg','');$('settings').classList.remove('hide');$('menu').classList.add('hide');$('settHap').setAttribute('aria-checked',String(hapticOn));if(navigator.vibrate||IS_NATIVE)$('haptRow').style.display=''}
 let wardFrom='menu',wardOpen=false,wardTab='hat',wardP=[],wardPT=0;
 function openWard(){if(state==='dead')lbLeave();giftSeen=true;try{localStorage.setItem('pickleGiftSeen','1')}catch(e){}updGift();wardFrom=state==='menu'?'menu':'over';wardOpen=true;$('ward').classList.remove('hide');$('menu').classList.add('hide');$('over').classList.add('hide');renderWard(wardTab);syncBanner()}
 function closeWard(){closeAsk();wardOpen=false;lbSendWear();$('ward').classList.add('hide');updBank();if(wardFrom==='over'&&state==='dead'){$('over').classList.remove('hide');updDbl();updMore()}else if(state==='menu'){$('menu').classList.remove('hide');updDailyBtn()}syncBanner()}
@@ -2517,7 +2516,7 @@ function cHome(){const g=ctx.createLinearGradient(0,0,0,240);g.addColorStop(0,'#
  const S='#5b4535',wv=Math.sin(t*7)*.45;ctx.fillStyle=S;circ(150,134,8,S);rr(141,143,18,52,7);ctx.fill();circ(175,156,6.5,S);rr(168,163,14,32,6);ctx.fill();
  ctx.strokeStyle=S;ctx.lineCap='round';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(144,150);ctx.lineTo(144-12*Math.cos(1.1+wv),150-16*Math.sin(1.1+wv));ctx.stroke();ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(180,170);ctx.lineTo(180+10*Math.cos(1.1-wv),170-13*Math.sin(1.1-wv));ctx.stroke();
  cpug(92,208,.8,0,true);chearts(92,178);drawCat(270,236,.8,'lick')}
-const COMICS={intro:[
+const COMICS={start:[
  {s:'A perfect day at the beach with her favourite toy, the squeaky pickle.',d:k=>cdraw(k,()=>{cbg(0);ctx.save();ctx.translate(160,216);ctx.scale(1,.42);for(let i=0;i<6;i++)for(let j=0;j<4;j++){ctx.fillStyle=(i+j)%2?'#fff':'#e5484d';ctx.fillRect(-72+i*24,-48+j*24,24,24)}ctx.restore();cpug(128,194,.95,Math.sin(t*2)*.04,false);drawToy(206,206+Math.sin(t*4)*1.5,1.3,-.15)})},
  {s:'SQUAWK! A cheeky seagull swoops down and steals it!',d:k=>cdraw(k,()=>{cbg(0);for(let i=0;i<4;i++){const a=(t*.7+i/4)%1;ctx.globalAlpha=1-a;ell(120+i*30,90+a*90,4,1.6,'#fff',a*6+i);ctx.globalAlpha=1}cgull(176+Math.sin(t*1.3)*16,76+Math.cos(t*1.3)*6,2.6,true);cpug(70,202,.8,-.35,false)})},
  {s:"Pickle is furious. One mighty snort and she's flying!",d:k=>cdraw(k,()=>{cbg(0);for(let i=0;i<7;i++){const a=(t*1.4+i/7)%1;circ(118-i*9-a*30,186+i*4+a*16,5+a*9,`rgba(255,255,255,${.85*(1-a)})`)}
@@ -2526,8 +2525,8 @@ const COMICS={intro:[
  ending:[
  {s:'She caught up with the seagull and got her squeaky pickle back!',d:k=>cdraw(k,()=>{cbg(zoneIndex('downs'));cpug(160,122+Math.sin(t*5)*4,1.25,Math.sin(t*4)*.08,true);chearts(160,86)})},
  {s:'Home at last, tired and happy. The cat is not impressed.',d:k=>cdraw(k,cHome)}]};
-/* settings shows the whole story in one go: the start, then how it ends */
-COMICS.whole=[...COMICS.intro,...COMICS.ending];
+/* the opening is the first two pages (the picnic, the seagull); settings shows the whole story in one go */
+COMICS.intro=COMICS.start.slice(0,2);COMICS.whole=[...COMICS.start,...COMICS.ending];
 /* each page ignores taps for half a second, so reflex taps after a crash or a double-tap on Play can't rush past it (Skip always works) */
 function showPanel(){comicReadyAt=performance.now()+500;$('comicT').textContent=COMICS[comicName][comicI].s;if(comicI>0)sfx.pick();if(comicName!=='intro'&&comicI===COMICS[comicName].length-1)sfx.cheer()}
 function drawComic(){COMICS[comicName][comicI].d($('comicC').getContext('2d'))}
@@ -2537,15 +2536,13 @@ function comicNext(){if(!comicOpen||performance.now()<comicReadyAt)return;if(++c
 /* the opening comic plays once, the first time Play is tapped; after that Play goes straight to the game */
 /* Play starts whatever the chip says (the Daily chip starts the Daily, even on the very first go, after the story) */
 function playPicked(){if(pick==='daily')dailyFromMenu();else play()}
-function playFromMenu(){daily=false;let seen=false;try{seen=localStorage.getItem('pickleIntro')==='1'}catch(e){}if(seen){playPicked();return}try{localStorage.setItem('pickleIntro','1')}catch(e){}A();openComic('intro',sk=>{let h=false;try{h=localStorage.getItem('pickleHow')==='1'}catch(e){}if(h){playPicked();if(!sk&&state==='ready')flap();return}try{localStorage.setItem('pickleHow','1')}catch(e){}showHow(true)})}
+function playFromMenu(){daily=false;let seen=false;try{seen=localStorage.getItem('pickleIntro')==='1'}catch(e){}if(seen){playPicked();return}try{localStorage.setItem('pickleIntro','1')}catch(e){}A();openComic('intro',()=>{try{localStorage.setItem('pickleHow','1')}catch(e){}playPicked()})}
 $('comic').addEventListener('click',()=>{A();comicNext()});$('comicSkip').addEventListener('click',e=>{e.stopPropagation();closeComic(true)});
 $('settStory').addEventListener('click',()=>openComic('whole',()=>$('settings').classList.remove('hide')));
 
 function closeSett(){$('settings').classList.add('hide');if(state==='menu'){$('menu').classList.remove('hide');updDailyBtn()}}
 $('settBtn').addEventListener('click',openSett);$('exitBtn').addEventListener('click',e=>{e.stopPropagation();A();pauseRun()});$('exitBtn').addEventListener('pointerdown',e=>e.stopPropagation());$('resumeBtn').addEventListener('click',resumeRun);$('quitBtn').addEventListener('click',quitRun);
 $('settClose').addEventListener('click',closeSett);
-$('settSfx').addEventListener('click',()=>{setSfx(!sfxOn);$('settSfx').setAttribute('aria-checked',String(sfxOn))});
-$('settMus').addEventListener('click',()=>{setMusic(!musicOn);$('settMus').setAttribute('aria-checked',String(musicOn))});
 $('settHap').addEventListener('click',()=>{hapticOn=!hapticOn;try{localStorage.setItem('pickleHaptic',hapticOn?'on':'off')}catch(e){}$('settHap').setAttribute('aria-checked',String(hapticOn));haptic(30)});
 /* the chips: Easy and Standard set the run rules and are remembered; Daily picks today's course (and Today's board) */
 function setMode(m){pick=m;if(m!=='daily'){mode=m;try{localStorage.setItem('pickleMode',m)}catch(e){}}for(const b of document.querySelectorAll('#modes button')){const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}loadBest();$('best1').textContent=m!=='daily'&&best>0?`Best: ${best}`:'';updDailyBtn();if(m==='daily'){lbPickDay=[];syncGoes()}else lbTop=[];lbRender();lbLoad()}
