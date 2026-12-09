@@ -141,6 +141,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #menu .mrow{gap:6px;flex-wrap:nowrap}#menu .go.how3{font-size:clamp(12px,3.7vw,14px);padding:10px clamp(5px,1.8vw,8px);white-space:nowrap}.go.how3:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
 .gear-btn.hide{display:none}#exitBtn{z-index:3;font-weight:800}.gear-btn{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;background:rgba(34,56,26,.7);color:#fff;display:grid;place-items:center;border:0;cursor:pointer;font-size:22px;line-height:1}
 .gear-btn:active{transform:scale(.92)}
+.peekrow{display:flex;justify-content:flex-end;margin-top:8px}@media (max-height:700px){.peekrow{position:absolute;top:14px;right:116px;margin:0}}.peek-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;min-height:40px;border-radius:999px;border:0;background:rgba(34,56,26,.75);color:#fff;font-weight:800;font-size:14px;cursor:pointer}.peek-btn.hide{display:none}
+.peek-btn:active{transform:scale(.95)}
+#peekList{display:grid;gap:8px;margin-bottom:6px}#peekList button{width:100%;display:flex;justify-content:space-between;gap:10px}#peekList small{opacity:.8;font-weight:700}
 .tog{position:relative;width:52px;height:30px;border-radius:999px;background:rgba(0,0,0,.18);transition:background .18s;flex:none;border:0;cursor:pointer}
 .tog[aria-checked=true]{background:#5ec860}
 .tog::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .18s}
@@ -170,7 +173,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <button class="gear-btn" id="settBtn" aria-label="Open settings"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button>
 <header class="logo"><div class="l1">Pickle's Dash</div><div class="strap">Tiny legs. Mighty snorts.</div></header>
 <canvas id="menuPug" width="480" height="480" role="button" aria-label="Pickle: tap to open the Wardrobe" style="position:static;inset:auto;display:block;margin:0 auto 4px;cursor:pointer"></canvas>
-<div class="bottom"><div class="modes" id="modes"><button data-m="easy" aria-pressed="false">Easy</button><button data-m="std" aria-pressed="false">Standard</button><button data-m="daily" class="dchip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg> Daily</button></div><br><button class="go big" id="start">Play</button><p class="small best"><span id="dailySub" class="hide"></span><span id="best1"></span><span id="menuBank"></span></p><p class="gift hide" id="giftMsg"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> 150 <svg class="ic" aria-hidden="true"><use href="#i-pk"/></svg> to start you off! Spend them in the Wardrobe</p><div class="mrow"><button class="go how3" id="howBtn"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg> How to play</button><button class="go how3" id="wardBtn"><svg class="ic" aria-hidden="true"><use href="#i-hat"/></svg> Wardrobe</button><button class="go how3" id="scrapBtn"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg> Postcards</button></div>
+<div class="bottom"><div class="modes" id="modes"><button data-m="easy" aria-pressed="false">Easy</button><button data-m="std" aria-pressed="false">Standard</button><button data-m="daily" class="dchip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg> Daily</button></div><br><button class="go big" id="start">Play</button><p class="small best"><span id="dailySub" class="hide"></span><span id="best1"></span><span id="menuBank"></span></p><p class="gift hide" id="giftMsg"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> 150 <svg class="ic" aria-hidden="true"><use href="#i-pk"/></svg> to start you off! Spend them in the Wardrobe</p><div class="mrow"><button class="go how3" id="howBtn"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg> How to play</button><button class="go how3" id="wardBtn"><svg class="ic" aria-hidden="true"><use href="#i-hat"/></svg> Wardrobe</button><button class="go how3" id="scrapBtn"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg> Postcards</button></div><div class="peekrow"><button class="peek-btn hide" id="peekBtn"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg> Sneak preview</button></div>
 <div class="lbw mini hide" id="lbMenuWrap"><h3 id="lbH">Top pups</h3><ol class="lb" id="lbMenu"></ol></div></div></div>
 <div class="ov hide" id="howto"><div class="card"><h2>How to play</h2>
 <ul class="how2">
@@ -190,6 +193,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="wgrid" id="wardGrid"></div><div class="buyask hide" id="buyAsk"><p id="buyQ"></p><p class="small" id="buyMsg"></p><div class="mrow"><button class="go sm" id="buyYes">Buy</button><button class="go sm ghost" id="buyNo">Cancel</button></div></div><button class="go" id="wardDone">Done</button></div></div>
 <div class="ov hide" id="scrap"><div class="card wcard"><h2 class="wh"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg> Postcards</h2><div class="modes wtabs stabs" id="scrapTabs"><button data-t="uk" class="on">UK · <span id="scrapN">0 / 50</span></button><button data-t="daily">Daily · <span id="scrapDN">0 / 1</span></button></div><p class="small" id="scrapTip" style="margin:8px 0 4px">Fly further to collect a postcard from every landmark.</p><div class="wgrid" id="scrapGrid"></div><button class="go" id="scrapDone">Done</button></div></div>
 <div class="ov hide" id="pause"><div class="card"><h2>Paused</h2><button class="go" id="resumeBtn" style="width:100%">Resume</button><button class="go sm ghost" id="quitBtn" style="width:100%;margin-top:12px">Menu</button><div class="srow" style="margin-top:8px"><label>Music</label><button class="tog" id="pMus" role="switch" aria-checked="true" aria-label="Music toggle"></button></div><div class="srow"><label>Sound effects</label><button class="tog" id="pSfx" role="switch" aria-checked="true" aria-label="Sound effects toggle"></button></div><p class="small" style="margin:16px 0 0">Leaving keeps the pickles you grabbed this run.</p></div></div>
+<div class="ov hide" id="peek"><div class="card"><h2>Sneak preview</h2><p style="font-weight:700;line-height:1.4;margin:0 0 14px">Try the Daily courses still to come. Just for practice: no goes used, no board, no postcard.</p><div id="peekList"></div><button class="linkbtn" id="peekClose">Back</button></div></div>
 <div class="ov hide" id="dailyInfo"><div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg> Daily Dash</h2><p id="dailyTxt" style="font-weight:700;line-height:1.4;margin:0 0 16px">A short tour abroad, the same for everyone. Finish the course to win its postcard, then keep going round for a bigger score. 3 goes a day<span id="dailyAdTxt"> (watch an ad for 1 more)</span>. Your best goes on today's board.</p><button class="go" id="dailyPlay" style="width:100%">Play</button><button class="linkbtn" id="dailyClose">Back</button></div></div>
 <div class="ov hide" id="comic"><div class="card ccard"><canvas id="comicC" width="640" height="480"></canvas><p id="comicT"></p><p class="small chint">Tap to carry on</p><button class="linkbtn" id="comicSkip">Skip</button></div></div>
 <div class="ov hide" id="pugCard" role="dialog" aria-modal="true" aria-labelledby="pugName"><div class="card"><h2 id="pugName"></h2><canvas id="pugCv" width="360" height="240"></canvas><p class="small" id="pugScore"></p><button class="go" id="pugDone">Close</button></div></div>
@@ -217,7 +221,7 @@ const RAIN_N=25,RAIN_S=6,RAIN_P=.2;let rain=null;
 let W=400,H=600,K=1,dpr=1,LW=400,TOP=0;
 let state='menu',t=0,last=0,muted=false,ac=null;
 let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,cat=null,catCd=6,catN=0,hp=3,hurtT=0,power=0;
-let daily=false,runDay='',zOff=0,pick='std';
+let daily=false,runDay='',zOff=0,pick='std',peek=false,peekC='';
 let tipSeen=null,tipQ=[],pill=null,newbie=false;
 let cardZ=-1,runCards=[];
 /* the weather cat pops up three points before a pickle storm */
@@ -384,7 +388,7 @@ function resumeRun(){if(state!=='pause')return;$('pause').classList.add('hide');
 function quitRun(){if(state!=='pause')return;$('pause').classList.add('hide');cat=null;wcat=null;power=0;
  try{localStorage.setItem('pickleGames',String((+localStorage.getItem('pickleGames')||0)+1))}catch(e){}
  bankRun(pickles);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();newLooks=newLooks.concat(goalUnlocks());
- pickles=0;daily=false;reset();state='menu';$('menu').classList.remove('hide');updBank();updDailyBtn();updExit();syncBanner()}
+ pickles=0;daily=false;peek=false;reset();state='menu';$('menu').classList.remove('hide');updBank();updDailyBtn();updExit();syncBanner()}
 function updExit(){$('exitBtn').classList.toggle('hide',!['play','ready','resume'].includes(state));SND.classList.toggle('hide',['play','ready','resume','pause'].includes(state))}
 const SND=document.querySelector('.snd');
 function die(){if(state!=='play')return;cat=null;wcat=null;power=0;lastRunMs=performance.now()-runStart;state='dead';updExit();shake=.35;flash=1;deadT=0;sfx.bonk();haptic([55,30,55]);P.vy=-340;P.rotV=18;
@@ -399,9 +403,10 @@ function endRun(){const nb=!daily&&score>best;if(nb){best=score;try{localStorage
  $('ovS').textContent=score;$('ovB').textContent='Best '+best+(mode==='easy'?' (Easy)':'');$('ovP').innerHTML='+'+pickles+' '+ic('pk')+' · '+tot+' to spend';
  const famEnd=nb&&score>0;$('ovF').classList.toggle('hide',!famEnd);famCardOn=famEnd;if(famEnd)sfx.cheer();const smug=score<10&&!famEnd;catSmug=smug;$('ovA').classList.toggle('hide',!smug);if(smug){let gms=0;try{gms=+localStorage.getItem('pickleGames')||0}catch(e){}const cm=score===0&&gms<=1?'Every pug starts somewhere.':score===0?'Not even one point.':score<3?'My nap was more impressive.':score<6?'Not impressed.':score<8?'Could be worse. Marginally.':'Bold of you to call that flying.';try{$('catMsg').textContent=cm}catch(e){}drawCatCard()}
  $('ovCourse').classList.toggle('hide',!daily);if(daily){$('ovCourse').querySelector('i').style.width=(courseFrac()*100)+'%';$('ovCourse').querySelector('span').textContent=(dailyDone?'Course finished! ':'Course: ')+Math.min(score,DAILY.len)+' of '+DAILY.len}
- if(daily){const d=loadDaily();if(d.day===runDay&&score>d.best){d.best=score;saveDaily(d)}$('ovT').textContent='Daily Dash';$('ovB').textContent="Today's best "+(d.day===runDay?d.best:score)}
- {const g=daily?goesLeft(loadDaily()):0;$('again').innerHTML=g>0?'Go again <span class="dsub">'+g+' left</span>':'Again'}
- lbAfterRun(nb);$('shareBtn').classList.toggle('hide',!(score>0&&(IS_NATIVE||navigator.share)));
+ if(daily&&peek){$('ovT').textContent='Sneak preview';$('ovB').textContent='Practice run · starts '+dayLabel(runDay)}
+ else if(daily){const d=loadDaily();if(d.day===runDay&&score>d.best){d.best=score;saveDaily(d)}$('ovT').textContent='Daily Dash';$('ovB').textContent="Today's best "+(d.day===runDay?d.best:score)}
+ {const g=daily&&!peek?goesLeft(loadDaily()):0;$('again').innerHTML=g>0?'Go again <span class="dsub">'+g+' left</span>':'Again'}
+ if(peek){lbRun=null;$('lbOver').classList.add('hide');$('lbForm').classList.add('hide');$('over').classList.remove('lbopen')}else lbAfterRun(nb);$('shareBtn').classList.toggle('hide',!(score>0&&!peek&&(IS_NATIVE||navigator.share)));
  /* the first time Pickle gets the toy home, the ending comic plays before the game-over card */
  if(endingDue){endingDue=false;openComic('ending',()=>{$('over').classList.remove('hide');syncBanner();updDbl();updMore()})}else{$('over').classList.remove('hide');syncBanner();updDbl();updMore()}}
 function sayUnlocks(un){$('ovU').textContent=un.length===1?un[0]+' unlocked!':un.length===2?un[0]+' and '+un[1]+' unlocked!':un.length+' new looks unlocked!';$('ovU').classList.toggle('hide',!un.length)}
@@ -441,7 +446,7 @@ function update(dt){
  scrollX+=speed*dt;if(gulls.length)tipOnce('bird','Dodge the '+(BIRD_TIP[gulls[0].kd]||'birds')+'!');
  if(jars[jars.length-1].x<LW+40-D.spacing)jars.push(newJar(jars[jars.length-1].x+D.spacing));
  for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat&&!wcat){catN++;cat={t:0,done:false,state:'sit',kind:catN%2?'treat':'carrot'};catCd=12+(cRand()*6|0);sfx.meow()}const z=zoneFor(score+zOff);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(!hasToy&&!daily){if(ZONES[z].leg==='home')startThief(true);else if(ZONES[z].rg!==ZONES[prevZone].rg)startThief(false)}}}}
- jars=jars.filter(j=>j.x>-120);if(zone!==cardZ){cardZ=zone;winCard(ZONES[zone].id)}if(daily&&!dailyDone&&score>=DAILY.len){dailyDone=true;winDaily(DAILY.c)}
+ jars=jars.filter(j=>j.x>-120);if(zone!==cardZ){cardZ=zone;winCard(ZONES[zone].id)}if(daily&&!dailyDone&&score>=DAILY.len){dailyDone=true;if(peek)note('Course done! Back to the start');else winDaily(DAILY.c)}
  if(rain&&rain.t<0&&!rain.warned&&score>=rain.at-3&&!cat){rain.warned=true;wcat={t:0,say:'Pickle rain coming!'};sfx.meow()}
  if(wcat){wcat.t+=dt;if(wcat.t>2.6)wcat=null}
  if(rain&&rain.t<0&&rain.warned&&!wcat&&score>=rain.at){rain.t=0;note("It's raining pickles!",'gold',2);tipOnce('rain','Pickle rain! Every one is worth 1 pickle');sfx.zone()}
@@ -2884,11 +2889,11 @@ async function doubleUp(){if(adBusy||dblUsed||!ads||!rewardReady)return;dblUsed=
  if(ok&&rewardEarned){const n=pickles|0;bankRun(n);ST.earned+=n;saveStats();$('ovP').innerHTML='+'+2*n+' '+ic('pk')+' · '+W8.bank+' to spend';runUn=runUn.concat(goalUnlocks());sayUnlocks(runUn);updBank();sfx.cheer();haptic(20)}
  else{$('ovDblMsg').textContent='No pickles this time';$('ovDblMsg').classList.remove('hide')}}
 /* game-over card → title screen, leaving the run behind */
-function overToMenu(){if(adBusy)return;closePug();lbLeave();famCardOn=false;catSmug=false;$('over').classList.add('hide');daily=false;reset();state='menu';$('menu').classList.remove('hide');updBank();updDailyBtn();updExit();syncBanner()}
+function overToMenu(){if(adBusy)return;closePug();lbLeave();famCardOn=false;catSmug=false;$('over').classList.add('hide');daily=false;peek=false;reset();state='menu';$('menu').classList.remove('hide');updBank();updDailyBtn();updExit();syncBanner()}
 async function again(){if(adBusy)return;lbLeave();sinceInter++;let games=0;try{games=+localStorage.getItem('pickleGames')||0}catch(e){}
  if(ads&&!noAds&&interReady&&games>=INTER_AFTER_GAMES&&sinceInter>=INTER_EVERY&&Date.now()-lastFullAd>=INTER_GAP){adBusy=true;interReady=false;sinceInter=0;
   await fullAd(()=>ads.showInterstitial(),['interstitialAdDismissed','interstitialAdFailedToShow']);adBusy=false;loadInter()}
- if(daily&&goesLeft(loadDaily())>0)startDaily();else{daily=false;play()}}
+ if(peek)startPeek(peekC);else if(daily&&goesLeft(loadDaily())>0)startDaily();else{daily=false;play()}}
 adsBoot();iapBoot();
 
 /* ---------- Daily Dash: 3 goes a day (plus one from an optional ad in the app), the best one counts ---------- */
@@ -2898,19 +2903,25 @@ function loadDaily(){const T=dayKey();if(!daily)DAILY=dailyFor(T);let d=null;try
 function saveDaily(d){try{localStorage.setItem('pickleDaily',JSON.stringify(d))}catch(e){}}
 function goesLeft(d){return Math.max(0,Math.min(4,3+(d.extra?1:0)-d.used))}
 const canMore=d=>!!ads&&rewardReady&&!adBusy&&!d.extra;
-function updDailyBtn(){const d=loadDaily(),g=goesLeft(d),more=g===0&&canMore(d),on=pick==='daily';
+/* Sneak preview: the Daily courses that haven't started yet, playable now as practice (no go, no board, no best, no postcard) */
+function peekCourses(){const T=dayKey();return DCOURSES.filter(k=>k.from>T)}
+function updPeekBtn(){$('peekBtn').classList.toggle('hide',!peekCourses().length)}
+function openPeek(){A();const L=$('peekList');L.textContent='';for(const k of peekCourses()){const b=document.createElement('button'),n=document.createElement('span'),s=document.createElement('small');b.className='go';b.dataset.c=k.c;n.textContent=(DCARDS.find(x=>x.c===k.c)||{n:k.c}).n;s.textContent=dayLabel(k.from);b.append(n,s);b.addEventListener('click',()=>{$('peek').classList.add('hide');startPeek(k.c)});L.append(b)}
+ $('menu').classList.add('hide');$('peek').classList.remove('hide');syncBanner()}
+function startPeek(c){const k=DCOURSES.find(x=>x.c===c);if(!k||adBusy)return;peek=true;peekC=c;daily=true;runDay=k.from;DAILY=dailyFor(runDay);play()}
+function updDailyBtn(){updPeekBtn();const d=loadDaily(),g=goesLeft(d),more=g===0&&canMore(d),on=pick==='daily';
  $('dailySub').innerHTML=g>0?g+(g===1?' go left':' goes left')+(d.best>0?' · best '+d.best:''):more?ic('film')+' Watch an ad for 1 more go':'New course tomorrow'+(d.best>0?' · best '+d.best:'');$('dailySub').classList.toggle('hide',!on);$('start').textContent=on?'Play Daily':'Play';$('start').disabled=on&&g===0&&!more&&!extraPend}
-function updMore(){const d=loadDaily(),g=goesLeft(d),card=state==='dead'&&!$('over').classList.contains('hide');$('ovMore').classList.toggle('hide',!(daily&&card&&g===0&&canMore(d)));
+function updMore(){const d=loadDaily(),g=goesLeft(d),card=state==='dead'&&!$('over').classList.contains('hide');$('ovMore').classList.toggle('hide',!(daily&&!peek&&card&&g===0&&canMore(d)));
  $('ovDaily').innerHTML=ic('cal')+' Daily Dash · '+g+(g===1?' go left':' goes left');$('ovDaily').classList.toggle('hide',!(!daily&&card&&g>0))}
 /* a go is used when the run is started, from the title button or "Go again" */
 /* what Daily Dash is: shown the first time it's tapped and whenever today's goes are used up */
 function openDailyInfo(canPlay){$('dailyPlay').classList.toggle('hide',!canPlay);$('dailyAdTxt').classList.toggle('hide',!ads);$('menu').classList.add('hide');$('dailyInfo').classList.remove('hide');syncBanner()}
-function startDaily(){if(adBusy)return;const d=loadDaily();if(goesLeft(d)>0){d.used++;saveDaily(d);daily=true;runDay=d.day;DAILY=dailyFor(runDay);play();tellGo(d.day);return}if(extraPend){claimPend();return}if(canMore(d))moreGo()}
+function startDaily(){if(adBusy)return;const d=loadDaily();if(goesLeft(d)>0){d.used++;saveDaily(d);peek=false;daily=true;runDay=d.day;DAILY=dailyFor(runDay);play();tellGo(d.day);return}if(extraPend){claimPend();return}if(canMore(d))moreGo()}
 /* the server counts each player's Daily goes; offline the phone's count stands. If the server says none are left
    (another install of this player used them) the run stops and the title shows the goes as used */
 async function tellGo(day){let r=null;try{r=await lbFetch({method:'POST',body:JSON.stringify({action:'dailyGo',pid:lbPid,day})})}catch(e){return}
  if(!r||!r.j||!Number.isFinite(+r.j.used))return;mergeGoes(r.j);
- if(r.status===403&&daily&&runDay===day&&['ready','play','pause','resume'].includes(state)){for(const id of ['pause','over'])$(id).classList.add('hide');cat=null;wcat=null;power=0;pickles=0;daily=false;reset();state='menu';$('menu').classList.remove('hide');updDailyBtn();updExit();syncBanner()}}
+ if(r.status===403&&daily&&runDay===day&&['ready','play','pause','resume'].includes(state)){for(const id of ['pause','over'])$(id).classList.add('hide');cat=null;wcat=null;power=0;pickles=0;daily=false;peek=false;reset();state='menu';$('menu').classList.remove('hide');updDailyBtn();updExit();syncBanner()}}
 /* takes the server's goes, never giving any back */
 function mergeGoes(j){const d=loadDaily();d.used=Math.min(4,Math.max(d.used,Math.floor(+j.used)||0));d.extra=d.extra||j.extra===true;saveDaily(d);updDailyBtn();updMore()}
 async function syncGoes(){const day=dayKey();try{const r=await lbFetch({},'action=daily&pid='+lbPid+'&day='+day);if(r&&r.ok&&r.j&&day===dayKey())mergeGoes(r.j)}catch(e){}}
@@ -2924,7 +2935,7 @@ async function moreGo(){const d=loadDaily();if(adBusy||goesLeft(d)>0||!canMore(d
  const ok=await fullAd(()=>ads.showRewardVideoAd().then(r=>{if(r&&r.type!=null)rewardEarned=true}),['onRewardedVideoAdDismissed','onRewardedVideoAdFailedToShow']);
  adBusy=false;loadReward();if(ok&&rewardEarned){extraPend=true;claimPend()}else{updDailyBtn();updMore();updDbl()}}
 function dailyFromMenu(){A();const d=loadDaily(),g=goesLeft(d);let seen=false;try{seen=localStorage.getItem('pickleDailySeen')==='1'}catch(e){}if((seen&&g>0)||(g===0&&(canMore(d)||extraPend))){startDaily();return}if(g>0)openDailyInfo(true)}
-$('dailyPlay').addEventListener('click',()=>{try{localStorage.setItem('pickleDailySeen','1')}catch(e){}$('dailyInfo').classList.add('hide');startDaily()});$('dailyClose').addEventListener('click',()=>{$('dailyInfo').classList.add('hide');$('menu').classList.remove('hide');syncBanner()});$('ovMore').addEventListener('click',moreGo);$('ovDaily').addEventListener('click',()=>{A();startDaily()});
+$('dailyPlay').addEventListener('click',()=>{try{localStorage.setItem('pickleDailySeen','1')}catch(e){}$('dailyInfo').classList.add('hide');startDaily()});$('peekBtn').addEventListener('click',openPeek);$('peekClose').addEventListener('click',()=>{$('peek').classList.add('hide');$('menu').classList.remove('hide');syncBanner()});$('dailyClose').addEventListener('click',()=>{$('dailyInfo').classList.add('hide');$('menu').classList.remove('hide');syncBanner()});$('ovMore').addEventListener('click',moreGo);$('ovDaily').addEventListener('click',()=>{A();startDaily()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){updDailyBtn();updMore();syncGoes()}});updDailyBtn();setTimeout(lbSendWear,2000);syncGoes();
 /* the web game checks for a new version when it comes back to the front on the title screen, and reloads to it (never mid-run) */
 let verTag=null;
