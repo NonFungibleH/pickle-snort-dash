@@ -374,7 +374,7 @@ function rollGy(D,prev){const lo=70+D.gap/2,hi=GROUND-60-D.gap/2,min=D.swing*.3*
    so a wider window that makes jars earlier still gets the same jars */
 function newJar(x){const sc=daily?Math.min(jn,30):score;if(daily)gRand=mulberry32((hashDay(runDay)^Math.imul(jn+1,2654435761))>>>0);jn++;const D=diff(sc),gh=D.gap,pj=jars[jars.length-1];const gy=pj?clamp(pj.ny,70+gh/2,GROUND-60-gh/2):rollGy(D,GH*.45),ny=rollGy(D,gy);
  if(gRand()<.5){const treat=sc>=5&&gRand()<.1;const heart=!treat&&sc>=15&&hp<MODES[runMode()].hearts&&gRand()<.1;pks.push({x:x+JW/2,y:gy+grnd(-gh*.2,gh*.2),treat,heart})}
- {const by=birdAt(D,gh,sc,gy,ny,gRand);if(by!=null)gulls.push({x:x+JW+(D.spacing-JW)/2,y:by,ph:grnd(0,6),pg:!!ZONES[zone].pigeon,br:!!ZONES[zone].beret,nm:!!ZONES[zone].nemes})}
+ {const by=birdAt(D,gh,sc,gy,ny,gRand);if(by!=null)gulls.push({x:x+JW+(D.spacing-JW)/2,y:by,ph:grnd(0,6),pg:!!ZONES[zone].pigeon,br:!!ZONES[zone].beret,kd:ZONES[zone].bird||null})}
  return{x,gy,gh,ny,passed:false}}
 function hurt(){hp--;if(hp<=0){die();return true}hurtT=1.6;shake=.25;sfx.bonk();haptic(25);P.vy=-380;txt('Ouch!',P.x+30,P.y-40,'#fff',26);return false}
 /* ✕ during a run pauses; Menu from the pause card leaves the run: pickles are banked, the game counts, no score is sent */
@@ -438,7 +438,7 @@ function update(dt){
  P.flapT+=dt;P.vy=Math.min(600,P.vy+1350*dt);P.y+=P.vy*dt;
  if(P.y<16-TOP){P.y=16-TOP;P.vy=Math.max(0,P.vy)}
  P.rot+=(clamp(P.vy/850,-.45,1.2)-P.rot)*Math.min(1,dt*12);
- scrollX+=speed*dt;if(gulls.length)tipOnce('bird','Dodge the birds!');
+ scrollX+=speed*dt;if(gulls.length)tipOnce('bird',gulls[0].kd==='bat'?'Dodge the bats!':'Dodge the birds!');
  if(jars[jars.length-1].x<LW+40-D.spacing)jars.push(newJar(jars[jars.length-1].x+D.spacing));
  for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat&&!wcat){catN++;cat={t:0,done:false,state:'sit',kind:catN%2?'treat':'carrot'};catCd=12+(cRand()*6|0);sfx.meow()}const z=zoneFor(score+zOff);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(!hasToy&&!daily){if(ZONES[z].leg==='home')startThief(true);else if(ZONES[z].rg!==ZONES[prevZone].rg)startThief(false)}}}}
  jars=jars.filter(j=>j.x>-120);if(zone!==cardZ){cardZ=zone;winCard(ZONES[zone].id)}if(daily&&!dailyDone&&score>=DAILY.len){dailyDone=true;winDaily(DAILY.c)}
@@ -461,7 +461,7 @@ function update(dt){
  if(hurtT<=0&&power<=0)for(const j of jars){if(hitJar(j,P.x,P.y)){if(hurt())return;break}}
  if(hurtT<=0&&power<=0)for(const g of gulls){if(hitGull(g.x,g.y+Math.sin(t*3+g.ph)*6,P.x,P.y)){txt('SQUAWK!',g.x,g.y-24,'#fff',26);if(hurt())return;break}}
  if(P.y+20>=GROUND){P.y=GROUND-20;if(hurtT<=0&&power<=0&&hurt())return;P.vy=-430}
- pks=pks.filter(p=>{if(!(p.rise&&p.heart)&&Math.hypot(p.x-cx,p.y-cy)<30){if(p.heart){if(hp<MODES[runMode()].hearts){hp++;txt('+1 life',p.x,p.y-20,'#ff8fb8',24)}else{pickles+=3;txt('+3',p.x,p.y-20,'#ffd23f',24)}sfx.pick();return false}if(p.carrot){pickles+=CARROT_PK;wheeze=Math.max(0,wheeze-30);txt('+'+CARROT_PK,p.x,p.y-20,'#ffa94d',28);if(daily)tipOnce('croissant',`Croissant! Worth ${CARROT_PK} pickles`);else tipOnce('carrot',`Carrot! Worth ${CARROT_PK} pickles`)}else if(p.treat){runTreats++;power=POWER_S;wheeze=0;txt('Treat power!',p.x,p.y-20,'#ffd23f',26);tipOnce('treat',`Treat! Nothing can hurt Pickle for ${POWER_S} seconds`);sfx.zone()}else{pickles++;wheeze=Math.max(0,wheeze-30);txt('+1',p.x,p.y-20,'#c8f59a',22);tipOnce('pk','Pickles buy outfits in the Wardrobe!')}sfx.pick();for(let i=0;i<4;i++)parts.push({x:p.x,y:p.y,vx:rnd(-100,100),vy:rnd(-130,40),g:350,life:.5,max:.5,r:rnd(4,5.5),c:'150,225,100',sh:'pk',rot:rnd(-1,1)});return false}return p.x>-40&&!(p.fall&&p.y>GROUND-10)});
+ pks=pks.filter(p=>{if(!(p.rise&&p.heart)&&Math.hypot(p.x-cx,p.y-cy)<30){if(p.heart){if(hp<MODES[runMode()].hearts){hp++;txt('+1 life',p.x,p.y-20,'#ff8fb8',24)}else{pickles+=3;txt('+3',p.x,p.y-20,'#ffd23f',24)}sfx.pick();return false}if(p.carrot){pickles+=CARROT_PK;wheeze=Math.max(0,wheeze-30);txt('+'+CARROT_PK,p.x,p.y-20,'#ffa94d',28);if(daily)DAILY.c==='eg'?tipOnce('dates',`Dates! Worth ${CARROT_PK} pickles`):tipOnce('croissant',`Croissant! Worth ${CARROT_PK} pickles`);else tipOnce('carrot',`Carrot! Worth ${CARROT_PK} pickles`)}else if(p.treat){runTreats++;power=POWER_S;wheeze=0;txt('Treat power!',p.x,p.y-20,'#ffd23f',26);tipOnce('treat',`Treat! Nothing can hurt Pickle for ${POWER_S} seconds`);sfx.zone()}else{pickles++;wheeze=Math.max(0,wheeze-30);txt('+1',p.x,p.y-20,'#c8f59a',22);tipOnce('pk','Pickles buy outfits in the Wardrobe!')}sfx.pick();for(let i=0;i<4;i++)parts.push({x:p.x,y:p.y,vx:rnd(-100,100),vy:rnd(-130,40),g:350,life:.5,max:.5,r:rnd(4,5.5),c:'150,225,100',sh:'pk',rot:rnd(-1,1)});return false}return p.x>-40&&!(p.fall&&p.y>GROUND-10)});
  if(wheeze>70&&Math.random()<dt*10)parts.push({x:P.x+10,y:P.y-26,vx:rnd(-60,20),vy:-rnd(60,120),g:500,life:.6,max:.6,r:3,c:'120,195,255'});
 }
 function step(dt){
@@ -1276,8 +1276,22 @@ function grEgSand(){ctx.fillStyle='#e8c88c';ctx.fillRect(0,GROUND,LW,GH-GROUND);
 function grEgPaving(){ctx.fillStyle='#d8bf8f';ctx.fillRect(0,GROUND,LW,GH-GROUND);ctx.fillStyle='#b99d6c';ctx.fillRect(0,GROUND,LW,5);rep(1,44,(x,i)=>{ctx.fillStyle='#c6aa78';ctx.fillRect(x,GROUND+5,2,GH-GROUND);ctx.fillRect(x-22*(i%2),GROUND+30,44,2)})}
 function grEgTomb(){ctx.fillStyle='#6b4a32';ctx.fillRect(0,GROUND,LW,GH-GROUND);ctx.fillStyle='#3e2b1e';ctx.fillRect(0,GROUND,LW,5);rep(1,52,(x,i)=>{ctx.fillStyle='#57392a';ctx.fillRect(x,GROUND+5,2,GH-GROUND);ell(x+hash(i)*30,GROUND+26+hash(i+3)*22,12+hash(i+5)*10,3,'#a88457')})}
 function grEgBank(){ctx.fillStyle='#8a6a45';ctx.fillRect(0,GROUND,LW,GH-GROUND);ctx.fillStyle='#6f8f3e';ctx.fillRect(0,GROUND,LW,6);rep(1,34,(x,i)=>{ell(x+hash(i)*14,GROUND+18+hash(i+3)*32,4+hash(i+5)*3,2,'#755a3a');if(hash(i+8)<.4){ctx.strokeStyle='#5d7d34';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x,GROUND+6);ctx.lineTo(x-2,GROUND-4);ctx.moveTo(x+3,GROUND+6);ctx.lineTo(x+5,GROUND-3);ctx.stroke()}})}
-/* a little striped headcloth for the pigeons on the course, centred at x,y */
-function drawNemesMini(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#e8b923';ctx.beginPath();ctx.moveTo(-7,1);ctx.quadraticCurveTo(-6,-7,0,-7.5);ctx.quadraticCurveTo(6,-7,7,1);ctx.lineTo(4,1);ctx.lineTo(3,7);ctx.lineTo(-3,7);ctx.lineTo(-4,1);ctx.closePath();ctx.fill();ctx.save();ctx.clip();ctx.strokeStyle='#1f4fa8';ctx.lineWidth=1.1;ctx.beginPath();for(let k=-8;k<9;k+=2.6){ctx.moveTo(k,-8);ctx.lineTo(k*.8,8)}ctx.stroke();ctx.restore();ctx.restore()}
+/* the birds on this course (place flag bird): a falcon with the dark tear-stripe under its eye outside, a bat inside the tomb.
+   Drawn in the gull's own space (head to the left, same size), w is the wing beat -1..1 */
+function egFalcon(w){const D='#5a3418',M='#9a6236',C='#f1dfb8';ctx.lineCap='round';const wing=()=>{ctx.beginPath();ctx.moveTo(-16,-15*w-2);ctx.quadraticCurveTo(-7,-7*w-6,0,-2);ctx.quadraticCurveTo(7,-7*w-6,16,-15*w-2);ctx.stroke()};
+ ctx.strokeStyle=D;ctx.lineWidth=7.5;wing();ctx.strokeStyle=M;ctx.lineWidth=4.5;wing();ctx.strokeStyle='rgba(241,223,184,.7)';ctx.lineWidth=1.2;ctx.setLineDash([2,3]);wing();ctx.setLineDash([]);
+ ctx.fillStyle=D;ctx.beginPath();ctx.moveTo(12,-3);ctx.lineTo(23,-6.5);ctx.lineTo(23.5,1.5);ctx.lineTo(22,5.5);ctx.lineTo(12,1.5);ctx.fill();ctx.strokeStyle=C;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(22.5,-4);ctx.lineTo(23,4);ctx.stroke();
+ ell(2,0,14.6,8.1,D);ell(2,0,13,6.5,M);ell(-2,2,8,4,C);for(const [sx,sy] of [[-5,1.5],[-1,3],[2,1.4],[-3,4]])circ(sx,sy,.9,'#7a4a26');
+ circ(-10,-3,7.1,D);circ(-10,-3,5.6,'#3d2a1c');circ(-11.5,-1,3.4,C);
+ ctx.strokeStyle='#1d1a1f';ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(-10.6,-3.4);ctx.quadraticCurveTo(-11,0,-12.8,2.6);ctx.stroke();ctx.beginPath();ctx.moveTo(-10.4,-5.6);ctx.lineTo(-7.5,-5.2);ctx.stroke();
+ circ(-11.4,-4.4,1.7,'#ffd23f');circ(-11.7,-4.4,.85,'#111');
+ ctx.fillStyle='#f2c94c';ctx.beginPath();ctx.moveTo(-15.5,-5);ctx.quadraticCurveTo(-21,-5,-19.5,-.5);ctx.lineTo(-17.6,-1.6);ctx.lineTo(-15.5,-1);ctx.closePath();ctx.fill();circ(-19.4,-.9,.9,'#3b2a14');ctx.lineCap='butt'}
+function egBat(w){const B='#3a2d4a',L='#5b4870';for(const s of[-1,1]){ctx.fillStyle=B;ctx.beginPath();ctx.moveTo(0,-4);ctx.lineTo(s*9,-9*w-6);ctx.lineTo(s*21,-15*w-3);
+  ctx.quadraticCurveTo(s*18,-9*w+1,s*15,-7*w+3);ctx.quadraticCurveTo(s*12,-6*w+1,s*8,-3*w+5);ctx.quadraticCurveTo(s*5,-1,0,4);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=L;ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(s*3,-3);ctx.lineTo(s*15,-7*w+3);ctx.moveTo(s*5,-4);ctx.lineTo(s*8,-3*w+5);ctx.stroke()}
+ ell(0,1,6,8,B);circ(0,-7,5.2,B);ctx.fillStyle=B;ctx.beginPath();ctx.moveTo(-4.5,-9);ctx.lineTo(-5.5,-16);ctx.lineTo(-1,-11);ctx.moveTo(4.5,-9);ctx.lineTo(5.5,-16);ctx.lineTo(1,-11);ctx.fill();
+ ell(-4,-12,.9,2.2,'#8d6b9e',-.2);ell(4,-12,.9,2.2,'#8d6b9e',.2);circ(-2,-7.5,1.3,'#ffd23f');circ(2,-7.5,1.3,'#ffd23f');circ(-2,-7.5,.6,'#111');circ(2,-7.5,.6,'#111');
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(-1.6,-4.4);ctx.lineTo(-1,-2.6);ctx.lineTo(-.4,-4.4);ctx.moveTo(.4,-4.4);ctx.lineTo(1,-2.6);ctx.lineTo(1.6,-4.4);ctx.fill()}
 /* a bunch of sticky dates, the cat's treat on this course (worth 5 like the carrot) */
 function drawDatesPk(p){const y=p.y+(p.rise?0:Math.sin(t*4+p.x*.05)*4),x=p.x;circ(x,y,22,'rgba(255,210,140,.45)');ctx.strokeStyle='#8a6a2a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+1,y-15);ctx.lineTo(x,y-6);ctx.moveTo(x,y-9);ctx.lineTo(x-7,y-2);ctx.moveTo(x,y-9);ctx.lineTo(x+7,y-2);ctx.stroke();ell(x+5,y-16,6,2.4,'#5d9c47',-.5);
  for(const [dx,dy,c] of [[-8,0,'#7a3b16'],[0,-1,'#8f4a1d'],[8,0,'#6b3212'],[-4,7,'#8f4a1d'],[4,7,'#7a3b16'],[0,13,'#6b3212']]){ell(x+dx,y+dy,4,5.6,c);ell(x+dx-1.2,y+dy-2,1.2,1.8,'rgba(255,220,180,.45)')}}
@@ -1358,10 +1372,10 @@ const DZONES=[{id:'fr_tower',rg:20,bg:bgFrTower,gr:grFrCobble,len:15,a:[650,.22,
  {id:'fr_lavender',rg:20,bg:bgFrLavender,gr:grFrTrack,len:15,a:[1700,.2,0],br:4800,song:1,pigeon:1,beret:1},
  {id:'fr_chateau',rg:20,bg:bgFrChateau,gr:grFrGravel,len:15,a:[1500,.2,0],br:4000,song:1,pigeon:1,beret:1},
  {id:'fr_harbour',rg:20,bg:bgFrHarbour,gr:grFrPromenade,len:15,a:[1100,.3,1],br:5000,pigeon:1,beret:1},
- {id:'eg_pyramids',rg:21,bg:bgEgPyramids,gr:grEgSand,len:15,a:[1700,.25,0],br:4600,pigeon:1,nemes:1},
- {id:'eg_temple',rg:21,bg:bgEgTemple,gr:grEgPaving,len:15,a:[1400,.22,0],br:4200,pigeon:1,nemes:1},
- {id:'eg_tomb',rg:21,bg:bgEgTomb,gr:grEgTomb,len:15,a:[420,.16,0],br:2600,pigeon:1,nemes:1},
- {id:'eg_river',rg:21,bg:bgEgRiver,gr:grEgBank,len:15,a:[900,.3,1],br:4000,pigeon:1,nemes:1}];
+ {id:'eg_pyramids',rg:21,bg:bgEgPyramids,gr:grEgSand,len:15,a:[1700,.25,0],br:4600,bird:'falcon'},
+ {id:'eg_temple',rg:21,bg:bgEgTemple,gr:grEgPaving,len:15,a:[1400,.22,0],br:4200,bird:'falcon'},
+ {id:'eg_tomb',rg:21,bg:bgEgTomb,gr:grEgTomb,len:15,a:[420,.16,0],br:2600,bird:'bat'},
+ {id:'eg_river',rg:21,bg:bgEgRiver,gr:grEgBank,len:15,a:[900,.3,1],br:4000,bird:'falcon'}];
 const ZSTART=[];let ZLOOP=0;for(const Z of ZONES){ZSTART.push(ZLOOP);ZLOOP+=Z.len}
 /* RN places make the route; the daily course sits after them in ZONES so everything that draws a place works the same */
 const RN=ZONES.length;ZONES.push(...DZONES);
@@ -2082,10 +2096,11 @@ function drawToy(x,y,s,rot){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.sc
 function drawThief(){if(thief){const bob=Math.sin(t*3+thief.ph)*6;ctx.save();ctx.translate(thief.x,thief.y);ctx.scale(-1,1);drawGull({x:0,y:0,ph:thief.ph,pg:false});ctx.restore();if(!thief.let)drawToy(thief.x+25,thief.y+bob+4,.8,.35)}
  if(toy)drawToy(toy.x,toy.y,.75,toy.t*7)}
 function drawGull(g){const y=g.y+Math.sin(t*3+g.ph)*6,w=Math.sin(t*(g.fl>0?26:14)+g.ph),pg=g.pg,O=pg?'#2a2f36':'#34424e';ctx.save();ctx.translate(g.x,y);ctx.scale(1.2,1.2);
+ if(g.kd){(g.kd==='bat'?egBat:egFalcon)(w);ctx.restore();return}
  const wing=()=>{ctx.beginPath();ctx.moveTo(-14,-14*w-2);ctx.quadraticCurveTo(-6,-6*w-6,0,-2);ctx.quadraticCurveTo(6,-6*w-6,14,-14*w-2);ctx.stroke()};ctx.lineCap='round';ctx.strokeStyle=O;ctx.lineWidth=6.5;wing();ctx.strokeStyle=pg?'#5f6873':'#7f8b96';ctx.lineWidth=4;wing();
  ctx.fillStyle=O;ctx.beginPath();ctx.moveTo(13,-2.5);ctx.lineTo(22.5,-5.5);ctx.lineTo(21.5,4.5);ctx.lineTo(13,1);ctx.fill();ell(2,0,14.6,8.1,O);circ(-10,-3,7.1,O);
  ell(2,0,13,6.5,pg?'#a4acb6':'#fff');circ(-10,-3,5.5,pg?'#7d8792':'#fff');if(pg)circ(-6,1,3.2,'rgba(110,190,150,.7)');ctx.fillStyle=pg?'#3b3b3b':'#ffc533';ctx.beginPath();ctx.moveTo(-15,-3);ctx.lineTo(pg?-19:-22,-1);ctx.lineTo(-15,0);ctx.fill();circ(-11,-4.5,1.3,pg?'#e8742a':'#222');
- ctx.fillStyle=pg?'#6f7883':'#ddd';ctx.beginPath();ctx.moveTo(14,-1);ctx.lineTo(21,-4);ctx.lineTo(20,3);ctx.fill();if(g.br)drawBeret(-10,-8,.85);if(g.nm)drawNemesMini(-10,-8,.85);ctx.restore()}
+ ctx.fillStyle=pg?'#6f7883':'#ddd';ctx.beginPath();ctx.moveTo(14,-1);ctx.lineTo(21,-4);ctx.lineTo(20,3);ctx.fill();if(g.br)drawBeret(-10,-8,.85);ctx.restore()}
 function drawTreat(p){ctx.save();ctx.translate(p.x,p.y+Math.sin(t*4+p.x*.05)*4);circ(0,0,22,'rgba(255,236,170,.45)');ctx.rotate(-.35);
  const B='#d9a066',E='#a8703a';for(const sx of[-1,1])for(const sy of[-1,1])circ(sx*11,sy*4.5,5.5,B);ctx.fillStyle=B;rr(-11,-5,22,10,2);ctx.fill();
  ctx.strokeStyle=E;ctx.lineWidth=1.6;ctx.beginPath();for(const sx of[-1,1])for(const sy of[-1,1])ctx.arc(sx*11,sy*4.5,5.5,0,7);ctx.stroke();
