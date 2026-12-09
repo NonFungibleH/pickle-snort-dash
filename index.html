@@ -83,7 +83,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .big{font:400 56px/1 'Lilita One',sans-serif;color:#22381a;margin:4px 0}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;font-weight:800;margin-bottom:14px}
 .row span{white-space:nowrap}
-.medal{display:inline-block;background:#ffe27a;color:#6b4a00;border-radius:999px;padding:4px 14px;font-weight:800;margin-bottom:14px}
+
 .go{font:400 24px 'Lilita One',sans-serif;background:var(--p);color:#fff;border-radius:16px;padding:14px 40px;min-height:56px;box-shadow:0 5px 0 #c8456a}
 .go:active{transform:translateY(3px);box-shadow:0 2px 0 #c8456a}
 .go:focus-visible,.snd button:focus-visible{outline:3px solid #22381a;outline-offset:3px}
@@ -180,7 +180,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 </ul><button class="go" id="go2">Let's go!</button></div></div>
 <div class="ov hide" id="over"><div class="card"><h2 id="ovT">Bonk!</h2><div class="scl"><div class="big" id="ovS">0</div><span id="ovB">Best 0</span></div><div id="ovF" class="hide"><canvas id="famC" width="320" height="260" style="position:static;inset:auto;width:120px;height:98px;display:block;margin:0 auto 6px"></canvas></div>
 <div id="ovA" class="hide"><canvas id="catC" width="320" height="260" style="position:static;inset:auto;width:120px;height:98px;display:block;margin:0 auto"></canvas><p class="small" id="catMsg" style="margin:0 0 12px">Not impressed.</p></div>
-<p class="rew" id="ovP">0 pickles</p><div class="course hide" id="ovCourse"><div class="cbar2"><i></i></div><span></span></div><div class="news"><p class="hide" id="ovU"></p><p class="hide" id="ovC"></p><div class="medal hide" id="ovM"></div><p class="hide" id="ovBuy">You can buy something new!</p></div>
+<p class="rew" id="ovP">0 pickles</p><div class="course hide" id="ovCourse"><div class="cbar2"><i></i></div><span></span></div><div class="news"><p class="hide" id="ovU"></p><p class="hide" id="ovC"></p><p class="hide" id="ovBuy">You can buy something new!</p></div>
 <div class="lbw hide" id="lbForm"><div class="lbsheet"><p class="small" id="lbFormH" style="margin:0 0 8px">Your name for the board</p><div class="ini"><input id="ini" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your name (up to 6 letters or numbers)"><button class="go sm" id="save">Save</button></div><p class="small" id="lbMsg" style="margin:0 0 10px" aria-live="polite"></p><button class="linkbtn" id="lbSkip">Not now</button></div></div>
 <button class="go" id="again">Again</button><div class="acts"><button class="go sm sec" id="ovMenu">Menu</button><button class="go sm sec" id="ovWard"><svg class="ic" aria-hidden="true"><use href="#i-hat"/></svg> Wardrobe</button><button class="go sm sec hide" id="shareBtn"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Share</button></div><button class="go sm dbl hide" id="ovDbl"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg> Double pickles</button><button class="go sm dbl hide" id="ovMore"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg> One more go</button><p class="small hide" id="ovDblMsg" style="margin:0 0 10px;font-weight:800;opacity:1"></p><button class="linkbtn hide" id="ovNoAds">Remove ads</button><p class="small" id="ovIapMsg" style="margin:0;font-weight:800"></p><button class="linkbtn hide" id="ovDaily"></button>
 <h3 class="hide" id="lbOverH" style="margin:4px 0 6px">Today's board</h3><ol class="lb hide" id="lbOver"></ol><button class="linkbtn" id="lbFold"></button></div></div>
@@ -218,7 +218,6 @@ let W=400,H=600,K=1,dpr=1,LW=400,TOP=0;
 let state='menu',t=0,last=0,muted=false,ac=null;
 let P,jars,pks,parts,texts,gulls,score,pickles,wheeze,speed,scrollX=0,shake=0,flash=0,deadT=0,zone=0,prevZone=0,zBlend=1,cat=null,catCd=6,catN=0,hp=3,hurtT=0,power=0;
 let daily=false,runDay='',zOff=0,pick='std';
-const MEDALS=[[10,'Good pup'],[20,'Snort star'],[30,'Top dog'],[50,'Legend']];
 let tipSeen=null,tipQ=[],pill=null,newbie=false;
 let cardZ=-1,runCards=[];
 /* the weather cat pops up three points before a pickle storm */
@@ -392,7 +391,7 @@ function die(){if(state!=='play')return;cat=null;wcat=null;power=0;lastRunMs=per
  overDue=true;restT=0;clearTimeout(overTO);overTO=setTimeout(dueOver,2500)}
 /* the card comes up once she has landed and lain still for a moment (game time); the timer covers a stalled loop */
 function dueOver(){if(!overDue)return;overDue=false;clearTimeout(overTO);if(state!=='dead')return;if(ads&&rewardReady&&!continued&&!daily&&score>=3)showCont();else endRun()}
-/* a Daily Dash counts for pickles and games played, not for the best score, medals or the lifetime top */
+/* a Daily Dash counts for pickles and games played, not for the best score or the lifetime top */
 function endRun(){const nb=!daily&&score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),String(best))}catch(e){}try{const gc=(parseInt(localStorage.getItem('pickleGc')||0)+1);localStorage.setItem('pickleGc',gc);if(gc===3||gc===10||gc===25)requestReview()}catch(e){}}
  try{localStorage.setItem('pickleGames',String((+localStorage.getItem('pickleGames')||0)+1))}catch(e){}
   const bank0=W8.bank,tot=bankRun(pickles);buyNudge=Object.values(SHOP).flat().filter(i=>!i.goal&&i.p>bank0&&i.p<=tot&&!W8.owned.has(i.id)).sort((a,b)=>b.p-a.p)[0]||null;$('ovBuy').textContent=buyNudge?'Enough for the '+buyNudge.n+'!':'';if(!daily)ST.top=Math.max(ST.top,score);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();runUn=newLooks.concat(goalUnlocks());newLooks=[];updIap();$('ovIapMsg').textContent='';sayUnlocks(runUn);updBank();$('ovC').innerHTML=ic('card')+(runCards.length>1?' New postcards: ':' New postcard: ')+esc(runCards.join(', '));$('ovC').classList.toggle('hide',!runCards.length);
@@ -402,7 +401,6 @@ function endRun(){const nb=!daily&&score>best;if(nb){best=score;try{localStorage
  $('ovCourse').classList.toggle('hide',!daily);if(daily){$('ovCourse').querySelector('i').style.width=(courseFrac()*100)+'%';$('ovCourse').querySelector('span').textContent=(dailyDone?'Course finished! ':'Course: ')+Math.min(score,DAILY.len)+' of '+DAILY.len}
  if(daily){const d=loadDaily();if(d.day===runDay&&score>d.best){d.best=score;saveDaily(d)}$('ovT').textContent='Daily Dash';$('ovB').textContent="Today's best "+(d.day===runDay?d.best:score)}
  {const g=daily?goesLeft(loadDaily()):0;$('again').innerHTML=g>0?'Go again <span class="dsub">'+g+' left</span>':'Again'}
- const m=daily?'':score>=50?'Legend':score>=30?'Top dog':score>=20?'Snort star':score>=10?'Good pup':'';$('ovM').textContent=m;$('ovM').classList.toggle('hide',!m);
  lbAfterRun(nb);$('shareBtn').classList.toggle('hide',!(score>0&&(IS_NATIVE||navigator.share)));
  /* the first time Pickle gets the toy home, the ending comic plays before the game-over card */
  if(endingDue){endingDue=false;openComic('ending',()=>{$('over').classList.remove('hide');syncBanner();updDbl();updMore()})}else{$('over').classList.remove('hide');syncBanner();updDbl();updMore()}}
@@ -410,7 +408,7 @@ function sayUnlocks(un){$('ovU').textContent=un.length===1?un[0]+' unlocked!':un
 function revive(){continued=true;state='resume';hp=1;hurtT=2;power=0;P.y=P.ry=GH*.42;P.vy=0;P.rot=0;P.rotV=0;flash=.6;
  jars=jars.filter(j=>j.x>P.x+240);gulls=gulls.filter(g=>g.x>P.x+240);pks=pks.filter(p=>p.x>P.x+60);txt('Keep going!',LW/2,GH*.28,'#ffe27a',34)}
 let howFirst=false;
-// one message at a time in a fixed pill under the score: tips, postcards, medals; the next waits in tipQ (step() shows it in play)
+// one message at a time in a fixed pill under the score: tips, postcards; the next waits in tipQ (step() shows it in play)
 function note(s,kind='tip',life=2.4){if(pill&&pill.s===s||tipQ.some(n=>n.s===s))return;const n={s,kind,life,max:life};if(kind==='gold')tipQ.unshift(n);else tipQ.push(n)}
 function showTip(s){note(s)}
 function tipOnce(id,text){if(!tipSeen){tipSeen=new Set();try{const a=JSON.parse(localStorage.getItem('pickleTips')||'[]');if(Array.isArray(a))a.forEach(x=>tipSeen.add(x))}catch(e){}}if(tipSeen.has(id))return false;tipSeen.add(id);try{localStorage.setItem('pickleTips',JSON.stringify([...tipSeen]))}catch(e){}showTip(text);return true}
@@ -442,7 +440,7 @@ function update(dt){
  P.rot+=(clamp(P.vy/850,-.45,1.2)-P.rot)*Math.min(1,dt*12);
  scrollX+=speed*dt;if(gulls.length)tipOnce('bird','Dodge the birds!');
  if(jars[jars.length-1].x<LW+40-D.spacing)jars.push(newJar(jars[jars.length-1].x+D.spacing));
- for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(!daily){const md=MEDALS.find(m=>m[0]===score);if(md){note(md[1]+' medal!','gold',2);sfx.cheer()}}if(--catCd<=0&&!cat&&!wcat){catN++;cat={t:0,done:false,state:'sit',kind:catN%2?'treat':'carrot'};catCd=12+(cRand()*6|0);sfx.meow()}const z=zoneFor(score+zOff);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(!hasToy&&!daily){if(ZONES[z].leg==='home')startThief(true);else if(ZONES[z].rg!==ZONES[prevZone].rg)startThief(false)}}}}
+ for(const j of jars){j.x-=speed*dt;if(!j.passed&&j.x+JW<P.x-14){j.passed=true;score++;sfx.point();if(--catCd<=0&&!cat&&!wcat){catN++;cat={t:0,done:false,state:'sit',kind:catN%2?'treat':'carrot'};catCd=12+(cRand()*6|0);sfx.meow()}const z=zoneFor(score+zOff);if(z!==zone){prevZone=zone;zone=z;zAt[z]=scrollX;zBlend=0;sfx.zone();if(!hasToy&&!daily){if(ZONES[z].leg==='home')startThief(true);else if(ZONES[z].rg!==ZONES[prevZone].rg)startThief(false)}}}}
  jars=jars.filter(j=>j.x>-120);if(zone!==cardZ){cardZ=zone;winCard(ZONES[zone].id)}if(daily&&!dailyDone&&score>=DAILY.len){dailyDone=true;winDaily(DAILY.c)}
  if(rain&&rain.t<0&&!rain.warned&&score>=rain.at-3&&!cat){rain.warned=true;wcat={t:0,say:'Pickle storm ahead!'};sfx.meow()}
  if(wcat){wcat.t+=dt;if(wcat.t>2.6)wcat=null}
@@ -2561,10 +2559,9 @@ function shareCard(){const c=document.createElement('canvas');c.width=1080;c.hei
  k.textAlign='center';k.lineJoin='round';k.font="400 120px 'Lilita One',sans-serif";k.lineWidth=22;k.strokeStyle='#22381a';k.strokeText("Pickle's Dash",540,170);k.fillStyle='#fff';k.fillText("Pickle's Dash",540,170);
  k.fillStyle='#22381a';k.beginPath();k.roundRect(0,SH-40,1080,600,[56,56,0,0]);k.fill();
  const old=ctx;ctx=k;k.setTransform(5.5,0,0,5.5,0,0);drawPickle(300/5.5,(SH-10)/5.5,-.18,(t%.55),false,false);k.setTransform(1,0,0,1,0,0);ctx=old;
- const cx=720,m=daily?'':score>=50?'Legend':score>=30?'Top dog':score>=20?'Snort star':score>=10?'Good pup':'';
+ const cx=720;
  k.fillStyle='#ffe27a';k.font="800 46px Nunito,sans-serif";k.fillText(daily?'Daily Dash · '+dayLabel(runDay):mode==='easy'?'I scored (Easy)':'I scored',cx,SH+50);
  k.fillStyle='#fff';k.font="400 230px/1 'Lilita One',sans-serif";k.fillText(String(score),cx,SH+250);
- if(m){k.font="800 44px Nunito,sans-serif";const w=k.measureText(m).width+64;k.fillStyle='#ffe27a';k.beginPath();k.roundRect(cx-w/2,SH+282,w,70,35);k.fill();k.fillStyle='#6b4a00';k.fillText(m,cx,SH+332)}
  k.fillStyle='#fff8ea';k.font="800 50px Nunito,sans-serif";k.fillText('Can you beat it?',540,1240);k.fillStyle='#c8f59a';k.font="700 34px Nunito,sans-serif";k.fillText('pickles-snort-dash.vercel.app',540,1298);
  return c}
 function shareText(){return daily?`Daily Dash 🐾 ${score} points · ${DAILY.flag}`:`I scored ${score} in Pickle's Dash! Can you beat it? 🐾`}
