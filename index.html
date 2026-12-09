@@ -2344,7 +2344,7 @@ async function adsBoot(){const M=CAP('AdMob');if(!M)return;
   M.addListener('bannerAdSizeChanged',s=>{bannerH=s.height||0;setAdH()});
   loadReward();loadInter();syncBanner()}catch(e){}}
 function setAdH(){document.documentElement.style.setProperty('--ad-h',(bannerUp?bannerH:0)+'px')}
-async function loadReward(){if(!ads||rewardReady)return;try{await ads.prepareRewardVideoAd({adId:UNIT.reward,isTesting:ADS.test});rewardReady=true;updDbl();updMore();updDailyBtn()}catch(e){setTimeout(loadReward,30e3)}}
+async function loadReward(){if(!ads||rewardReady)return;try{await ads.prepareRewardVideoAd({adId:UNIT.reward,isTesting:ADS.test,ssv:{userId:lbPid,customData:dayKey()}});rewardReady=true;updDbl();updMore();updDailyBtn()}catch(e){setTimeout(loadReward,30e3)}}
 async function loadInter(){if(!ads||interReady)return;try{await ads.prepareInterstitial({adId:UNIT.inter,isTesting:ADS.test});interReady=true}catch(e){setTimeout(loadInter,30e3)}}
 /* shows a full-screen ad and resolves once it has closed; game audio is paused meanwhile */
 async function fullAd(show,closeEvents){let done,off=[];const closed=new Promise(r=>done=r);
@@ -2382,19 +2382,33 @@ function saveDaily(d){try{localStorage.setItem('pickleDaily',JSON.stringify(d))}
 function goesLeft(d){return Math.max(0,Math.min(4,3+(d.extra?1:0)-d.used))}
 const canMore=d=>!!ads&&rewardReady&&!adBusy&&!d.extra;
 function updDailyBtn(){const d=loadDaily(),g=goesLeft(d),more=g===0&&canMore(d),on=pick==='daily';
- $('dailySub').innerHTML=g>0?g+(g===1?' go left':' goes left')+(d.best>0?' · best '+d.best:''):more?ic('film')+' Watch an ad for 1 more go':'New course tomorrow'+(d.best>0?' · best '+d.best:'');$('dailySub').classList.toggle('hide',!on);$('start').disabled=on&&g===0&&!more}
+ $('dailySub').innerHTML=g>0?g+(g===1?' go left':' goes left')+(d.best>0?' · best '+d.best:''):more?ic('film')+' Watch an ad for 1 more go':'New course tomorrow'+(d.best>0?' · best '+d.best:'');$('dailySub').classList.toggle('hide',!on);$('start').disabled=on&&g===0&&!more&&!extraPend}
 function updMore(){const d=loadDaily(),g=goesLeft(d),card=state==='dead'&&!$('over').classList.contains('hide');$('ovMore').classList.toggle('hide',!(daily&&card&&g===0&&canMore(d)));
  $('ovDaily').innerHTML=ic('cal')+' Daily Dash · '+g+(g===1?' go left':' goes left');$('ovDaily').classList.toggle('hide',!(!daily&&card&&g>0))}
 /* a go is used when the run is started, from the title button or "Go again" */
 /* what Daily Dash is: shown the first time it's tapped and whenever today's goes are used up */
 function openDailyInfo(canPlay){$('dailyPlay').classList.toggle('hide',!canPlay);$('dailyAdTxt').classList.toggle('hide',!ads);$('menu').classList.add('hide');$('dailyInfo').classList.remove('hide');syncBanner()}
-function startDaily(){if(adBusy)return;const d=loadDaily();if(goesLeft(d)>0){d.used++;saveDaily(d);daily=true;runDay=d.day;play();return}if(canMore(d))moreGo()}
+function startDaily(){if(adBusy)return;const d=loadDaily();if(goesLeft(d)>0){d.used++;saveDaily(d);daily=true;runDay=d.day;play();tellGo(d.day);return}if(extraPend){claimPend();return}if(canMore(d))moreGo()}
+/* the server counts each player's Daily goes; offline the phone's count stands. If the server says none are left
+   (another install of this player used them) the run stops and the title shows the goes as used */
+async function tellGo(day){let r=null;try{r=await lbFetch({method:'POST',body:JSON.stringify({action:'dailyGo',pid:lbPid,day})})}catch(e){return}
+ if(!r||!r.j||!Number.isFinite(+r.j.used))return;mergeGoes(r.j);
+ if(r.status===403&&daily&&runDay===day&&['ready','play','pause','resume'].includes(state)){for(const id of ['pause','over'])$(id).classList.add('hide');cat=null;wcat=null;power=0;pickles=0;daily=false;reset();state='menu';$('menu').classList.remove('hide');updDailyBtn();updExit();syncBanner()}}
+/* takes the server's goes, never giving any back */
+function mergeGoes(j){const d=loadDaily();d.used=Math.min(4,Math.max(d.used,Math.floor(+j.used)||0));d.extra=d.extra||j.extra===true;saveDaily(d);updDailyBtn();updMore()}
+async function syncGoes(){const day=dayKey();try{const r=await lbFetch({},'action=daily&pid='+lbPid+'&day='+day);if(r&&r.ok&&r.j&&day===dayKey())mergeGoes(r.j)}catch(e){}}
+/* after the Daily's ad, the server confirms the extra go (AdMob tells it the ad was watched; that can take a moment) */
+let extraPend=false;
+async function confirmExtra(tries=6,gap=1000){let reached=false;
+ for(let i=0;i<tries;i++){try{const r=await lbFetch({method:'POST',body:JSON.stringify({action:'dailyExtra',pid:lbPid,day:dayKey()})});if(r&&r.status<500)reached=true;if(r&&r.ok&&r.j&&r.j.extra===true){mergeGoes(r.j);return true}}catch(e){if(!reached)break}if(i<tries-1)await new Promise(f=>setTimeout(f,gap))}
+ if(!reached){const d=loadDaily();d.extra=true;saveDaily(d);return true}return false}
+async function claimPend(){if(adBusy)return;adBusy=true;$('dailySub').textContent='Checking your extra go...';const ok=await confirmExtra(3,1000);adBusy=false;if(ok){extraPend=false;startDaily()}else{updDailyBtn();$('dailySub').textContent='Still checking the ad. Try again in a moment'}}
 async function moreGo(){const d=loadDaily();if(adBusy||goesLeft(d)>0||!canMore(d))return;adBusy=true;rewardReady=false;rewardEarned=false;$('ovMore').classList.add('hide');updDbl();
  const ok=await fullAd(()=>ads.showRewardVideoAd().then(r=>{if(r&&r.type!=null)rewardEarned=true}),['onRewardedVideoAdDismissed','onRewardedVideoAdFailedToShow']);
- adBusy=false;loadReward();if(ok&&rewardEarned){const e=loadDaily();e.extra=true;saveDaily(e);startDaily()}else{updDailyBtn();updMore();updDbl()}}
-function dailyFromMenu(){A();const d=loadDaily(),g=goesLeft(d);let seen=false;try{seen=localStorage.getItem('pickleDailySeen')==='1'}catch(e){}if((seen&&g>0)||(g===0&&canMore(d))){startDaily();return}if(g>0)openDailyInfo(true)}
+ adBusy=false;loadReward();if(ok&&rewardEarned){extraPend=true;claimPend()}else{updDailyBtn();updMore();updDbl()}}
+function dailyFromMenu(){A();const d=loadDaily(),g=goesLeft(d);let seen=false;try{seen=localStorage.getItem('pickleDailySeen')==='1'}catch(e){}if((seen&&g>0)||(g===0&&(canMore(d)||extraPend))){startDaily();return}if(g>0)openDailyInfo(true)}
 $('dailyPlay').addEventListener('click',()=>{try{localStorage.setItem('pickleDailySeen','1')}catch(e){}$('dailyInfo').classList.add('hide');startDaily()});$('dailyClose').addEventListener('click',()=>{$('dailyInfo').classList.add('hide');$('menu').classList.remove('hide');syncBanner()});$('ovMore').addEventListener('click',moreGo);$('ovDaily').addEventListener('click',()=>{A();startDaily()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){updDailyBtn();updMore()}});updDailyBtn();setTimeout(lbSendWear,2000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){updDailyBtn();updMore();syncGoes()}});updDailyBtn();setTimeout(lbSendWear,2000);syncGoes();
 /* the web game checks for a new version when it comes back to the front on the title screen, and reloads to it (never mid-run) */
 let verTag=null;
 async function checkUpdate(f=fetch,reload=()=>location.reload(),first=false){try{if(!first&&state!=='menu')return;const r=await f(location.pathname||'/',{method:'HEAD',cache:'no-store'}),tag=r&&r.headers&&r.headers.get('etag');if(!tag)return;if(first||!verTag){verTag=tag;return}if(tag!==verTag)reload()}catch(e){}}
@@ -2521,7 +2535,7 @@ $('settSfx').addEventListener('click',()=>{setSfx(!sfxOn);$('settSfx').setAttrib
 $('settMus').addEventListener('click',()=>{setMusic(!musicOn);$('settMus').setAttribute('aria-checked',String(musicOn))});
 $('settHap').addEventListener('click',()=>{hapticOn=!hapticOn;try{localStorage.setItem('pickleHaptic',hapticOn?'on':'off')}catch(e){}$('settHap').setAttribute('aria-checked',String(hapticOn));haptic(30)});
 /* the chips: Easy and Standard set the run rules and are remembered; Daily picks today's course (and Today's board) */
-function setMode(m){pick=m;if(m!=='daily'){mode=m;try{localStorage.setItem('pickleMode',m)}catch(e){}}for(const b of document.querySelectorAll('#modes button')){const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}loadBest();$('best1').textContent=m!=='daily'&&best>0?`Best: ${best}`:'';updDailyBtn();if(m==='daily')lbPickDay=[];else lbTop=[];lbRender();lbLoad()}
+function setMode(m){pick=m;if(m!=='daily'){mode=m;try{localStorage.setItem('pickleMode',m)}catch(e){}}for(const b of document.querySelectorAll('#modes button')){const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}loadBest();$('best1').textContent=m!=='daily'&&best>0?`Best: ${best}`:'';updDailyBtn();if(m==='daily'){lbPickDay=[];syncGoes()}else lbTop=[];lbRender();lbLoad()}
 for(const b of document.querySelectorAll('#modes button'))b.addEventListener('click',()=>setMode(b.dataset.m));
 loadWard();loadStats();giveGift();newLooks=goalUnlocks();updBank();setMode(mode);
 requestAnimationFrame(frame);
