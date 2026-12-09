@@ -1367,7 +1367,7 @@ const ZSTART=[];let ZLOOP=0;for(const Z of ZONES){ZSTART.push(ZLOOP);ZLOOP+=Z.le
 const RN=ZONES.length;ZONES.push(...DZONES);
 const zoneIndex=id=>ZONES.findIndex(z=>z.id===id);
 /* the Daily courses by the UTC day they start: each runs until the next one starts. A course is its four places in turn, a new one every 15 points, four times round (240) */
-const DCOURSES=[{c:'fr',from:'2026-01-01',flag:'🇫🇷',zones:['fr_tower','fr_lavender','fr_chateau','fr_harbour']},{c:'eg',from:'2026-12-10',flag:'🇪🇬',zones:['eg_pyramids','eg_temple','eg_tomb','eg_river']}];
+const DCOURSES=[{c:'fr',from:'2026-01-01',flag:'🇫🇷',zones:['fr_tower','fr_lavender','fr_chateau','fr_harbour']},{c:'eg',from:'2026-12-09',flag:'🇪🇬',zones:['eg_pyramids','eg_temple','eg_tomb','eg_river']}];
 function courseFor(day){let c=DCOURSES[0];for(const k of DCOURSES)if(k.from<=day)c=k;return c}
 function dailyFor(day){const k=courseFor(day);return{c:k.c,flag:k.flag,zones:k.zones.map(zoneIndex),len:240}}
 /* today's course; a Daily run keeps the course of the day it started on (startDaily) */
