@@ -2964,6 +2964,13 @@ $('contYes').addEventListener('click',acceptCont);$('ovDbl').addEventListener('c
 $('muM').addEventListener('click',()=>setMusic(!musicOn));$('pMus').addEventListener('click',()=>setMusic(!musicOn));$('pSfx').addEventListener('click',()=>setSfx(!sfxOn));$('muS').addEventListener('click',()=>setSfx(!sfxOn));setMusic(musicOn);setSfx(sfxOn);
 /* one emoji per region for the Daily Dash share line: never a place name */
 const dayLabel=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+/* the phone apps' splash picture (2732 square, scripts/make-splash.sh): plain sky, the title in two lines like the logo, Pickle sitting in front of it; kept inside the middle 1100 px so a phone's portrait crop never cuts it */
+function drawSplash(k){const C=1366;k.setTransform(1,0,0,1,0,0);k.fillStyle='#b8deff';k.fillRect(0,0,2732,2732);
+ k.textAlign='center';k.lineJoin='round';const F=S=>`400 ${S}px 'Lilita One',sans-serif`;let S=320;k.font=F(S);const w=Math.max(k.measureText("Pickle's").width,k.measureText('Dash').width);S=Math.floor(S*Math.min(1,1000/w));k.font=F(S);
+ const lines=[["Pickle's",990],['Dash',990+S*.95]];
+ k.fillStyle='rgba(34,56,26,.35)';for(const [s,y] of lines)k.fillText(s,C,y+S*.09);
+ k.lineWidth=S*.25;k.strokeStyle='#22381a';for(const [s,y] of lines)k.strokeText(s,C,y);k.fillStyle='#ffe27a';for(const [s,y] of lines)k.fillText(s,C,y);
+ const old=ctx;ctx=k;try{ell(C,2045,300,36,'rgba(34,56,26,.18)');drawPickleSit(C,2030,9.4)}finally{ctx=old}}
 function shareCard(){const c=document.createElement('canvas');c.width=1080;c.height=1350;const k=c.getContext('2d'),SH=810;
  const sy=cv.height*.12,sh=cv.height-sy,s=Math.max(1080/cv.width,SH/sh),dw=cv.width*s,dh=sh*s;k.drawImage(cv,0,sy,cv.width,sh,(1080-dw)/2,(SH-dh)/2,dw,dh);
  k.textAlign='center';k.lineJoin='round';k.font="400 120px 'Lilita One',sans-serif";k.lineWidth=22;k.strokeStyle='#22381a';k.strokeText("Pickle's Dash",540,170);k.fillStyle='#fff';k.fillText("Pickle's Dash",540,170);
