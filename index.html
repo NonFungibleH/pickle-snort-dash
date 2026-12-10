@@ -2833,7 +2833,7 @@ const ADS={test:true,
  ios:{reward:'ca-app-pub-3940256099942544/1712485313',inter:'ca-app-pub-3940256099942544/4411468910',banner:'ca-app-pub-3940256099942544/2934735716'},
  and:{reward:'ca-app-pub-3940256099942544/5224354917',inter:'ca-app-pub-3940256099942544/1033173712',banner:'ca-app-pub-3940256099942544/6300978111'}};
 const UNIT=ADS[window.Capacitor?.getPlatform?.()==='ios'?'ios':'and'];
-const INTER_EVERY=3,INTER_GAP=90e3,INTER_AFTER_GAMES=3; // every 3rd restart, 90s apart, never in a player's first 3 games
+const INTER_EVERY=2,INTER_GAP=90e3,INTER_AFTER_GAMES=3; // every 3rd restart, 90s apart, never in a player's first 3 games
 let ads=null,rewardReady=false,rewardEarned=false,interReady=false,lastFullAd=Date.now(),sinceInter=0,adBusy=false,bannerMade=false,bannerUp=false,bannerH=0,contT=null;
 let IAP=CAP('NativePurchases'),noAds=false,iapPrice='£2.99',iapReady=false,iapGen=0;try{noAds=localStorage.getItem('pickleNoAds')==='1'}catch(e){}
 const NOADS_ID='remove_ads';
