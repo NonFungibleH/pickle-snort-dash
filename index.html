@@ -5,6 +5,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#22381a">
 <link rel="apple-touch-icon" href="app-icons/icon-180.png">
+<link rel="icon" type="image/png" href="app-icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pickle's Dash">
@@ -46,6 +47,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 const IS_NATIVE = !!(window.Capacitor?.isNativePlatform?.());
 const LB_BASE = IS_NATIVE ? 'https://pickles-snort-dash.vercel.app/api/scores' : '/api/scores';
 const CAP = n => IS_NATIVE ? window.Capacitor?.Plugins?.[n] : null;
+// offline: the web version saves itself (sw.js) so it opens with no signal; the apps carry their own copy
+if (!IS_NATIVE && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 async function nativeHaptic(style) { try { await CAP('Haptics')?.impact({ style }); } catch(e) {} }
 async function nativeShare(text, url) { const S = CAP('Share'); if (!S) return false; try { await S.share({ text, url, dialogTitle: "Pickle's Dash" }); } catch(e) {} return true; }
 async function requestReview() { try { await CAP('RateApp')?.requestReview(); } catch(e) {} }
