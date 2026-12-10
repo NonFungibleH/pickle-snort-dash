@@ -69,7 +69,7 @@ async function requestReview() { try { await CAP('RateApp')?.requestReview(); } 
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="currentColor"/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 12c-3.5 0-6.5 3.5-6.5 6.2 0 2 1.6 2.8 3.4 2.8 1.3 0 2-.6 3.1-.6s1.8.6 3.1.6c1.8 0 3.4-.8 3.4-2.8 0-2.7-3-6.2-6.5-6.2z"/><ellipse cx="6" cy="10" rx="2" ry="2.6"/><ellipse cx="9.5" cy="5.6" rx="2.1" ry="2.8"/><ellipse cx="14.5" cy="5.6" rx="2.1" ry="2.8"/><ellipse cx="18" cy="10" rx="2" ry="2.6"/></g></symbol>
-<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2.9-1.2 1.8v.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.5" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.6" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.6" fill="currentColor"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2.9-1.2 1.8v.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.5" fill="currentColor"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
 </defs></svg>
 <style>
 .stage{position:relative;height:100vh;height:100dvh;max-width:520px;margin:0 auto;overflow:hidden;background:#8fd3f4;touch-action:none}
@@ -142,7 +142,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #start:active{animation:none}
 .go.how3{font-size:16px;padding:10px 22px;min-height:44px;background:#fff8ea;color:#22381a;border:0;box-shadow:0 3px 0 rgba(0,0,0,.18);margin-top:8px}
 #menu .mrow{gap:6px;flex-wrap:nowrap}#menu .go.how3{font-size:clamp(12px,3.7vw,14px);padding:10px clamp(5px,1.8vw,8px);white-space:nowrap}.go.how3:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
-.gear-btn.hide{display:none}#exitBtn{z-index:3;font-weight:800}.gear-btn{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;background:rgba(34,56,26,.7);color:#fff;display:grid;place-items:center;border:0;cursor:pointer;font-size:22px;line-height:1}
+.gear-btn.hide{display:none}.gear-btn{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;background:rgba(34,56,26,.7);color:#fff;display:grid;place-items:center;border:0;cursor:pointer;font-size:22px;line-height:1}
 .gear-btn:active{transform:scale(.92)}
 .peekrow{display:flex;justify-content:flex-end;margin-top:8px}@media (max-height:700px){.peekrow{position:absolute;top:14px;right:116px;margin:0}}.peek-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;min-height:40px;border-radius:999px;border:0;background:rgba(34,56,26,.75);color:#fff;font-weight:800;font-size:14px;cursor:pointer}.peek-btn.hide{display:none}
 .peek-btn:active{transform:scale(.95)}
@@ -171,7 +171,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .go.danger{background:transparent;color:#b02020;border:2px solid rgba(180,30,30,.4);box-shadow:none;font-size:15px;padding:9px 18px;min-height:44px}
 .go.danger:active{transform:translateY(2px);background:rgba(220,30,30,.07);box-shadow:none}
 </style>
-<main class="stage" id="stage"><button class="gear-btn hide" id="exitBtn" aria-label="Pause"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button><canvas id="cv" aria-label="Pickle's Dash — tap to make Pickle the pug snort and fly between giant pickles"></canvas>
+<main class="stage" id="stage"><canvas id="cv" aria-label="Pickle's Dash — tap to make Pickle the pug snort and fly between giant pickles"></canvas>
 <div class="snd"><button id="muM" aria-pressed="true" aria-label="Music"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></button><button id="muS" aria-pressed="true" aria-label="Sound effects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
 <div class="ov title" id="menu">
 <button class="gear-btn" id="settBtn" aria-label="Open settings"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button>
@@ -388,7 +388,7 @@ function newJar(x){const sc=daily?Math.min(jn,30):score;if(daily)gRand=mulberry3
  {const by=birdAt(D,gh,sc,gy,ny,gRand);if(by!=null)gulls.push({x:x+JW+(D.spacing-JW)/2,y:by,ph:grnd(0,6),pg:!!ZONES[zone].pigeon,br:!!ZONES[zone].beret,kd:ZONES[zone].bird||null})}
  return{x,gy,gh,ny,passed:false}}
 function hurt(){hp--;if(hp<=0){die();return true}hurtT=1.6;shake=.25;sfx.bonk();haptic(25);P.vy=-380;txt('Ouch!',P.x+30,P.y-40,'#fff',26);return false}
-/* ✕ during a run pauses; Menu from the pause card leaves the run: pickles are banked, the game counts, no score is sent */
+/* Escape during a run pauses (keyboard only: there's no pause button on screen); Menu from the pause card leaves the run: pickles are banked, the game counts, no score is sent */
 let pausedFrom='play';
 function pauseRun(){if(!['play','ready','resume'].includes(state))return;pausedFrom=state;state='pause';$('pause').classList.remove('hide');updExit()}
 function resumeRun(){if(state!=='pause')return;$('pause').classList.add('hide');if(pausedFrom==='play'){P.ry=P.y;state='resume'}else state=pausedFrom;updExit()}
@@ -396,7 +396,7 @@ function quitRun(){if(state!=='pause')return;$('pause').classList.add('hide');ca
  try{localStorage.setItem('pickleGames',String((+localStorage.getItem('pickleGames')||0)+1))}catch(e){}
  bankRun(pickles);ST.earned+=Math.max(0,pickles|0);ST.runPk=Math.max(ST.runPk,pickles|0);ST.runTreat=Math.max(ST.runTreat,runTreats);saveStats();newLooks=newLooks.concat(goalUnlocks());
  pickles=0;daily=false;peek=false;reset();state='menu';$('menu').classList.remove('hide');updBank();updDailyBtn();updExit();syncBanner()}
-function updExit(){$('exitBtn').classList.toggle('hide',!['play','ready','resume'].includes(state));SND.classList.toggle('hide',['play','ready','resume','pause'].includes(state))}
+function updExit(){SND.classList.toggle('hide',['play','ready','resume','pause'].includes(state))}
 const SND=document.querySelector('.snd');
 function die(){if(state!=='play')return;cat=null;wcat=null;power=0;lastRunMs=performance.now()-runStart;state='dead';updExit();shake=.35;flash=1;deadT=0;sfx.bonk();haptic([55,30,55]);P.vy=-340;P.rotV=18;
  overDue=true;restT=0;clearTimeout(overTO);overTO=setTimeout(dueOver,2500)}
@@ -3107,7 +3107,7 @@ $('comic').addEventListener('click',()=>{A();comicNext()});$('lbFold').addEventL
 $('settStory').addEventListener('click',()=>openComic('whole',()=>$('settings').classList.remove('hide')));
 
 function closeSett(){$('settings').classList.add('hide');if(state==='menu'){$('menu').classList.remove('hide');updDailyBtn()}}
-$('settBtn').addEventListener('click',openSett);$('exitBtn').addEventListener('click',e=>{e.stopPropagation();A();pauseRun()});$('exitBtn').addEventListener('pointerdown',e=>e.stopPropagation());$('resumeBtn').addEventListener('click',resumeRun);$('quitBtn').addEventListener('click',quitRun);
+$('settBtn').addEventListener('click',openSett);$('resumeBtn').addEventListener('click',resumeRun);$('quitBtn').addEventListener('click',quitRun);
 $('settClose').addEventListener('click',closeSett);
 $('settHap').addEventListener('click',()=>{hapticOn=!hapticOn;try{localStorage.setItem('pickleHaptic',hapticOn?'on':'off')}catch(e){}$('settHap').setAttribute('aria-checked',String(hapticOn));haptic(30)});
 /* the chips: Easy and Standard set the run rules and are remembered; Daily picks today's course (and Today's board) */
