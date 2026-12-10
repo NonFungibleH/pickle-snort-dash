@@ -3022,7 +3022,7 @@ function sceneShot(z,w,h){const BH=340,BW=Math.round(BH*w/h),old=ctx,sx=scrollX,
  try{k.setTransform(1,0,0,1,0,0);bgZ(z);groundZ(z)}finally{ctx=old;LW=lw;scrollX=sx;t=tt;zAt[z]=za}
  const out=document.createElement('canvas');out.width=w;out.height=h;out.getContext('2d').drawImage(SHOT,0,GROUND-300,BW,BH,0,0,w,h);return out}
 /* ---------- comics: only before the first game, after the first trip home, or from Settings; never during a run ---------- */
-let comicOpen=false,comicName='intro',comicI=0,comicAfter=null,comicReadyAt=0;const comicShots={};
+let comicOpen=false,comicName='start',comicI=0,comicAfter=null,comicReadyAt=0;const comicShots={};
 function cdraw(k,fn){const o=ctx;ctx=k;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,640,480);k.setTransform(2,0,0,2,0,0);try{fn()}finally{ctx=o}}
 function cbg(z){if(!comicShots[z])comicShots[z]=sceneShot(z,640,480);ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(comicShots[z],0,0);ctx.setTransform(2,0,0,2,0,0)}
 function cpug(x,y,s,rot,toyOn){ctx.save();ctx.translate(x,y);ctx.scale(s,s);drawPickle(0,0,rot,t%.55,false,false);if(toyOn)drawToy(30,13,.75,.15);ctx.restore()}
@@ -3073,10 +3073,10 @@ const COMICS={start:[
  ending:[
  {s:'She caught up with the seagull and got her squeaky pickle back!',d:k=>cdraw(k,()=>{cbg(zoneIndex('downs'));cpug(160,122+Math.sin(t*5)*4,1.25,Math.sin(t*4)*.08,true);chearts(160,86)})},
  {s:'Home at last, tired and happy. The cat is not impressed.',d:k=>cdraw(k,cHome)}]};
-/* the opening is the first two pages (the picnic, the seagull); settings shows the whole story in one go */
-COMICS.intro=COMICS.start.slice(0,2);COMICS.whole=[...COMICS.start,...COMICS.ending];
+/* the opening plays on a first open (firstOpen); settings shows the whole story in one go */
+COMICS.whole=[...COMICS.start,...COMICS.ending];
 /* each page ignores taps for half a second, so reflex taps after a crash or a double-tap on Play can't rush past it (Skip always works) */
-function showPanel(){comicReadyAt=performance.now()+500;$('comicT').textContent=COMICS[comicName][comicI].s;if(comicI>0)sfx.pick();if(comicName!=='intro'&&comicI===COMICS[comicName].length-1)sfx.cheer()}
+function showPanel(){comicReadyAt=performance.now()+500;$('comicT').textContent=COMICS[comicName][comicI].s;if(comicI>0)sfx.pick();if(comicName!=='start'&&comicI===COMICS[comicName].length-1)sfx.cheer()}
 function drawComic(){COMICS[comicName][comicI].d($('comicC').getContext('2d'))}
 function openComic(name,after){comicOpen=true;comicName=name;comicI=0;comicAfter=after;for(const id of ['menu','settings','howto','over'])$(id).classList.add('hide');$('comic').classList.remove('hide');showPanel();drawComic();syncBanner()}
 function closeComic(skipped){if(!comicOpen)return;comicOpen=false;$('comic').classList.add('hide');const a=comicAfter;comicAfter=null;if(a)a(skipped);syncBanner()}
@@ -3084,7 +3084,9 @@ function comicNext(){if(!comicOpen||performance.now()<comicReadyAt)return;if(++c
 /* the opening comic plays once, the first time Play is tapped; after that Play goes straight to the game */
 /* Play starts whatever the chip says (the Daily chip starts the Daily, even on the very first go, after the story) */
 function playPicked(){if(pick==='daily')dailyFromMenu();else play()}
-function playFromMenu(){daily=false;let seen=false;try{seen=localStorage.getItem('pickleIntro')==='1'}catch(e){}if(seen){playPicked();return}try{localStorage.setItem('pickleIntro','1')}catch(e){}A();openComic('intro',()=>{try{localStorage.setItem('pickleHow','1')}catch(e){}playPicked()})}
+function playFromMenu(){daily=false;playPicked()}
+/* first open: the whole opening plays straight after the splash, then the home screen (Play never shows it) */
+function firstOpen(){let seen=true;try{seen=localStorage.getItem('pickleIntro')==='1'}catch(e){}if(seen)return;try{localStorage.setItem('pickleIntro','1');localStorage.setItem('pickleHow','1')}catch(e){}openComic('start',()=>{$('menu').classList.remove('hide');updDailyBtn()})}
 $('comic').addEventListener('click',()=>{A();comicNext()});$('lbFold').addEventListener('click',()=>{$('over').classList.toggle('lbopen');lbRender()});$('lbSkip').addEventListener('click',()=>{lbSkipped=true;$('lbForm').classList.add('hide')});$('comicSkip').addEventListener('click',e=>{e.stopPropagation();closeComic(true)});
 $('settStory').addEventListener('click',()=>openComic('whole',()=>$('settings').classList.remove('hide')));
 
@@ -3095,7 +3097,7 @@ $('settHap').addEventListener('click',()=>{hapticOn=!hapticOn;try{localStorage.s
 /* the chips: Easy and Standard set the run rules and are remembered; Daily picks today's course (and Today's board) */
 function setMode(m){pick=m;if(m!=='daily'){mode=m;try{localStorage.setItem('pickleMode',m)}catch(e){}}for(const b of document.querySelectorAll('#modes button')){const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}loadBest();$('best1').textContent=m!=='daily'&&best>0?`Best: ${best}`:'';updDailyBtn();if(m==='daily'){lbPickDay=[];syncGoes()}else lbTop=[];lbRender();lbLoad()}
 for(const b of document.querySelectorAll('#modes button'))b.addEventListener('click',()=>setMode(b.dataset.m));
-loadWard();loadStats();giveGift();newLooks=goalUnlocks();updBank();setMode(mode);
+loadWard();loadStats();giveGift();newLooks=goalUnlocks();updBank();setMode(mode);firstOpen();
 requestAnimationFrame(frame);
 }
 </script>
