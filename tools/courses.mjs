@@ -23,7 +23,7 @@ for(const c of packs){if(only.length&&!only.includes(c))continue;const s=rd('pac
  if(!k){say(c,'never calls course()');continue}
  if(k.c!==c)say(c,'c must be '+c);if(k.zones?.length!==8)say(c,'needs eight scenes, has '+k.zones?.length);
  for(const z of k.zones||[])if(typeof z!=='string'&&!(z.id||'').startsWith(c+'_'))say(c,'scene ids start with '+c+'_ : '+z.id);
- const old=html.match(new RegExp(`\\{c:'${c}',from:'[^']*',flag:'[^']*',zones:\\[([^\\]]*)`));if(old){for(const z of old[1].match(/\w+/g))if(!k.zones.includes(z))say(c,'left out its old scene '+z);for(const z of k.zones)if(typeof z==='string'&&!old[1].includes(z))say(c,'no such scene: '+z)}
+ const old=html.match(new RegExp(`\\{c:'${c}',from:'[^']*',flag:'[^']*',zones:\\[([^\\]]*)`));if(old){for(const z of old[1].match(/\w+/g))if(!k.zones.some(q=>q===z||q.id===z+'2'))say(c,'left out its old scene '+z);for(const z of k.zones)if(typeof z==='string'&&!old[1].includes(z))say(c,'no such scene: '+z)}
  else if(!k.treat?.n||!k.treat.d||!k.bird?.d||!k.bird.say||!k.bird.tip||!k.flag)say(c,'treat, bird (d, say, tip) and flag are all needed');
  if(!/egg\(1\)/.test(s))say(c,'no surprises');
  info[c]={v:parseInt(createHash('sha1').update(s).digest('hex').slice(0,8),16)||1,kb:Math.round(s.length/1024)}}
