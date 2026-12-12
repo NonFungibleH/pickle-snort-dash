@@ -22,7 +22,7 @@
     "@capacitor/cli": "^9.1.0"
   },
   "scripts": {
-    "build": "mkdir -p www && cp -R index.html fonts www/",
+    "build": "mkdir -p www && cp -R index.html fonts packs www/",
     "sync": "npm run build && npx cap sync",
     "postinstall": "node scripts/patch-plugins.js"
   }
