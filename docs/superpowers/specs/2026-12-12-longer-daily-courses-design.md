@@ -69,6 +69,8 @@ Built on 12 Dec. The neon city moved after the hills so the light changes more e
 7. **Night banquet in a villa garden:** lamps, peacocks, towers of fruit (pug lying down being fed grapes)
 8. Seven hills and the chariot race
 
+Built on 12 Dec: eight scenes, each with its own sky colours and five surprises (the four older ones have three new surprises each).
+
 **Thailand (18 Dec): river to sea to city**
 1. Floating market
 2. **Elephant river:** elephants splashing in the jungle (the baby squirts a pug)
@@ -78,6 +80,8 @@ Built on 12 Dec. The neon city moved after the hills so the light changes more e
 6. **Long-boat races:** forty paddlers a boat, crowds, flags (one boat is all pugs, going the wrong way)
 7. **White mirror palace** at pink dusk over a still pond (the pug's reflection waves first)
 8. Night market under lanterns
+
+Built on 12 Dec: eight scenes, each with its own sky colours and five surprises (the four older ones have three new surprises each).
 
 **Jamaica (19 Dec): beach day to magic night**
 1. Beach party
