@@ -4676,18 +4676,20 @@ const GOT={},BAD=new Set(),PACKMEM={},packKey=c=>'picklePack:'+c;
 function packText(c){const s=SCHED.courses[c];if(!s||s.kit>KIT)return null;const p=PACKMEM[c]||jget(packKey(c),null);return p&&p.v===s.v&&typeof p.s==='string'?p.s:null}
 function runPack(src){'use strict';let made=null;const course=o=>{made=o};eval(src);return made}
 /* put a course file into the game: its places join ZONES. It is checked and every place drawn once off screen first; a file that fails is ignored for this visit */
-function install(c,src){const n0=ZONES.length;try{const k=runPack(src),kd=k.bird?'pack_'+c:null,ids=[];
+/* (a file for a built-in course makes it longer: it lists the old places by id among its new ones, and keeps that course's treat, creature and flag unless it brings its own) */
+function install(c,src){const n0=ZONES.length;try{const k=runPack(src),kd=k.bird?'pack_'+c:null,ids=[],was=DCOURSES.find(x=>x.c===c),w0=was&&ZONES[zoneIndex(was.zones[0])],like=kd||!w0?{bird:kd}:{bird:w0.bird,pigeon:w0.pigeon,beret:w0.beret};if(was){k.treat=k.treat||was.treat;k.flag=k.flag||was.flag}
  if(k.c!==c||!k.zones.length||typeof k.treat.n!=='string'||typeof k.treat.d!=='function'||kd&&typeof k.bird.d!=='function')throw Error('shape');
- for(const z of k.zones){if(typeof z==='string'){if(zoneIndex(z)<0)throw Error(z);ids.push(z);continue}if(typeof z.id!=='string'||zoneIndex(z.id)>=0||typeof z.bg!=='function'||typeof z.gr!=='function')throw Error(z.id);ids.push(z.id);ZONES.push({a:[1000,.22,0],br:4400,bird:kd,...z,rg:99,len:15,pack:true})}
+ for(const z of k.zones){if(typeof z==='string'){if(zoneIndex(z)<0)throw Error(z);ids.push(z);continue}if(typeof z.id!=='string'||zoneIndex(z.id)>=0||typeof z.bg!=='function'||typeof z.gr!=='function')throw Error(z.id);ids.push(z.id);ZONES.push({a:[1000,.22,0],br:4400,...like,...z,rg:99,len:15,pack:true})}
  if(kd){BIRDS[kd]=k.bird.d;if(k.bird.ink)INKED.add(kd);if(k.bird.say)BIRD_SAY[kd]=k.bird.say;if(k.bird.tip)BIRD_TIP[kd]=k.bird.tip}
  packTest=true;for(const id of ids)sceneShot(zoneIndex(id),64,44);
  return GOT[c]={c,flag:k.flag||'',zones:ids,treat:k.treat}}catch(e){console.warn('course',c,e);ZONES.length=n0;BAD.add(c);return null}finally{packTest=false}}
 /* a course by its code: the downloaded one, else the built-in one of that name, else null */
 function getCourse(c){if(GOT[c])return GOT[c];const s=BAD.has(c)?null:packText(c);return s&&install(c,s)||DCOURSES.find(k=>k.c===c)||null}
 /* the schedule decides; with none (an app that has never had signal) the built-in courses take turns */
-function courseFor(day){const k=SCHED.days[day]&&getCourse(SCHED.days[day]);if(k)return k;
- if(day<ROT0){let c=DCOURSES[0];for(const k of DCOURSES)if(k.from<=day)c=k;return c}
- return DCOURSES[mod(Math.round((Date.parse(day)-Date.parse(ROT0))/864e5)*8,DCOURSES.length)]}
+function oldCode(day){if(day<ROT0){let c=DCOURSES[0];for(const k of DCOURSES)if(k.from<=day)c=k;return c.c}
+ return DCOURSES[mod(Math.round((Date.parse(day)-Date.parse(ROT0))/864e5)*8,DCOURSES.length)].c}
+const codeFor=day=>SCHED.days[day]||oldCode(day);
+function courseFor(day){return getCourse(codeFor(day))||getCourse(oldCode(day))}
 const dailyOf=k=>({c:k.c,flag:k.flag,zones:k.zones.map(zoneIndex),len:DAILY_LEN,treat:k.treat}),dailyFor=day=>dailyOf(courseFor(day));
 const courseName=c=>(SCHED.courses[c]||DCARDS.find(x=>x.c===c)||{n:c}).n;
 /* every course there is, by the first day it ran or will run */
@@ -4700,12 +4702,12 @@ let packBusy=null,packToday=null,packAt=0,packDone=false;
 /* fetch the schedule, then today's course, then the next few days'; courses whose week has gone are dropped */
 function syncPacks(){if(packBusy)return packBusy;packAt=Date.now();let got;packToday=new Promise(r=>got=r);
  return packBusy=(async()=>{try{SCHED=readSched(JSON.parse(await packFetch('schedule.json',!Object.keys(SCHED.days).length)));localStorage.setItem('pickleSched',JSON.stringify(SCHED))}catch(e){}
-  const T=dayKey(),want=new Set();for(let i=0;i<PACK_DAYS;i++){const c=SCHED.days[addDays(T,i)];if(c&&SCHED.courses[c])want.add(c)}
+  const T=dayKey(),want=new Set();for(let i=0;i<PACK_DAYS;i++){const c=codeFor(addDays(T,i));if(SCHED.courses[c])want.add(c)}
   try{for(const k of Object.keys(localStorage))if(k.startsWith('picklePack:')&&!want.has(k.slice(11)))localStorage.removeItem(k)}catch(e){}
-  if(want.has(SCHED.days[T]))await fetchPack(SCHED.days[T]);packDone=true;got();if(state==='menu')updDailyBtn();
+  if(want.has(codeFor(T)))await fetchPack(codeFor(T));packDone=true;got();if(state==='menu')updDailyBtn();
   for(const c of want)await fetchPack(c)})().catch(()=>{}).finally(()=>{packDone=true;got();packBusy=null;if(state==='menu')updPeekBtn()})}
 /* true while the very first look for today's course is still under way */
-const packWaits=()=>!packDone&&!!packBusy&&!(SCHED.days[dayKey()]&&getCourse(SCHED.days[dayKey()]));
+const hasPack=c=>!SCHED.courses[c]||!!GOT[c]||!!packText(c)||BAD.has(c),packWaits=()=>!packDone&&!!packBusy&&!(Object.keys(SCHED.courses).length&&hasPack(codeFor(dayKey())));
 /* easter eggs: small surprises in the course places that turn up now and then (about 9 s in every minute, a different time for each);
    eggForce lets a test show or hide them all */
 let eggForce=null;function egg(i){return eggForce!==null?eggForce:(Math.floor(t/9)+i*3)%7===0}
@@ -5926,7 +5928,7 @@ const canMore=d=>!!ads&&rewardReady&&!adBusy&&!d.extra;
 /* Sneak preview: the Daily courses that haven't started yet, playable now as practice (no go, no board, no best, no postcard) */
 function peekCourses(){const T=dayKey();return allCourses().filter(k=>k.from>T&&!BAD.has(k.c))}
 function updPeekBtn(){$('peekBtn').classList.toggle('hide',!peekCourses().length)}
-function openPeek(){A();const L=$('peekList');L.textContent='';for(const k of peekCourses()){const b=document.createElement('button'),n=document.createElement('span'),s=document.createElement('small');b.className='go';b.dataset.c=k.c;n.textContent=courseName(k.c);s.textContent=dayLabel(k.from);b.append(n,s);b.addEventListener('click',async()=>{if(!getCourse(k.c)){if(b.disabled)return;b.disabled=true;s.textContent='Getting it...';const ok=await fetchPack(k.c,false)&&getCourse(k.c);b.disabled=false;s.textContent=ok?dayLabel(k.from):'No signal, try again';if(!ok||$('peek').classList.contains('hide'))return}$('peek').classList.add('hide');startPeek(k.c)});L.append(b)}L.classList.toggle('two',L.children.length>6);
+function openPeek(){A();const L=$('peekList');L.textContent='';for(const k of peekCourses()){const b=document.createElement('button'),n=document.createElement('span'),s=document.createElement('small');b.className='go';b.dataset.c=k.c;n.textContent=courseName(k.c);s.textContent=dayLabel(k.from);b.append(n,s);b.addEventListener('click',async()=>{if(!hasPack(k.c)){if(b.disabled)return;b.disabled=true;s.textContent='Getting it...';await fetchPack(k.c,false);const ok=getCourse(k.c);b.disabled=false;s.textContent=ok?dayLabel(k.from):'No signal, try again';if(!ok||$('peek').classList.contains('hide'))return}$('peek').classList.add('hide');startPeek(k.c)});L.append(b)}L.classList.toggle('two',L.children.length>6);
  $('menu').classList.add('hide');$('peek').classList.remove('hide');syncBanner()}
 function startPeek(c){const k=getCourse(c);if(!k||adBusy)return;peek=true;peekC=c;daily=true;runDE=dailyEasy;runDay=(allCourses().find(x=>x.c===c)||{from:dayKey()}).from;DAILY=dailyOf(k);play()}
 function updDailyBtn(){updPeekBtn();updDMode();const d=loadDaily(),g=goesLeft(d),more=g===0&&canMore(d),on=pick==='daily',b=dailyEasy?d.bestE:d.best;

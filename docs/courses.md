@@ -27,7 +27,7 @@ course({c:'code',flag:'🧊',                      // flag: one emoji, only used
 ```
 
 - `a:[pitch,loudness,water]` is the background sound: pitch 400 (deep, cave) to 1900 (bright, airy), loudness .16 to .3, water 1 for waves or rivers, else 0. `br` is the bird chirp pitch, 2600 to 5000; `song:1` adds birdsong.
-- A scene can also be the id of one already in the game (`'fr_tower'`), so a file with an old course's code can make it longer.
+- **Making an older course longer:** give the file that course's code and list all four old scenes by id among the new ones: `zones:['jm_beach',{id:'jm_rafts',...},'jm_falls',...]`. Leave out `treat`, `bird` and `flag`: it keeps its own.
 - The last line must be exactly `/* the end */`. A phone ignores a file without it (a cut-off download).
 
 ## The drawing area
