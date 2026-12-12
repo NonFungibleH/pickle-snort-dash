@@ -53,9 +53,11 @@ France, Egypt, Japan and Under the sea have finished. They'd need 16 more scenes
 3. **County fair:** big wheel, cornfields, giant vegetables (a pug wins first prize, beside a giant pickle)
 4. **Geyser valley:** rainbow pools, bison, a geyser going off (pug in a ranger hat checks his watch)
 5. Red canyon road
-6. **Neon desert city at night:** fountains, giant signs, a wedding chapel (pug in a white jumpsuit)
-7. Film studio hills
+6. Film studio hills
+7. **Neon desert city at night:** fountains, giant signs, a wedding chapel (pug in a white jumpsuit)
 8. Rocket launch
+
+Built on 12 Dec. The neon city moved after the hills so the light changes more each time. The four older scenes got brighter skies and three more surprises each; the new ones have five or six.
 
 **Ancient Rome (17 Dec): a day out in the empire**
 1. Arched water bridge
