@@ -3,7 +3,7 @@
 Made by `node tools/courses.mjs` from `tools/calendar.json`: change that file, not this one.
 
 - **2026-12-30 to 2027-04-30:** 122 days, with 37 new courses mixed in with the 21 that came first.
-- **Built so far:** 0 of the 37 new ones.
+- **Built so far:** 7 of the 37 new ones. 21 of the 21 older ones have all eight scenes; one with four goes round twice.
 - **New** is a first showing. **Back** is an older course with a new layout.
 - Nothing comes back within three weeks, and similar places are kept apart.
 - If a new course isn't ready on its day, an older one takes its place automatically.
@@ -12,24 +12,24 @@ Made by `node tools/courses.mjs` from `tools/calendar.json`: change that file, n
 
 | Day | Course | | Why that day |
 |---|---|---|---|
-| Wed 30 | **The Fridge After Midnight** | New | Leftovers season |
+| Wed 30 | **The Fridge After Midnight** | New, built | Leftovers season |
 | Thu 31 | France | Back | Its first proper day |
 
 ## January 2027
 
 | Day | Course | | Why that day |
 |---|---|---|---|
-| Fri 1 | **The Year 2000 (from 1900)** | New | New Year's Day |
+| Fri 1 | **The Year 2000** | New, built | New Year's Day |
 | Sat 2 | Egypt | Back |  |
-| Sun 3 | **The Weather Works** | New |  |
+| Sun 3 | **The Weather Works** | New, built |  |
 | Mon 4 | Japan | Back |  |
-| Tue 5 | **Namibia** | New |  |
+| Tue 5 | **Namibia** | New, built |  |
 | Wed 6 | Under the sea | Back |  |
-| Thu 7 | **The Giant Pug's House** | New |  |
+| Thu 7 | **The Giant Pug's House** | New, built |  |
 | Fri 8 | Mexico | Back |  |
-| Sat 9 | **The Galápagos** | New |  |
+| Sat 9 | **The Galápagos** | New, built |  |
 | Sun 10 | The Arctic | Back |  |
-| Mon 11 | **Peru and Bolivia** | New |  |
+| Mon 11 | **Peru and Bolivia** | New, built |  |
 | Tue 12 | Greece | Back |  |
 | Wed 13 | The USA | Back |  |
 | Thu 14 | Jamaica | Back |  |
@@ -55,7 +55,7 @@ Made by `node tools/courses.mjs` from `tools/calendar.json`: change that file, n
 
 | Day | Course | | Why that day |
 |---|---|---|---|
-| Mon 1 | The Year 2000 (from 1900) | Back |  |
+| Mon 1 | The Year 2000 | Back |  |
 | Tue 2 | The Giant Pug's House | Back |  |
 | Wed 3 | **Here Be Pugs: the Old Map** | New |  |
 | Thu 4 | Namibia | Back |  |
@@ -113,7 +113,7 @@ Made by `node tools/courses.mjs` from `tools/calendar.json`: change that file, n
 | Tue 23 | Namibia | Back |  |
 | Wed 24 | The Giant Pug's House | Back |  |
 | Thu 25 | Area 51 | Back |  |
-| Fri 26 | The Year 2000 (from 1900) | Back |  |
+| Fri 26 | The Year 2000 | Back |  |
 | Sat 27 | **The Midnight Bakery** | New |  |
 | Sun 28 | China | Back |  |
 | Mon 29 | Canada | Back |  |

@@ -17,13 +17,17 @@ await send('Runtime.enable');await send('Page.enable');await send('Emulation.set
 async function open(day,{clear=true,save={},ms=700}={}){if(scr)await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:scr});
  scr=(await send('Page.addScriptToEvaluateOnNewDocument',{source:`{const D=Date,off=D.parse('${day}T12:00:00Z')-D.now();Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+off)}static now(){return D.now()+off}};if(${clear})localStorage.clear();localStorage.setItem('pickleIntro','1');localStorage.setItem('pickleCoinDay','9999-12-31');const s=${JSON.stringify(save)};for(const k in s)localStorage.setItem(k,typeof s[k]==='string'?s[k]:JSON.stringify(s[k]))}`})).result.identifier;
  await send('Page.navigate',{url:base});await sleep(ms)}
-const [first='2026-12-16',count='28']=process.argv.slice(2),SC=JSON.parse(fs.readFileSync(root+'/packs/schedule.json','utf8'));let fails=0;
+const [first='2026-12-16',count='28']=process.argv.slice(2),SC=JSON.parse(fs.readFileSync(root+'/packs/schedule.json','utf8'));let fails=0;const all=[];
 try{for(let i=0;i<+count;i++){const day=new Date(Date.parse(first)+i*864e5).toISOString().slice(0,10);errs=[];await send('Emulation.setCPUThrottlingRate',{rate:1});await open(day,{ms:900});
- const want=await ev(`codeFor('${day}')`);await ev("setMode('daily');startDaily();flap();1");await sleep(50);
+ const want=await ev(`codeFor('${day}')`);await ev("setMode('daily');startDaily();1");for(let k=0;k<60&&await ev('state')!=='ready';k++)await sleep(100);await ev("flap();1");await sleep(50);
  const r=await ev(`(()=>{const seen=[],bad=new Set();let n=0,won=-1;console.warn=(...a)=>bad.add(a.join(' '));while(score<DAILY.len+3&&n++<60000){power=9;update(1/60);step(1/60);t+=1/60;const j=jars.find(j=>j.x+JW>P.x-14);if(P.y>(j?j.gy:300)+25&&P.vy>-50)flap();const id=ZONES[zone].id;if(seen.at(-1)!==id)seen.push(id);if(n%20===0)draw();if(won<0&&loadDailyCards().has(DAILY.c))won=score}return{c:DAILY.c,seen,won,state,score,pack:DAILY.zones.filter(z=>ZONES[z].pack).length,broke:[...bad]}})()`);
- await send('Emulation.setCPUThrottlingRate',{rate:4});
- const ms=await ev(`(()=>{const out=[];for(const z of DAILY.zones){const A=[];for(let i=0;i<90;i++){t=20+i*.5;scrollX=30000+i*25;zAt[z]=30000;const a=performance.now();ZONES[z].bg(z);ZONES[z].gr();A.push(performance.now()-a)}A.sort((a,b)=>a-b);out.push([ZONES[z].id,A[45],A[85]])}return out})()`);
+ await send('Emulation.setCPUThrottlingRate',{rate:1});
+ /* reading one dot back makes the browser finish each picture before the clock stops, so a scene with glows can't look faster than it is */
+ const ms=await ev(`(()=>{const out=[];for(let i=0;i<20;i++){draw();ctx.getImageData(0,0,1,1)}for(const z of DAILY.zones){const A=[];for(let i=0;i<90;i++){t=20+i*.5;scrollX=30000+i*25;zAt[z]=30000;const a=performance.now();ZONES[z].bg(z);ZONES[z].gr();ctx.getImageData(0,0,1,1);A.push(performance.now()-a)}A.sort((a,b)=>a-b);out.push([ZONES[z].id,A[45],A[85]])}return out})()`);
  const places=r.seen.slice(0,8),ok=r.c===want&&new Set(places).size===8&&places.length===8&&r.won===120&&!errs.length&&!r.broke.length;if(!ok)fails++;const slow=ms.sort((a,b)=>b[2]-a[2])[0];
+ for(const m of ms)all.push(m);
  console.log((ok?'PASS ':'FAIL ')+day+' '+r.c.padEnd(7)+` ${new Set(places).size} scenes, postcard at ${r.won}, slowest ${slow[0]} ${slow[1].toFixed(1)} ms (worst ${slow[2].toFixed(1)})`+(ok?'':' '+JSON.stringify({want,...r,errs:errs.slice(0,2)})))}
 }catch(e){fails++;console.log('STOPPED',e)}finally{ws.close();p.kill();srv.close();srv.closeAllConnections?.()}
+/* the scenes that were live first set the pace: anything much slower than them needs slimming down */
+const usual=all.filter(m=>/^(us|ro|th)_/.test(m[0])).map(m=>m[1]).sort((a,b)=>a-b);if(usual.length){const top=usual.at(-1);console.log(`Slowest of the first long courses: ${top.toFixed(1)} ms. Slower than that: `+(all.filter(m=>m[1]>top*1.25).sort((a,b)=>b[1]-a[1]).map(m=>m[0]+' '+(m[1]/top).toFixed(1)+'x').join(', ')||'none'))}
 console.log(fails?fails+' failed':'All passed');process.exit(fails?1:0);
