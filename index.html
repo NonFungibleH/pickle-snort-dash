@@ -5262,7 +5262,9 @@ function frame(ts){
 /* ---------- leaderboard (works when deployed with /api/scores; hides itself elsewhere) ---------- */
 let lbOn=false,lbTop=[],lbSent=false,runStart=0,lbDayTop=[],lbRun=null;
 /* each phone or browser has a hidden player id; the board keeps one entry per player, under one name nobody else has */
-let lbPid=(()=>{let p='';try{p=localStorage.getItem('picklePid')||''}catch(e){}if(!/^[a-z0-9]{8,32}$/.test(p)){p='';for(let i=0;i<16;i++)p+='abcdefghijklmnopqrstuvwxyz0123456789'[Math.random()*36|0];try{localStorage.setItem('picklePid',p)}catch(e){}}return p})(),lbMine='p:'+lbPid;
+let lbPid=(()=>{let p='';try{p=localStorage.getItem('picklePid')||''}catch(e){}if(!/^[a-z0-9]{8,32}$/.test(p)){p='';for(let i=0;i<16;i++)p+='abcdefghijklmnopqrstuvwxyz0123456789'[Math.random()*36|0];try{localStorage.setItem('picklePid',p)}catch(e){}}return p})(),lbMine='';
+/* the board never shows hidden ids, only a one-way version of them (pubId in lib/leaderboard.js); this works out our own, to find our row */
+(async()=>{try{const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pickle-board:'+lbPid)));lbMine='b:'+[...h].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,24);if(lbOn)lbRender()}catch(e){}})();
 const cleanName=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
 function lbName(){try{const n=localStorage.getItem('pickleName')||cleanName(localStorage.getItem('pickleInitials'));return /^PUP([A-Z0-9]{3})?$/.test(n)?'':n}catch(e){return''}}
 function lbBests(){try{return JSON.parse(localStorage.getItem('pickleLbBest')||'{}')||{}}catch(e){return{}}}
