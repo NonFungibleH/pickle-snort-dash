@@ -5,7 +5,7 @@ const pub=p=>'b:'+createHash('sha256').update('pickle-board:'+p).digest('hex').s
 const R=[];const ok=(n,c,i)=>R.push((c?'PASS ':'FAIL ')+n+(c?'':'  ['+i+']'));
 function fakeRedis(){const Z=new Map(),S=new Map(),ex=[];const z=k=>{if(!Z.has(k))Z.set(k,[]);return Z.get(k)};
  return{Z,ex,
-  zrange:async(k,a,b,o={})=>{const s=[...z(k)].sort((x,y)=>o.rev?y.score-x.score:x.score-y.score).slice(a,b+1);return o.withScores?s.flatMap(e=>[e.member,e.score]):s.map(e=>e.member)},
+  zrange:async(k,a,b,o={})=>{const s=[...z(k)].sort((x,y)=>o.rev?y.score-x.score:x.score-y.score).slice(a,b<0?undefined:b+1);return o.withScores?s.flatMap(e=>[e.member,e.score]):s.map(e=>e.member)},
   zadd:async(k,{score,member},o={})=>{const e=z(k).find(x=>x.member===member);if(e){if(!o.gt||score>e.score)e.score=score;return 0}z(k).push({score,member});return 1},
   hget:async(k,f)=>{const h=S.get(k);return h&&h.has(f)?h.get(f):null},
   hmget:async(k,...f)=>{const h=S.get(k)||new Map();return f.map(x=>h.has(x)?h.get(x):null)},
@@ -14,8 +14,9 @@ function fakeRedis(){const Z=new Map(),S=new Map(),ex=[];const z=k=>{if(!Z.has(k
   hdel:async(k,f)=>{const h=S.get(k);return h&&h.delete(f)?1:0},
   zremrangebyrank:async()=>0,
   zrevrank:async(k,m)=>{const s=[...z(k)].sort((x,y)=>y.score-x.score);const i=s.findIndex(e=>e.member===m);return i<0?null:i},
-  set:async(k,v,o={})=>{if(o.nx&&S.has(k))return null;S.set(k,v);return'OK'},
+  set:async(k,v,o={})=>{if(o.nx&&S.has(k))return null;S.set(k,v);if(o.ex)ex.push([k,o.ex]);return'OK'},
   wait(){for(const k of[...S.keys()])if(/^pickle:rl/.test(k))S.delete(k)},
+  zrem:async(k,...m)=>{let n=0;for(const x of m.flat())for(const e of [...z(k)])if(e.member===x){z(k).splice?z(k).splice(z(k).indexOf(e),1):z(k).delete(e);n++}return n},
   hincrby:async(k,f,n)=>{if(!S.has(k))S.set(k,new Map());const h=S.get(k),v=(+(h.get(f)||0))+n;h.set(f,String(v));return v},
   incr:async(k)=>{const v=(+(S.get(k)||0))+1;S.set(k,v);return v},
   expire:async(k,s)=>{ex.push([k,s]);return 1}}}
@@ -136,4 +137,16 @@ async function callIp(redis,ip,body){const res={code:0,j:null,h:{},setHeader(a,b
 {const r=fakeRedis();const bad=[],good=[];let n=0;for(const w of['CUNT','SHIT','SH1T','TWAT','WANKER','B1TCH','WHORE','SLUT','PENIS','P0RN','FUCKER','5HIT','HITLER','RAPE','RAPIST','N4ZI','A55','COCK','FAGGOT','D1CK','BOOBS','ARSE','PAKI','CHINK','SPIC','KKK1'])if((await callIp(r,'4.0.0.'+(n++),{pid:'names'+String(n).padStart(6,'0'),name:w,score:9,duration:20})).code!==400)bad.push(w);
  for(const w of['SPICE','GRAPE','BISCUI','PICKLE','DANI','PARSLY','R2D2','MAX10','ROSE1','TITAN2','SCRAPE','AXEL','HOWARD'])if((await callIp(r,'4.0.1.'+(n++),{pid:'names'+String(n).padStart(6,'0'),name:w,score:9,duration:20})).code!==200)good.push(w);
  ok('rude names are refused, numbers for letters too',!bad.length,bad.join());ok('ordinary names are not',good.filter(w=>w!=='TITAN2').length===0,good.join())}
+// Settings > Delete my name and scores
+{const r=fakeRedis(),A='deleter00001',B='bystander001',D='2026-12-07';const save=(pid,name,x={})=>{r.wait();return call(r,'POST','/api/scores',{pid,name,score:20,duration:30,wear:{hat:'crown'},...x})};
+ for(const[p,n]of[[A,'ROCKY'],[B,'ZIGGY']]){await save(p,n);await save(p,n,{mode:'easy'});for(const m of['daily','dailyeasy'])for(const day of[D,'2026-12-06']){await call(r,'POST','/api/scores',{action:'dailyGo',pid:p,day});await save(p,n,{mode:m,day})}}
+ await r.zadd('pickle:lb:1hit',{score:12,member:'ROCKY:old1'});
+ const d=await callIp(r,'3.3.3.3',{action:'forget',pid:A});const left=[...r.Z].flatMap(([k,v])=>v.map(e=>k+' '+e.member)).filter(m=>/deleter|ROCKY/.test(m));
+ ok('deleting takes a player off every board',d.code===200&&!left.length,d.code+' '+left.join());
+ const keep=[...r.Z].filter(([,v])=>v.some(e=>e.member==='p:'+B)).length;ok('and nobody else',keep===6&&(await r.hget('pickle:pname',B))==='ZIGGY',keep);
+ ok('their name and outfit are gone too',!(await r.hget('pickle:pname',A))&&!(await r.hget('pickle:pwear',A))&&!(await r.hget('pickle:names','rocky')));
+ ok('someone else can then have the name',(await save('newcomer0001','ROCKY')).code===200);
+ const g=await callIp(r,'3.3.3.3',{action:'dailyGo',pid:A,day:D});ok("deleting doesn't hand back Daily goes",g.j.used===3,JSON.stringify(g.j));
+ ok('a made-up player is refused, a nameless one is fine',(await callIp(r,'3.3.3.3',{action:'forget',pid:'no'})).code===400&&(await callIp(r,'3.3.3.3',{action:'forget',pid:'neverplayed1'})).code===200);
+ await save(B,'ZIGGY');await callIp(r,'3.3.3.3',{action:'forget',pid:A});ok("deleting twice can't touch the name's new owner",(await r.hget('pickle:names','rocky'))==='newcomer0001')}
 console.log(R.join('\n'));const f=R.filter(x=>!x.startsWith('PASS')).length;console.log((f?'FAIL ':'PASS ')+(R.length-f)+' / '+R.length);process.exit(f?1:0);

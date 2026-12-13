@@ -120,7 +120,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .small.best{display:table;color:#22381a;background:#fff8ea;font-weight:800;padding:4px 14px;border-radius:999px;margin:8px auto;opacity:1;box-shadow:0 3px 0 rgba(0,0,0,.18)}.best:not(:has(span:not(:empty):not(.hide))){display:none}.gift{display:table;white-space:nowrap;margin:10px auto 4px;padding:6px 14px;border-radius:999px;background:#fff8ea;color:#22381a;font-weight:800;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.18)}.gift.hide{display:none}
 .lbw.mini{background:#fff8ea;color:#22381a;border-radius:18px;padding:2px 12px;margin-top:6px}
 .lbw.mini h3{margin:8px 0 4px}
-.lbw.mini .lb{margin-bottom:8px;height:160px}.lbw.mini .lb li{height:32px;box-sizing:border-box;align-items:center}
+.lbw.mini .lb{margin-bottom:8px;height:calc(160px - var(--ad-h))}.lbw.mini .lb li{height:32px;box-sizing:border-box;align-items:center}
 .card{max-height:calc(100dvh - 48px - var(--sv) - var(--ad-h));overflow:auto}
 #over .card,#cont .card{max-height:calc(100dvh - 88px - var(--sv) - var(--ad-h));width:100%}
 .acts{display:flex;gap:8px;justify-content:center;margin:0 0 10px}.scl{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 6px}.scl .big{margin:0}#ovB{font-weight:800;font-size:15px;background:#fff;border:2px solid #e6dcc6;border-radius:12px;padding:4px 10px}.rew{font-weight:800;margin:0 0 10px}.news>*{display:inline-block;border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px;margin:0 0 12px;opacity:1}#ovCourse{margin:-4px auto 10px;max-width:220px;font-weight:800;font-size:14px}.cbar2{height:8px;border-radius:4px;background:#e6dcc6;overflow:hidden;margin:0 0 4px}.cbar2 i{display:block;height:100%;background:#ffd23f;border-radius:4px}#ovU{background:#ffe9cf;color:#8a4a10}#ovC{background:#e3f1d6;color:#2f5a1e}#ovBuy{background:#ffe1e7;color:#b8324b}.news>.hide{display:none}.news>:not(.hide)~:not(.hide){display:none}#again{display:block;width:100%;margin:0 0 10px}#over .acts .go.sec{flex:1 1 auto;min-width:0;padding:8px 2px;font-size:15px;background:#fff;color:#22381a;border:2px solid #e6dcc6;box-shadow:0 3px 0 rgba(0,0,0,.12);white-space:nowrap}#over:not(.lbopen) #lbOver,#over:not(.lbopen) #lbOverH{display:none}#lbOver.hide~#lbFold{display:none}#lbFold{display:block;margin:0 auto}#lbForm:not(.hide):has(.ini:not(.hide)){position:fixed;inset:0;z-index:40;background:rgba(27,46,17,.55);display:flex;align-items:center;justify-content:center;padding:20px}#lbForm:not(.hide):has(.ini:not(.hide)) .lbsheet{background:#fff8ea;border-radius:22px;padding:20px 18px 10px;max-width:320px;width:100%;box-shadow:0 10px 0 rgba(0,0,0,.18)}#lbForm:not(:has(.ini:not(.hide))) #lbSkip{display:none}#lbFormH{font-weight:800;font-size:17px;opacity:1}@media (max-height:640px){#over .card{padding:16px 16px 12px}#over h2{font-size:26px;margin:0 0 2px}#over .scl .big{font-size:42px}#famC,#catC{width:72px!important;height:59px!important}#over .rew{margin:0 0 6px}#over .news>*{font-size:13px;padding:3px 10px;margin:0 0 8px}#again{min-height:50px;padding:8px 20px;margin:0 0 8px}#over .acts .go.sec{min-height:40px;font-size:14px}#catMsg{margin:0 0 6px!important}}.go.ghost{display:block;margin:0 auto 12px;background:transparent;color:#3f6b2a;border:2px solid rgba(63,107,42,.35);box-shadow:none;min-height:46px;padding:8px 40px}
@@ -175,12 +175,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #wardDone,#scrapDone{flex:none;width:100%;padding:10px 20px;min-height:54px}#go2,#pugDone{width:100%}
 @media (max-height:700px){#wardPug{width:105px;height:70px}.wcard .wh{font-size:26px}}#best1:not(:empty)+#menuBank:not(:empty)::before,#dailySub:not(.hide)+#best1:empty+#menuBank:not(:empty)::before{content:'  ·  ';white-space:pre}
 @media (max-height:860px){#menuPug{--pug:180px}.ov.title{padding-top:calc(62px + var(--st))}.logo .l1{font-size:clamp(40px,11vw,52px)}.strap{margin-top:8px;font-size:15px}.modes{margin-bottom:8px}.go.big{padding:12px 52px;min-height:56px}.lbw.mini h3{margin:6px 0 2px}.lbw.mini .lb{height:96px}}
-@media (max-height:700px){#menuPug{--pug:120px}#menu .gift{margin:5px auto 2px}#start.go.big{min-height:50px;padding:7px 20px}#menu .small.best{margin:6px auto}.logo .l1{font-size:38px}.lbw.mini .lb li{padding:4px 10px;height:30px;box-sizing:border-box}.lbw.mini .lb{height:90px}}
+@media (max-height:600px){.strap{display:none}}@media (max-height:700px){#menuPug{--pug:120px}#menu .gift{margin:5px auto 2px}#start.go.big{min-height:50px;padding:7px 20px}#menu .small.best{margin:6px auto}.logo .l1{font-size:38px}.lbw.mini .lb li{padding:4px 10px;height:30px;box-sizing:border-box}.lbw.mini .lb{height:90px}}
 .srow label{font-weight:800;font-size:16px;color:#3c5e28}
 .go.danger{background:transparent;color:#b02020;border:2px solid rgba(180,30,30,.4);box-shadow:none;font-size:15px;padding:9px 18px;min-height:44px}
 .go.danger:active{transform:translateY(2px);background:rgba(220,30,30,.07);box-shadow:none}
 </style>
-<main class="stage" id="stage"><canvas id="cv" aria-label="Pickle's Dash — tap to make Pickle the pug snort and fly between giant pickles"></canvas>
+<main class="stage" id="stage"><canvas id="cv" aria-label="Pickle's Dash — tap to make Pickle the pug snort and fly between giant gherkins"></canvas>
 <div class="snd"><button id="muM" aria-pressed="true" aria-label="Music"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></button><button id="muS" aria-pressed="true" aria-label="Sound effects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
 <div class="ov title" id="menu">
 <button class="gear-btn" id="settBtn" aria-label="Open settings"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button>
@@ -191,7 +191,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="lbw mini hide" id="lbMenuWrap"><h3 id="lbH">Top pups</h3><ol class="lb" id="lbMenu"></ol></div></div></div>
 <div class="ov hide" id="howto"><div class="card"><h2>How to play</h2>
 <ul class="how2">
-<li><canvas data-i="pass"></canvas><span><b>Tap</b> to snort up. Fly through the gaps and <b>don't touch the giant pickles</b>.</span></li>
+<li><canvas data-i="pass"></canvas><span><b>Tap</b> to snort up. Fly through the gaps and <b>don't touch the giant gherkins</b>.</span></li>
 <li><canvas data-i="pk"></canvas><span>Grab <b>pickles</b> <svg class="ic" aria-hidden="true"><use href="#i-pk"/></svg> and spend them on clothes in the <b>Wardrobe</b>.</span></li>
 <li><canvas data-i="heart"></canvas><span><b>One bump</b> and it's over. Easy mode gives you <b>5 lives</b>.</span></li>
 </ul><button class="go" id="go2">Let's go!</button></div></div>
@@ -209,7 +209,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="ov hide" id="pause"><div class="card"><h2>Paused</h2><button class="go" id="resumeBtn" style="width:100%">Resume</button><button class="go sm ghost" id="quitBtn" style="width:100%;margin-top:12px">Menu</button><div class="srow" style="margin-top:8px"><label>Music</label><button class="tog" id="pMus" role="switch" aria-checked="true" aria-label="Music toggle"></button></div><div class="srow"><label>Sound effects</label><button class="tog" id="pSfx" role="switch" aria-checked="true" aria-label="Sound effects toggle"></button></div><p class="small" style="margin:16px 0 0">Leaving keeps the pickles you grabbed this run.</p></div></div>
 <div class="ov hide" id="peek"><div class="card"><h2>Sneak preview</h2><p style="font-weight:700;line-height:1.35;margin:0 0 12px">Practise the Daily courses still to come. No goes used, no board, no postcard.</p><div id="peekList"></div><button class="linkbtn" id="peekClose">Back</button></div></div>
 <div class="ov hide" id="coinCard" role="dialog" aria-modal="true" aria-labelledby="coinH"><div class="card"><h2 id="coinH">Daily gold coin</h2><canvas id="coinCv" width="280" height="280"></canvas><p id="coinTxt" aria-live="polite"></p><button class="go" id="coinClaim">Claim</button><button class="go" id="coinWard"><svg class="ic" aria-hidden="true"><use href="#i-hat"/></svg> Wardrobe</button><button class="linkbtn" id="coinBack">Back</button></div></div>
-<div class="ov hide" id="dailyInfo"><div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg> Daily Dash</h2><p id="dailyTxt" style="font-weight:700;line-height:1.4;margin:0 0 16px">A short tour abroad, the same for everyone. Finish the course to win its postcard, then keep going round for a bigger score. 3 goes a day<span id="dailyAdTxt"> (watch an ad for 1 more)</span>. Your best goes on today's board. Pick Easy under the buttons for 5 lives and wider gaps: Easy has its own board.</p><button class="go" id="dailyPlay" style="width:100%">Play</button><button class="linkbtn" id="dailyClose">Back</button></div></div>
+<div class="ov hide" id="dailyInfo"><div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg> Daily Dash</h2><p id="dailyTxt" style="font-weight:700;line-height:1.4;margin:0 0 16px">A new course every day, the same for everyone. Finish it to win its postcard!<br><br>You get 3 goes<span id="dailyAdTxt">, plus 1 more for watching an ad</span>. Your best score goes on today's board.</p><button class="go" id="dailyPlay" style="width:100%">Play</button><button class="linkbtn" id="dailyClose">Back</button></div></div>
 <div class="ov hide" id="comic"><div class="card ccard"><canvas id="comicC" width="640" height="480"></canvas><p id="comicT"></p><p class="small chint">Tap to carry on</p><button class="linkbtn" id="comicSkip">Skip</button></div></div>
 <div class="ov hide" id="pugCard" role="dialog" aria-modal="true" aria-labelledby="pugName"><div class="card"><h2 id="pugName"></h2><canvas id="pugCv" width="360" height="240"></canvas><p class="small" id="pugScore"></p><button class="go" id="pugDone">Close</button></div></div>
 <div class="ov hide" id="settings"><div class="card" style="width:100%;max-width:340px;padding:24px 22px"><h2 style="margin:0 0 20px;font-size:22px"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg> Settings</h2>
@@ -222,6 +222,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <div class="srow"><label>The story</label><button class="go sm" id="settStory" style="font-size:16px;min-height:44px"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Watch</button></div>
 <div style="margin-top:16px"><button class="go" id="settClose" style="width:100%">Done</button></div>
 <div style="text-align:center"><a class="linkbtn" id="privLink" href="https://pickles-snort-dash.vercel.app/privacy-policy.html" target="_blank" rel="noopener" style="display:inline-block">Privacy policy</a></div>
+<div class="hide" id="delRow" style="text-align:center"><button class="linkbtn" id="delBtn">Delete my name and scores</button><div class="hide" id="delAsk"><p style="margin:8px 0 10px;font-weight:700">Take your name and scores off the boards for good? Your pickles and outfits stay on this phone.</p><div class="mrow" style="gap:8px;align-items:stretch;padding-bottom:6px"><button class="go sm" id="delYes" style="flex:1;min-height:48px;margin:0">Delete</button><button class="go sm ghost" id="delNo" style="flex:1;min-height:48px;margin:0">Keep</button></div></div></div><p class="small" id="delMsg" style="margin:4px 0 0;text-align:center;font-weight:800" aria-live="polite"></p>
 </div></div>
 </main>
 <script>
@@ -343,6 +344,9 @@ function loadBest(){try{best=+localStorage.getItem(bestKey())||0}catch(e){best=0
 loadBest();
 function resize(){const r=stage.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);K=Math.min(H/GH,W/360);LW=W/K;TOP=H/K-GH;SAFE=parseFloat(getComputedStyle(stage).scrollPaddingTop)||0;if(P&&state!=='play')P.x=Math.min(120,LW*.3)}
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
+/* the menu's board gives up rows until everything above the advert fits (the rest scrolls inside it) */
+function fitBoard(){const m=$('menu'),l=$('lbMenu'),b=m.querySelector('.bottom');l.style.height='';const li=l.querySelector('li');if(!li||m.classList.contains('hide'))return;const row=li.offsetHeight,over=b.getBoundingClientRect().bottom-m.getBoundingClientRect().bottom+parseFloat(getComputedStyle(m).paddingBottom);if(over>1)l.style.height=Math.max(row,l.offsetHeight-Math.ceil(over/row)*row)+'px'}
+{const fo=new ResizeObserver(()=>requestAnimationFrame(fitBoard));fo.observe($('menu'));fo.observe($('menu').querySelector('.bottom'))}
 const hash=i=>{const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v)};
 /* gameplay rolls (gaps, pickles, gulls, the cat) go through gRand so a Daily Dash can seed them; looks and sounds stay on Math.random */
 let gRand=Math.random,cRand=Math.random,jn=0;const grnd=(a,b)=>a+gRand()*(b-a);
@@ -547,7 +551,7 @@ function ink(draw,c='#2f2a3a',e=1.5){const k=ctx;INK.k=k;INK.c=c;INK.e=e;k.save(
 function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,Math.max(.1,w),Math.max(.1,h),Math.min(r,Math.abs(h)/2,Math.abs(w)/2));else ctx.rect(x,y,w,h)}
 /* this run's pickles, in a pill just under the sound buttons (drawn in CSS pixels so it lines up with them) */
 function drawRunPk(){const n=String(pickles);ctx.save();ctx.setTransform(dpr,0,0,dpr,0,SAFE*dpr);ctx.font='20px "Lilita One",sans-serif';const tw=ctx.measureText(n).width,h=32,w=Math.ceil(46+tw),x=W-12-w,y=18;
- ctx.fillStyle='rgba(34,56,26,.7)';rr(x,y,w,h,h/2);ctx.fill();drawPkIcon(x+18,y+h/2,.6,.5);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(n,x+34,y+h/2+1);ctx.restore();return{x,y,w,h,n}}
+ ctx.fillStyle='rgba(34,56,26,.7)';rr(x,y,w,h,h/2);ctx.fill();drawPkIcon(x+18,y+h/2,.6,.5);ctx.setTransform(dpr,0,0,dpr,0,SAFE*dpr);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(n,x+34,y+h/2+1);ctx.restore();return{x,y,w,h,n}}
 function outlined(s,x,y,sz,fill,lw=7){ctx.font=`${sz}px "Lilita One",sans-serif`;ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=lw;ctx.strokeStyle='#22381a';ctx.strokeText(s,x,y);ctx.fillStyle=fill;ctx.fillText(s,x,y);ctx.textAlign='left'}
 /* ---------- seaside areas: Beach, Harbour, Airfield, The Downs ---------- */
 
@@ -5771,7 +5775,7 @@ function draw(){
  ctx.save();ctx.translate(0,-TOP+SAFE/K);if(state==='play'||state==='dead'||state==='resume'){const n=String(score);ctx.font='60px "Lilita One",sans-serif';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=9;ctx.strokeStyle='rgba(34,56,26,.35)';ctx.strokeText(n,LW/2,88);outlined(n,LW/2,84,60,'#fff',9);if(MODES[runMode()].hearts>1)drawHearts()}
  if(state==='play'&&power>0)drawPowerBar();else if(daily&&(state==='play'||state==='resume'||state==='dead'))drawCourseBar();if(pill&&state!=='menu')drawPill();ctx.restore();
  if(state==='play'||state==='resume')drawRunPk();
- if(state==='ready'||state==='resume'){outlined('Tap to snort!',LW/2,P.y+92,30,'#fff',7);const hy=P.y+130+Math.sin(t*8)*6;circ(LW/2,hy,14,'rgba(255,255,255,.9)');circ(LW/2,hy,22,'rgba(255,255,255,.3)');if(state==='ready'&&newbie)outlinedFit("Don't touch the giant pickles",LW/2,P.y+190,24,'#fff',6)}
+ if(state==='ready'||state==='resume'){outlined('Tap to snort!',LW/2,P.y+92,30,'#fff',7);const hy=P.y+130+Math.sin(t*8)*6;circ(LW/2,hy,14,'rgba(255,255,255,.9)');circ(LW/2,hy,22,'rgba(255,255,255,.3)');if(state==='ready'&&newbie)outlinedFit("Don't touch the giant gherkins",LW/2,P.y+190,24,'#fff',6)}
  if(flash>0){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=`rgba(255,255,255,${flash*.8})`;ctx.fillRect(0,0,W,H)}
 
  drawSnap()}
@@ -5897,7 +5901,7 @@ async function fullAd(show,closeEvents){let done,off=[];const closed=new Promise
  if(ac)ac.suspend();let ok=true;adFail=false;try{await show();await closed}catch(e){ok=false;adFail=!(e&&e.code==='REWARDED_AD_CANCELLED')}
  for(const h of off){try{(await h).remove()}catch(e){}}
  if(ac)ac.resume();lastFullAd=Date.now();return ok}
-async function syncBanner(){if(!ads)return;const want=!noAds&&!comicOpen&&(state==='menu'||(state==='dead'&&!$('over').classList.contains('hide')));if(want===bannerUp)return;bannerUp=want;setAdH();
+async function syncBanner(){if(!ads)return;const want=!noAds&&!comicOpen&&!wardOpen&&$('scrap').classList.contains('hide')&&(state==='menu'||(state==='dead'&&!$('over').classList.contains('hide')));if(want===bannerUp)return;bannerUp=want;setAdH();
  try{if(!want)await ads.hideBanner();else if(bannerMade)await ads.resumeBanner();else{bannerMade=true;await ads.showBanner({adId:UNIT.banner,adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:ADS.test,npa:true})}}catch(e){}}
 function showCont(){$('contS').textContent=score;$('cont').classList.remove('hide');const b=$('contBar');b.style.transition='none';b.style.transform='scaleX(1)';void b.offsetWidth;b.style.transition='transform 5s linear';b.style.transform='scaleX(0)';contT=setTimeout(declineCont,5000)}
 function declineCont(){clearTimeout(contT);if($('cont').classList.contains('hide'))return;$('cont').classList.add('hide');endRun()}
@@ -6008,7 +6012,13 @@ async function shareScore(){const url='https://pickles-snort-dash.vercel.app',te
  if(!(await nativeShare(text,url))&&navigator.share){try{await navigator.share({text,url})}catch(e){}}}
 $('shareBtn').addEventListener('click',shareScore);
 $('iapBuy').addEventListener('click',buyNoAds);$('ovNoAds').addEventListener('click',buyNoAds);$('iapRest').addEventListener('click',restoreNoAds);
-function openSett(){updName();$('nameEdit').classList.add('hide');say('nameMsg','');$('settings').classList.remove('hide');$('menu').classList.add('hide');$('settHap').setAttribute('aria-checked',String(hapticOn));if(navigator.vibrate||IS_NATIVE)$('haptRow').style.display=''}
+function delAsk(on){$('delAsk').classList.toggle('hide',!on);$('delBtn').classList.toggle('hide',on);if(on)$('delAsk').scrollIntoView({block:'end'})}
+async function delMe(){$('delYes').disabled=true;say('delMsg','Deleting...');let r;try{r=await lbFetch({method:'POST',body:JSON.stringify({action:'forget',pid:lbPid})})}catch(e){r=null}$('delYes').disabled=false;
+ if(!r||!r.ok){say('delMsg',"Couldn't reach the server, try again",1);return}
+ for(const k of['pickleName','pickleInitials','pickleLbBest','pickleWearSent'])try{localStorage.removeItem(k)}catch(e){}
+ delAsk(false);updName();$('nameEdit').classList.add('hide');$('delRow').classList.add('hide');say('delMsg','Deleted.');lbLoad(true)}
+$('delBtn').addEventListener('click',()=>{say('delMsg','');delAsk(true)});$('delNo').addEventListener('click',()=>{say('delMsg','');delAsk(false)});$('delYes').addEventListener('click',delMe);
+function openSett(){updName();$('delRow').classList.toggle('hide',!lbName());delAsk(false);say('delMsg','');$('nameEdit').classList.add('hide');say('nameMsg','');$('settings').classList.remove('hide');$('menu').classList.add('hide');$('settHap').setAttribute('aria-checked',String(hapticOn));if(navigator.vibrate||IS_NATIVE)$('haptRow').style.display=''}
 function wardStartTab(d){return d.getMonth()===11?'xmas':'hat'}
 let wardFrom='menu',wardOpen=false,wardTab=wardStartTab(new Date()),wardP=[],wardPT=0;
 function openWard(){if(state==='dead')lbLeave();giftSeen=true;try{localStorage.setItem('pickleGiftSeen','1')}catch(e){}updGift();wardFrom=state==='menu'?'menu':'over';wardOpen=true;$('wardMsg').textContent='';$('ward').classList.remove('hide');$('menu').classList.add('hide');$('over').classList.add('hide');renderWard(wardTab||wardStartTab(new Date()));syncBanner()}

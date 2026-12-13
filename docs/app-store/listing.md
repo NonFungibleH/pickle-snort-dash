@@ -1,6 +1,6 @@
 # App Store and Google Play listing: Pickle's Dash
 
-Everything to type into App Store Connect and the Google Play Console. Character limits are in brackets. Lines marked **Decide** or **Fix first** need you before submitting.
+Everything to type into App Store Connect and the Google Play Console. Character limits are in brackets. What is left to do is at the end.
 
 ---
 
@@ -12,7 +12,7 @@ Everything to type into App Store Connect and the Google Play Console. Character
 - **Bundle / package ID:** com.gymmaps.picklesdash
 - **Primary category:** Games › Arcade. **Secondary:** Games › Casual.
 - **Price:** Free, with one in-app purchase.
-- **Privacy policy URL:** https://pickles-snort-dash.vercel.app/privacy-policy.html (**Fix first**: see "Before you submit").
+- **Privacy policy URL:** https://pickles-snort-dash.vercel.app/privacy-policy.html
 - **Support URL:** https://pickles-snort-dash.vercel.app (or a simple support page). **Support email:** hello@3uild.io
 - **Marketing URL (optional):** https://pickles-snort-dash.vercel.app
 
@@ -68,17 +68,27 @@ Everything to type into App Store Connect and the Google Play Console. Character
 - Review screenshot: Settings showing the Remove ads row.
 
 **App Review notes**
-> No login is needed. The Remove ads purchase is in Settings (the gear, top left) and on the game-over card after a few games. Restore purchases is also in Settings. Ads are served by Google AdMob, and the consent form appears on first launch. Daily courses are new levels for the same game, downloaded from our server.
+> No login is needed. The Remove ads purchase is in Settings (the gear, top left) and on the game-over card after a few games. Restore purchases is also in Settings. Ads are served by Google AdMob. Every player is treated as a child: ads are non-personalised, rated for general audiences, and the app does not track or use the advertising identifier, so there is no tracking prompt. There are no accounts; players who saved a score can remove their name and scores in Settings > Delete my name and scores. Daily courses are new levels for the same game, downloaded from our server.
 
 **Age rating:** answer "None" to everything. Crashing into a giant gherkin is a cartoon bonk with no harm shown, so you can answer None, or "Infrequent/Mild" cartoon violence if you'd rather be cautious. Say Yes to "contains ads" where it's asked. The expected result is 4+.
 
-**App Privacy** (privacy labels). Answer based on what the game and AdMob collect:
-- **Identifiers › Device ID:** collected by AdMob, used for third-party advertising, and used to track (only when the player allows tracking at the iOS prompt).
-- **Identifiers › User ID:** a random player ID the game creates, used for the leaderboard and Daily goes. Used for app functionality, not linked to identity.
-- **Usage data › Advertising data:** collected by AdMob for third-party advertising.
-- **User content › Other user content:** the initials a player chooses for the leaderboard. Used for app functionality.
-- **Gameplay content:** scores. Used for app functionality.
-- **Diagnostics:** only tick this if you turn on crash reporting.
+**Kids Category:** no. The game is for all ages; don't write "for kids" or "for children" in any listing text (Apple keeps those words for the Kids Category).
+
+**App Privacy** (privacy labels). "Is it used to track you?" is **No** for every line.
+
+| Data | Where it comes from | Purpose | Linked to the player? |
+|---|---|---|---|
+| Identifiers › User ID | the random player ID | App functionality | Yes |
+| User content › Gameplay content | scores | App functionality | Yes |
+| User content › Other user content | the board name and outfit | App functionality | Yes |
+| Location › Coarse location | AdMob, from the IP address | Third-party advertising, Analytics | Yes |
+| Identifiers › Device ID | AdMob | Third-party advertising, Analytics | Yes |
+| Usage data › Product interaction | AdMob | Third-party advertising, Analytics | Yes |
+| Usage data › Advertising data | AdMob | Third-party advertising, Analytics | Yes |
+| Diagnostics › Crash data | AdMob | Third-party advertising, Analytics | No |
+| Diagnostics › Performance data | AdMob | Third-party advertising, Analytics | Yes |
+
+(The AdMob lines follow [Google's own list](https://developers.google.com/admob/ios/privacy/data-disclosure). Check it again on the day you submit.)
 
 ## Google Play
 
@@ -91,19 +101,27 @@ Everything to type into App Store Connect and the Google Play Console. Character
 - **Contains ads:** Yes.
 - **In-app products:** Managed product `remove_ads`, title "Remove ads + Superstar suit", £2.99.
 - **Content rating:** fill in the IARC questionnaire. There's no violence beyond a cartoon bonk, no chat, no sharing of location, and players can't talk to each other. Expected result: PEGI 3 / Everyone.
-- **Data safety:** declare the same items as Apple's App Privacy list. Data is encrypted in transit (HTTPS), and nothing is sold. For the deletion question: the player ID and scores aren't linked to a person, and deleting the app removes the local data.
+- **Target audience:** see "Decide" below.
+- **Advertising ID:** "Does your app use an advertising ID?" **No** (the app has that permission removed).
+- **Data safety:** collects data: yes. Encrypted in transit: yes. Can people ask for deletion: yes, link https://pickles-snort-dash.vercel.app/privacy-policy.html#delete. Does the app let people create an account: no (if Google disagrees, the same link and the button in Settings answer it).
+  - *Personal info › User IDs* (the random player ID), *App activity › Other user-generated content* (board name) and *App activity › Other actions* (scores): collected, not shared, for app functionality. Saving a score is optional.
+  - *Location › Approximate location* (from the IP address), *App activity › App interactions*, *App info and performance › Crash logs* and *Diagnostics*, *Device or other IDs*: collected and shared by AdMob, for advertising, analytics and fraud prevention. (Follows [Google's own list](https://developers.google.com/admob/android/privacy/play-data-disclosure).)
+  - *Financial info › Purchase history*: no. Google takes the payment and we don't store it.
 
 ## Before you submit
 
-1. **Fix first: the privacy policy is out of date.** It only mentions rewarded ads. It also says scores aren't linked to any identifier, which is no longer true. It needs updating to cover:
-   - banner and full-screen ads (not just rewarded)
-   - the random player ID used for the leaderboard and Daily goes
-   - the Remove ads purchase
-   - Daily courses downloaded from our server
-   - the ad consent and tracking prompts
+**Decide: age on Google Play.** Google's Families policy says an app for both children and older players must have "age screening measures, such as a neutral age screen". The game treats everyone as a child, so the screen would change nothing about the ads, but Google may still ask for one. Either add a one-tap age question to the Android app, or choose only the 13+ age groups in Play Console. Apple has no such rule.
 
-   I can draft this.
-2. **Decide: who the game is for.** It's a cute pug game, so Google may decide it appeals to children even if you don't target them. If the target audience includes under-13s, Google's Families rules apply: AdMob has to be set to child-directed, which means less personalised ads and lower ad income, and Apple's Kids category has extra ad rules too. The simplest route is a target audience of 13+ and not choosing the Kids category. That matches the current privacy policy ("not directed at children under 13").
-3. **Swap in the real AdMob ad unit IDs** and switch off test ads in the game. I'll do this once you have the IDs.
-4. **Create the `remove_ads` product** in both stores, with the details above.
-5. **Graphics:** see the graphics brief ([graphics-brief.md](graphics-brief.md)).
+**You, in AdMob** (admob.google.com, with your own Google account)
+1. Create the account and fill in payment details.
+2. Add two apps, iPhone and Android, named Pickle's Dash. Each gets an app ID (it has a ~ in it).
+3. In each app create three ad units: **Rewarded**, **Interstitial**, **Banner**. Each gets an ID (it has a / in it).
+4. On each Rewarded unit, turn on server-side verification with the address https://pickles-snort-dash.vercel.app/api/ssv
+5. Copy the app-ads.txt line AdMob gives you (it has your publisher ID in it). It goes on the website, so AdMob can check the game is yours.
+6. Send Claude that line, the 2 app IDs and 6 ad unit IDs. They are not secret.
+
+**You, in App Store Connect:** accept the Paid Apps agreement and fill in bank and tax details (the purchase won't work without it), create the app with the bundle ID above, add the `remove_ads` product.
+
+**You, in Play Console:** create the app, fill in the payments profile, add the `remove_ads` product. If it is a personal account made after 13 November 2023, Google wants a closed test with at least 12 testers for 14 days in a row before the game can go public, so start that early.
+
+**Then Claude:** puts the real AdMob IDs in, switches test ads off, and makes the two store builds for you to sign and upload.

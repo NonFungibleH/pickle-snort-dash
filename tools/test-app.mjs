@@ -20,7 +20,7 @@ const phone=(ads)=>`{const L={},say=(n,d)=>(L[n]||[]).slice().forEach(f=>f(d||{}
  async trackingAuthorizationStatus(){C.push(['attStatus']);return{status:'notDetermined'}},async requestTrackingAuthorization(){C.push(['att'])},
  async prepareRewardVideoAd(o){C.push(['reward',o]);if(!AD.stock)throw bad('No fill','3')},async prepareInterstitial(o){C.push(['inter',o]);if(!AD.stock)throw bad('No fill','3')},
  async showRewardVideoAd(){C.push(['showReward']);await new Promise(r=>setTimeout(r,30));if(AD.next==='fail'){say('onRewardedVideoAdFailedToShow');throw bad('expired','1')}if(AD.next==='close'){setTimeout(()=>say('onRewardedVideoAdDismissed'),5);throw bad('Rewarded ad dismissed before earning a reward.','REWARDED_AD_CANCELLED')}say('onRewardedVideoAdReward',{type:'x',amount:1});setTimeout(()=>say('onRewardedVideoAdDismissed'),20);return{type:'x',amount:1}},
- async showInterstitial(){C.push(['showInter']);setTimeout(()=>say('interstitialAdDismissed'),20)},async showBanner(o){C.push(['banner',o])},async hideBanner(){C.push(['hideBanner'])},async resumeBanner(){C.push(['resumeBanner'])}};
+ async showInterstitial(){C.push(['showInter']);setTimeout(()=>say('interstitialAdDismissed'),20)},async showBanner(o){C.push(['banner',o]);say('bannerAdSizeChanged',{width:390,height:60})},async hideBanner(){C.push(['hideBanner'])},async resumeBanner(){C.push(['resumeBanner'])}};
  window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',Plugins:{AdMob:M}};
  const F=window.fetch;window.fetch=(u,o)=>F(String(u).replace('${LIVE}','${base}live/'),o)}`;
 async function open(day,{app=true,ads=true,clear=true,save={},ms=700}={}){if(scr)await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:scr});
@@ -43,6 +43,15 @@ const ini=(await calls('initialize'))[0]?.[1]||{};ok('adverts are asked for as i
 ok('no tracking pop-up and no consent form',!(await calls('att')).length&&!(await calls('attStatus')).length&&!(await calls('form')).length,await ev('__calls'));
 ok('every advert asked for is the non-personal kind',(await ev("__calls.filter(c=>['reward','inter','banner'].includes(c[0])).map(c=>c[1].npa)")).every(v=>v===true)&&(await calls('banner')).length===1,await ev('__calls'));
 
+const adRoom=()=>ev("getComputedStyle(document.documentElement).getPropertyValue('--ad-h').trim()"),lastAd=()=>ev("__calls.filter(c=>/anner/.test(c[0])).pop()[0]");
+ok('the menu makes room for the advert at the bottom',(await adRoom())==='60px',await adRoom());
+await ev('openWard();1');ok('no advert over the Wardrobe',(await lastAd())==='hideBanner'&&(await adRoom())==='0px',await lastAd());await ev('closeWard();1');ok('and it comes back with the menu',(await lastAd())==='resumeBanner'&&(await adRoom())==='60px',await lastAd());
+await ev('openScrap();1');ok('no advert over the Postcards',(await lastAd())==='hideBanner');await ev('closeScrap();1');
+await ev("openSett();1");ok('a player with no board name has nothing to delete',await hid('delRow'));await ev("closeSett();1");
+await ev("window.__sent=[];window.__srv={ok:true,status:200};lbFetch=async(o={},q)=>{if(o.body)__sent.push(JSON.parse(o.body));return{...__srv,j:{top:[]}}};localStorage.pickleName='ROCKY';localStorage.pickleLbBest='{}';openSett();$('delBtn').click();1");
+ok('Delete asks first',!(await hid('delAsk'))&&!(await ev('__sent.length')));await ev("$('delNo').click();1");ok('and can be backed out of',await hid('delAsk')&&!(await ev('__sent.length'))&&(await ev("lbName()"))==='ROCKY');
+await ev("__srv={ok:false,status:500};$('delBtn').click();$('delYes').click();1");await sleep(60);ok('if the server is down it says so and keeps the name',/try again/i.test(await ev("$('delMsg').textContent"))&&(await ev('lbName()'))==='ROCKY',await ev("$('delMsg').textContent"));
+await ev("__srv={ok:true,status:200};$('delYes').click();1");await sleep(60);ok('then it is deleted, on the server and on the phone',(await ev("__sent.filter(b=>b.action==='forget'&&b.pid===lbPid).length"))===2&&(await ev('lbName()'))===''&&(await ev("localStorage.pickleLbBest===undefined")),await ev('__sent'));await ev("closeSett();1");
 await crash(8);ok('after a crash the app offers to keep going',!(await hid('cont')));
 await ev("__AD.next='earn';$('contYes').click();1");await sleep(150);ok('watching the video carries the run on, score kept',await ev("state==='resume'&&score===8&&continued"),await ev('[state,score]'));
 await ev("state='play';die();dueOver();1");ok('only once a run',await hid('cont')&&!(await hid('over')));
