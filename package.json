@@ -21,7 +21,7 @@
     "@capacitor/cli": "^9.1.0"
   },
   "scripts": {
-    "build": "mkdir -p www && cp -R index.html fonts packs www/",
+    "build": "rm -rf www && mkdir -p www && cp -R index.html fonts packs www/",
     "sync": "npm run build && npx cap sync",
     "postinstall": "node scripts/patch-plugins.js",
     "test": "node tools/test-server.mjs && node tools/test-goes.mjs && node tools/test-redis.mjs && node tools/test-loader.mjs && node tools/test-app.mjs"
