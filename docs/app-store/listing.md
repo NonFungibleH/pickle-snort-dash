@@ -101,7 +101,7 @@ Everything to type into App Store Connect and the Google Play Console. Character
 - **Contains ads:** Yes.
 - **In-app products:** Managed product `remove_ads`, title "Remove ads + Superstar suit", £2.99.
 - **Content rating:** fill in the IARC questionnaire. There's no violence beyond a cartoon bonk, no chat, no sharing of location, and players can't talk to each other. Expected result: PEGI 3 / Everyone.
-- **Target audience:** see "Decide" below.
+- **Target audience:** tick the children's age groups as well as the older ones (it's for all ages, not made only for children). The Families rules then apply, and the app meets them: a neutral age screen on first open (Android only: "How old are you?", one tap on your age, nothing picked beforehand, asked once), child-directed adverts rated General for every player, AdMob as the only advert company, and no advertising ID. If the form asks what the age screen changes: nothing, because everyone is treated as a child.
 - **Advertising ID:** "Does your app use an advertising ID?" **No** (the app has that permission removed).
 - **Data safety:** collects data: yes. Encrypted in transit: yes. Can people ask for deletion: yes, link https://pickles-snort-dash.vercel.app/privacy-policy.html#delete. Does the app let people create an account: no (if Google disagrees, the same link and the button in Settings answer it).
   - *Personal info › User IDs* (the random player ID), *App activity › Other user-generated content* (board name) and *App activity › Other actions* (scores): collected, not shared, for app functionality. Saving a score is optional.
@@ -109,8 +109,6 @@ Everything to type into App Store Connect and the Google Play Console. Character
   - *Financial info › Purchase history*: no. Google takes the payment and we don't store it.
 
 ## Before you submit
-
-**Decide: age on Google Play.** Google's Families policy says an app for both children and older players must have "age screening measures, such as a neutral age screen". The game treats everyone as a child, so the screen would change nothing about the ads, but Google may still ask for one. Either add a one-tap age question to the Android app, or choose only the 13+ age groups in Play Console. Apple has no such rule.
 
 **You, in AdMob** (admob.google.com, with your own Google account)
 1. Create the account and fill in payment details.

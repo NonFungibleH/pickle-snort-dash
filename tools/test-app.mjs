@@ -14,18 +14,18 @@ const send=(method,params={})=>new Promise(r=>{const n=++id;wait.set(n,r);ws.sen
 const ev=async s=>{const r=await send('Runtime.evaluate',{expression:'Promise.resolve(__ev('+JSON.stringify(s)+')).then(JSON.stringify)',awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(s.slice(0,80)+': '+(r.exceptionDetails.exception?.description||r.exceptionDetails.text));return r.result.value===undefined?undefined:JSON.parse(r.result.value)};
 await send('Runtime.enable');await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});let scr;
 /* the pretend phone. AD.next says what the player does with the next video: 'earn', 'close' (too early) or 'fail' (it won't open); AD.stock false means no adverts to be had */
-const phone=(ads)=>`{const L={},say=(n,d)=>(L[n]||[]).slice().forEach(f=>f(d||{})),C=window.__calls=[],AD=window.__AD={next:'earn',stock:${ads}};
+const phone=(ads,os='ios')=>`{const L={},say=(n,d)=>(L[n]||[]).slice().forEach(f=>f(d||{})),C=window.__calls=[],AD=window.__AD={next:'earn',stock:${ads}};
  const bad=(m,c)=>Object.assign(Error(m),{code:c});const M={addListener(n,f){(L[n]=L[n]||[]).push(f);return Promise.resolve({remove(){L[n]=L[n].filter(x=>x!==f)}})},
  async initialize(o){C.push(['initialize',o])},async requestConsentInfo(){C.push(['consent']);return{status:'REQUIRED',isConsentFormAvailable:true,canRequestAds:false}},async showConsentForm(){C.push(['form']);return{canRequestAds:true}},
  async trackingAuthorizationStatus(){C.push(['attStatus']);return{status:'notDetermined'}},async requestTrackingAuthorization(){C.push(['att'])},
  async prepareRewardVideoAd(o){C.push(['reward',o]);if(!AD.stock)throw bad('No fill','3')},async prepareInterstitial(o){C.push(['inter',o]);if(!AD.stock)throw bad('No fill','3')},
  async showRewardVideoAd(){C.push(['showReward']);await new Promise(r=>setTimeout(r,30));if(AD.next==='fail'){say('onRewardedVideoAdFailedToShow');throw bad('expired','1')}if(AD.next==='close'){setTimeout(()=>say('onRewardedVideoAdDismissed'),5);throw bad('Rewarded ad dismissed before earning a reward.','REWARDED_AD_CANCELLED')}say('onRewardedVideoAdReward',{type:'x',amount:1});setTimeout(()=>say('onRewardedVideoAdDismissed'),20);return{type:'x',amount:1}},
  async showInterstitial(){C.push(['showInter']);setTimeout(()=>say('interstitialAdDismissed'),20)},async showBanner(o){C.push(['banner',o]);say('bannerAdSizeChanged',{width:390,height:60})},async hideBanner(){C.push(['hideBanner'])},async resumeBanner(){C.push(['resumeBanner'])}};
- window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',Plugins:{AdMob:M,App:{addListener:M.addListener,async minimizeApp(){C.push(['leave'])}}}};window.__back=()=>say('backButton',{canGoBack:false});
+ window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'${os}',Plugins:{AdMob:M,App:{addListener:M.addListener,async minimizeApp(){C.push(['leave'])}}}};window.__back=()=>say('backButton',{canGoBack:false});
  const F=window.fetch;window.fetch=(u,o)=>F(String(u).replace('${LIVE}','${base}live/'),o)}`;
-async function open(day,{app=true,ads=true,clear=true,save={},ms=700}={}){if(scr)await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:scr});
+async function open(day,{app=true,ads=true,clear=true,save={},ms=700,os='ios'}={}){if(scr)await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:scr});
  scr=(await send('Page.addScriptToEvaluateOnNewDocument',{source:`{const D=Date,off=D.parse('${day}T12:00:00Z')-D.now();window.__skip=0;Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+off+window.__skip)}static now(){return D.now()+off+window.__skip}};
- if(!sessionStorage.s${++open.n}){${clear?'localStorage.clear();':''}sessionStorage.s${open.n}=1;localStorage.pickleIntro='1';localStorage.pickleDailySeen='1';const v=${JSON.stringify(save)};for(const k in v)localStorage.setItem(k,typeof v[k]==='string'?v[k]:JSON.stringify(v[k]))}}${app?phone(ads):''}`})).identifier;
+ if(!sessionStorage.s${++open.n}){${clear?'localStorage.clear();':''}sessionStorage.s${open.n}=1;localStorage.pickleIntro='1';localStorage.pickleDailySeen='1';const v=${JSON.stringify(save)};for(const k in v)localStorage.setItem(k,typeof v[k]==='string'?v[k]:JSON.stringify(v[k]))}}${app?phone(ads,os):''}`})).identifier;
  await send('Page.navigate',{url:base});await sleep(ms)}open.n=0;
 let fails=0;const ok=(n,c,i='')=>{if(!c)fails++;console.log((c?'PASS ':'FAIL ')+n+(c?'':'  '+JSON.stringify(i)))};
 const pack=c=>`course({c:'${c}',flag:'x',treat:{n:'Test bun',d(p){circ(p.x,p.y,9,'#fff')}},bird:{say:'Boo!',d(g){circ(g.x,g.y,9,'#f00')}},zones:[{id:'${c}_1',bg:z=>usSky([[0,'#f0f'],[1,'#0ff']]),gr:()=>{}},{id:'${c}_2',bg:z=>usSky([[0,'#f00'],[1,'#00f']]),gr:()=>{}}]});\n/* the end */`;
@@ -61,6 +61,21 @@ await crash(8);await ev("$('contNo').click();1");ok('No thanks goes to the score
 await crash(2);ok('not offered on a tiny score',await hid('cont')&&!(await hid('over')));
 await crash(8,true);ok('not offered in the Daily, which is the same for everyone',await hid('cont')&&!(await hid('over')));
 
+// the age question: Android app only, once, before anything else
+{const ages="[...document.querySelectorAll('#ageGrid button')]";
+for(const[o,n]of[[{app:false},'the website'],[{},'the iPhone app']]){await open('2026-12-12',{...o,save:{pickleIntro:''}});ok(n+' never asks an age',await hid('age')&&!(await hid('comic')))}
+await open('2026-12-12',{os:'android',save:{pickleIntro:''}});ok('the Android app asks first, before the story',!(await hid('age'))&&await hid('comic')&&await hid('menu')&&await hid('coinCard'));
+ok('every age is offered, none picked or hinted at',await ev(ages+".map(b=>b.textContent).join()")==='5 or under,6,7,8,9,10,11,12,13,14,15,16,17,18 or over'&&await ev(ages+".every(b=>b.className===("+ages+")[0].className&&b.type==='button')&&!document.querySelector('#ageGrid [aria-pressed],#ageGrid .on')&&!("+ages+").includes(document.activeElement)"));
+ok('no banner behind it',!(await calls('banner')).length);
+await ev("dispatchEvent(new KeyboardEvent('keydown',{code:'Space',key:' '}));1");ok('a key press does not slip past it',!(await hid('age'))&&await ev("state==='menu'"));
+await ev('__back();1');ok('Back leaves the app, not the question',(await calls('leave')).length===1&&!(await hid('age')));
+const before=await ev('JSON.stringify(Object.keys(localStorage).sort())');await ev("window.__sent=[];{const F=window.fetch;window.fetch=(u,o)=>{__sent.push(String(u)+(o?.body||''));return F(u,o)}}1");
+await ev(ages+".find(b=>b.textContent==='9').click();1");await sleep(60);ok('one tap and the story starts',await hid('age')&&!(await hid('comic')));
+ok('the age itself is not saved or sent',await ev("localStorage.getItem('pickleAge')==='asked'")&&!(await ev("__sent.some(x=>/age/i.test(x.replace(/message|manage|page|image/gi,'')))")),[before,await ev('__sent')]);
+await open('2026-12-12',{os:'android',clear:false});ok('it never asks again',await hid('age')&&!(await hid('menu')));
+await open('2026-12-12',{os:'android'});ok('someone who has seen the story is still asked',!(await hid('age')));await ev(ages+".at(-1).click();1");await sleep(60);ok('and then goes to the menu',!(await hid('menu'))&&await hid('comic'));await sleep(400);
+const init=await calls('initialize');ok('a grown-up still gets child-safe adverts',init.length&&JSON.stringify(init).includes('General'),init);
+await open('2026-12-12')}
 // Android's Back button
 await ev("$('over').classList.add('hide');$('menu').classList.remove('hide');state='menu';daily=false;for(const i of ['cont','pause'])$(i).classList.add('hide');1");
 const back=async()=>{await ev('__back();1');await sleep(40)};const shut=[];for(const[o,i]of[["coinOpen()",'coinCard'],["openSett()",'settings'],["openWard()",'ward'],["openScrap()",'scrap'],["openDailyInfo(true)",'dailyInfo'],["showHow(false)",'howto'],["openComic('start',()=>{$('menu').classList.remove('hide')})",'comic']]){await ev(o+';1');const was=await hid(i);await back();if(i==='coinCard'){await back();for(let n=0;n<40&&!(await hid(i));n++)await sleep(100)} /* Back claims; a second while the coin spins does nothing; then the card shuts */if(was||!(await hid(i))||await hid('menu'))shut.push([i,was,await hid(i),await hid('menu')])}ok('Back closes whichever card is open',!shut.length,shut);
