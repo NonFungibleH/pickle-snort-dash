@@ -10,9 +10,8 @@
     "@capacitor/filesystem": "^9.0.0",
     "@capacitor/haptics": "^9.0.0",
     "@capacitor/ios": "^9.1.0",
-    "@capacitor/screen-orientation": "^9.0.2",
     "@capacitor/share": "^9.0.2",
-    "@capacitor/status-bar": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
     "@capgo/native-purchases": "^9.0.0",
     "capacitor-rate-app": "^4.0.3",
     "redis": "^4.7.0"
@@ -24,6 +23,7 @@
   "scripts": {
     "build": "mkdir -p www && cp -R index.html fonts packs www/",
     "sync": "npm run build && npx cap sync",
-    "postinstall": "node scripts/patch-plugins.js"
+    "postinstall": "node scripts/patch-plugins.js",
+    "test": "node tools/test-server.mjs && node tools/test-goes.mjs && node tools/test-redis.mjs && node tools/test-loader.mjs && node tools/test-app.mjs"
   }
 }

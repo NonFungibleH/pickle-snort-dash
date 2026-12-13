@@ -3,27 +3,25 @@
   "appName": "Pickle's Dash",
   "webDir": "www",
   "plugins": {
-    "StatusBar": {
-      "overlaysWebView": false,
-      "style": "DARK",
-      "backgroundColor": "#b8deff"
-    },
-    "ScreenOrientation": {
-      "lockOrientation": "portrait"
-    },
     "SplashScreen": {
-      "launchShowDuration": 1500,
+      "launchShowDuration": 4000,
       "launchAutoHide": true,
       "backgroundColor": "#b8deff",
       "androidSplashResourceName": "splash",
       "showSpinner": false,
       "androidScaleType": "CENTER_CROP",
       "splashFullScreen": true,
-      "splashImmersive": true
+      "splashImmersive": true,
+      "launchFadeOutDuration": 250
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "hidden": true
     }
   },
   "ios": {
-    "contentInset": "always",
+    "contentInset": "never",
     "preferredContentMode": "mobile",
     "allowsLinkPreview": false,
     "scrollEnabled": false
@@ -32,5 +30,6 @@
     "allowMixedContent": false,
     "captureInput": false,
     "webContentsDebuggingEnabled": false
-  }
+  },
+  "backgroundColor": "#b8deff"
 }
