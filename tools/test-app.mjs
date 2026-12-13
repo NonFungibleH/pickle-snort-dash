@@ -21,7 +21,7 @@ const phone=(ads)=>`{const L={},say=(n,d)=>(L[n]||[]).slice().forEach(f=>f(d||{}
  async prepareRewardVideoAd(o){C.push(['reward',o]);if(!AD.stock)throw bad('No fill','3')},async prepareInterstitial(o){C.push(['inter',o]);if(!AD.stock)throw bad('No fill','3')},
  async showRewardVideoAd(){C.push(['showReward']);await new Promise(r=>setTimeout(r,30));if(AD.next==='fail'){say('onRewardedVideoAdFailedToShow');throw bad('expired','1')}if(AD.next==='close'){setTimeout(()=>say('onRewardedVideoAdDismissed'),5);throw bad('Rewarded ad dismissed before earning a reward.','REWARDED_AD_CANCELLED')}say('onRewardedVideoAdReward',{type:'x',amount:1});setTimeout(()=>say('onRewardedVideoAdDismissed'),20);return{type:'x',amount:1}},
  async showInterstitial(){C.push(['showInter']);setTimeout(()=>say('interstitialAdDismissed'),20)},async showBanner(o){C.push(['banner',o]);say('bannerAdSizeChanged',{width:390,height:60})},async hideBanner(){C.push(['hideBanner'])},async resumeBanner(){C.push(['resumeBanner'])}};
- window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',Plugins:{AdMob:M}};
+ window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',Plugins:{AdMob:M,App:{addListener:M.addListener,async minimizeApp(){C.push(['leave'])}}}};window.__back=()=>say('backButton',{canGoBack:false});
  const F=window.fetch;window.fetch=(u,o)=>F(String(u).replace('${LIVE}','${base}live/'),o)}`;
 async function open(day,{app=true,ads=true,clear=true,save={},ms=700}={}){if(scr)await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:scr});
  scr=(await send('Page.addScriptToEvaluateOnNewDocument',{source:`{const D=Date,off=D.parse('${day}T12:00:00Z')-D.now();window.__skip=0;Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+off+window.__skip)}static now(){return D.now()+off+window.__skip}};
@@ -60,6 +60,12 @@ await crash(8);await ev("__AD.next='fail';$('contYes').click();1");await sleep(1
 await crash(8);await ev("$('contNo').click();1");ok('No thanks goes to the score',!(await hid('over'))&&(await calls('showReward')).length===3);
 await crash(2);ok('not offered on a tiny score',await hid('cont')&&!(await hid('over')));
 await crash(8,true);ok('not offered in the Daily, which is the same for everyone',await hid('cont')&&!(await hid('over')));
+
+// Android's Back button
+await ev("$('over').classList.add('hide');$('menu').classList.remove('hide');state='menu';daily=false;for(const i of ['cont','pause'])$(i).classList.add('hide');1");
+const back=async()=>{await ev('__back();1');await sleep(40)};const shut=[];for(const[o,i]of[["coinOpen()",'coinCard'],["openSett()",'settings'],["openWard()",'ward'],["openScrap()",'scrap'],["openDailyInfo(true)",'dailyInfo'],["showHow(false)",'howto'],["openComic('start',()=>{$('menu').classList.remove('hide')})",'comic']]){await ev(o+';1');const was=await hid(i);await back();if(i==='coinCard')await back(); /* Claim first, then out */if(was||!(await hid(i))||await hid('menu'))shut.push([i,was,await hid(i),await hid('menu')])}ok('Back closes whichever card is open',!shut.length,shut);
+ok('and none of that left the app',!(await calls('leave')).length);await ev("$('menu').classList.add('hide');play();state='play';1");await back();ok('Back pauses a run',await ev("state==='pause'"),await ev('state'));await back();ok('and again carries on',await ev("state==='resume'"));
+await crash(8);await back();ok('Back says no to a video',!(await hid('over'))&&await hid('cont'));await ev("$('lbForm').classList.add('hide');1");await back();ok('Back from the score goes to the menu',await ev("state==='menu'")&&!(await hid('menu')));await back();ok('Back on the menu leaves the app',(await calls('leave')).length===1);
 
 const n0=(await calls('reward')).length;await ev("__skip=56*60e3;state='menu';document.dispatchEvent(new Event('visibilitychange'));1");await sleep(60);ok('a video kept for nearly an hour is swapped for a fresh one',(await calls('reward')).length===n0+1,[n0,(await calls('reward')).length]);
 await crash(8);ok('and keeping going still works after the swap',!(await hid('cont')));await ev('declineCont();1');

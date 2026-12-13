@@ -16,8 +16,7 @@
     },
     "SystemBars": {
       "insetsHandling": "css",
-      "initialViewportFitValueHint": "cover",
-      "hidden": true
+      "initialViewportFitValueHint": "cover"
     }
   },
   "ios": {

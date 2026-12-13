@@ -5923,6 +5923,12 @@ async function again(){if(adBusy)return;freshReward();lbLeave();sinceInter++;let
  if(peek)startPeek(peekC);else if(daily&&goesLeft(loadDaily())>0)startDaily();else{daily=false;play()}}
 adsBoot();iapBoot();
 /* the apps keep their splash picture up until the game has drawn itself */
+/* Android's Back button: presses the top card's own way out, pauses a run, and leaves the app from the menu */
+const BACKS=['comicSkip','pugDone','buyNo','wardDone','scrapDone','settClose','dailyClose','coinClaim','coinBack','go2','lbSkip','contNo','resumeBtn','ovMenu'];
+if(IS_NATIVE)CAP('App')?.addListener?.('backButton',()=>{if(adBusy)return;if(['play','ready','resume'].includes(state)&&!comicOpen){pauseRun();return}
+ howFirst=false;const b=BACKS.map($).find(b=>b&&b.getClientRects().length);if(b)b.click();else if(state==='menu')CAP('App').minimizeApp?.()});
+/* only the clock bar is hidden: hiding Android's bottom bar as well makes Android pop up its own "Viewing full screen" card */
+if(IS_NATIVE)CAP('SystemBars')?.hide({bar:'StatusBar'})?.catch?.(()=>{});
 if(IS_NATIVE)addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{CAP('SplashScreen')?.hide({fadeOutDuration:250})?.catch?.(()=>{})})));
 
 /* ---------- Daily Dash: 3 goes a day (plus one from an optional ad in the app), the best one counts ---------- */
