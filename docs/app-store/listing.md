@@ -72,7 +72,7 @@ Everything to type into App Store Connect and the Google Play Console. Character
 
 **Age rating:** answer "None" to everything. Crashing into a giant gherkin is a cartoon bonk with no harm shown, so you can answer None, or "Infrequent/Mild" cartoon violence if you'd rather be cautious. Say Yes to "contains ads" where it's asked. The expected result is 4+.
 
-**Kids Category:** no. The game is for all ages; don't write "for kids" or "for children" in any listing text (Apple keeps those words for the Kids Category).
+**Kids Category:** no. It isn't made for children in particular; don't write "for kids" or "for children" in any listing text (Apple keeps those words for the Kids Category).
 
 **App Privacy** (privacy labels). "Is it used to track you?" is **No** for every line.
 
@@ -101,7 +101,8 @@ Everything to type into App Store Connect and the Google Play Console. Character
 - **Contains ads:** Yes.
 - **In-app products:** Managed product `remove_ads`, title "Remove ads + Superstar suit", £2.99.
 - **Content rating:** fill in the IARC questionnaire. There's no violence beyond a cartoon bonk, no chat, no sharing of location, and players can't talk to each other. Expected result: PEGI 3 / Everyone.
-- **Target audience:** tick the children's age groups as well as the older ones (it's for all ages, not made only for children). The Families rules then apply, and the app meets them: a neutral age screen on first open (Android only: "How old are you?", one tap on your age, nothing picked beforehand, asked once), child-directed adverts rated General for every player, AdMob as the only advert company, and no advertising ID. If the form asks what the age screen changes: nothing, because everyone is treated as a child.
+- **Target audience:** tick **13-15, 16-17 and 18 and over** only (decided 13 Dec 2026, so the app doesn't have to ask anyone's age). Nothing in the listing may say it is for kids, children, families or all ages. Adverts stay child-safe for everyone anyway.
+  - **The risk:** Google checks this against the store pictures and may reject the app if they look made for children ("youthful animation or young characters"). If that happens, either change the pictures, or declare children too and put the age question in: it is built and tested in git commit `26935f0` (`git revert` its revert).
 - **Advertising ID:** "Does your app use an advertising ID?" **No** (the app has that permission removed).
 - **Data safety:** collects data: yes. Encrypted in transit: yes. Can people ask for deletion: yes, link https://pickles-snort-dash.vercel.app/privacy-policy.html#delete. Does the app let people create an account: no (if Google disagrees, the same link and the button in Settings answer it).
   - *Personal info › User IDs* (the random player ID), *App activity › Other user-generated content* (board name) and *App activity › Other actions* (scores): collected, not shared, for app functionality. Saving a score is optional.
