@@ -2,10 +2,14 @@
 
 A course is one file, `packs/<code>.js`. The game downloads it on the days before it runs, so a new course needs **no app store update**. `tools/calendar.json` says which day each course runs; `node tools/courses.mjs` checks every file and writes `packs/schedule.json`, which is what the game reads.
 
+## Keep it calm
+
+The look the user wants is the calm one of the built-in courses: a clear sky, one big landmark, one or two layers behind it, two or three things moving at most, plenty of empty space so Pickle stands out, and surprises that are small and rare. On 12 Dec 2026 every course was made twice as long and packed with crowds, pugs in every corner, striped skies and constant surprises. The user hated it ("far too many easter eggs and over the top") and it was all taken out on 13 Dec. Don't bring that style back. It can be looked up in git at `9b0cc59` (`packs/*.js`, and the USA, Rome and Thailand in `index.html`). New or longer courses: show the user one finished course first, then wait for a yes.
+
 ## Adding one
 
 1. Write `packs/<code>.js` (shape below). The code is 2 to 8 small letters or digits, never reused or renamed: postcards are saved by it.
-2. Add its name and day to `tools/calendar.json`.
+2. Add its name and day to `courses` in `tools/calendar.json` (`ideas` holds the ones we haven't agreed to make).
 3. `node tools/courses.mjs`. It must say `All good`.
 4. Look at every scene on a small and a tall phone, play it from Sneak preview, then push. Players get it the next time they open the game.
 

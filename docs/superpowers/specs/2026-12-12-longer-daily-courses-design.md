@@ -1,5 +1,7 @@
 # Longer Daily courses: eight scenes, one loop
 
+> **Dropped on 13 December 2026.** The longer, busier courses were built, the user disliked them, and the originals are back. See "Keep it calm" in docs/courses.md.
+
 **Status: draft, waiting for approval. Nothing is built.**
 
 ## What we want
