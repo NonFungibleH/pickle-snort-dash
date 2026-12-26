@@ -5480,8 +5480,10 @@ function loadDaily(){const T=dayKey();if(!daily)DAILY=dailyFor(T);let d=null;try
 function saveDaily(d){try{localStorage.setItem('pickleDaily',JSON.stringify(d))}catch(e){}}
 function goesLeft(d){return Math.max(0,Math.min(4,3+(d.extra?1:0)-d.used))}
 const canMore=d=>!!ads&&rewardReady&&!adBusy&&!d.extra;
-/* Sneak preview (the website only, never the apps): the Daily courses that haven't started yet, playable now as practice (no go, no board, no best, no postcard) */
-function peekCourses(){const T=dayKey();return allCourses().filter(k=>k.from>T&&!BAD.has(k.c))}
+/* Sneak preview (the website only, never the apps): the Daily courses that haven't had their first day yet, playable now as practice (no go, no board, no best, no postcard) */
+/* each course is listed on the day it will really first run (the calendar can move a built-in course's day), so there is one course a day */
+function peekCourses(){const T=dayKey(),first={};for(let i=1;i<=150;i++){const d=new Date(Date.parse(T)+i*864e5).toISOString().slice(0,10),c=codeFor(d);if(!(c in first))first[c]=d}
+ return allCourses().filter(k=>k.from>T&&!BAD.has(k.c)&&first[k.c]).map(k=>({c:k.c,from:first[k.c]})).sort((a,b)=>a.from<b.from?-1:a.from>b.from?1:0)}
 function updPeekBtn(){$('peekBtn').classList.toggle('hide',IS_NATIVE||!peekCourses().length)}
 function openPeek(){A();const L=$('peekList');L.textContent='';for(const k of peekCourses()){const b=document.createElement('button'),n=document.createElement('span'),s=document.createElement('small');b.className='go';b.dataset.c=k.c;n.textContent=courseName(k.c);s.textContent=dayLabel(k.from);b.append(n,s);b.addEventListener('click',async()=>{if(!hasPack(k.c)){if(b.disabled)return;b.disabled=true;s.textContent='Getting it...';await fetchPack(k.c,false);const ok=getCourse(k.c);b.disabled=false;s.textContent=ok?dayLabel(k.from):'No signal, try again';if(!ok||$('peek').classList.contains('hide'))return}$('peek').classList.add('hide');startPeek(k.c)});L.append(b)}L.classList.toggle('two',L.children.length>6);
  $('menu').classList.add('hide');$('peek').classList.remove('hide');syncBanner()}
