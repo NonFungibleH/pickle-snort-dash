@@ -3,7 +3,7 @@
 // and neighbours aren't alike. A day whose new course isn't written yet gets an older one until it is.
 import fs from 'node:fs';
 export function schedule({info,builtIn,rd,root}){
-const C=JSON.parse(rd('tools/calendar.json')),START='2026-12-30',GAP=14,html=rd('index.html');
+const C=JSON.parse(rd('tools/calendar.json')),START=[...Object.values(C.courses).map(k=>k.day),'2026-12-30'].sort()[0],GAP=14,html=rd('index.html');
 const add=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10),gap=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const oldName=Object.fromEntries([...html.matchAll(/\{c:'([a-z0-9]+)',n:(?:'([^']*)'|"([^"]*)")\}/g)].map(m=>[m[1],m[2]||m[3]])),oldFrom=Object.fromEntries([...html.matchAll(/\{c:'([a-z0-9]+)',from:'([\d-]+)'/g)].map(m=>[m[1],m[2]]));
 const name=c=>C.courses[c]?.n||oldName[c]||c,tag=c=>C.courses[c]?.tag||C.tags[c]||c,rnd=s=>{let h=2166136261;for(const x of s){h^=x.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)/4294967296};
@@ -24,7 +24,7 @@ if(err.length){console.log([...new Set(err)].join('\n'));process.exitCode=1}else
  const courses={};for(const c in info)courses[c]={n:name(c),v:info[c].v,kit:1,from:C.courses[c]?.day||oldFrom[c]};
  fs.writeFileSync(new URL('packs/schedule.json',root),JSON.stringify({v:1,days:live,courses})+'\n');
  const W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
- const N=Object.keys(C.courses).length,made=Object.keys(info).filter(c=>C.courses[c]).length;let o=`# The Daily calendar\n\nMade by \`node tools/courses.mjs\` from \`tools/calendar.json\`: change that file, not this one.\n\n- **${START} to ${C.until}:** ${Object.keys(ideal).length} days. The ${builtIn.length} built-in courses take turns${N?`, with ${N} new ones mixed in (${made} built so far)`:''}.\n- Each course has four scenes and goes round twice.\n- **New** is a first showing. **Back** is a course coming round again with a new layout of gaps.\n- Nothing comes back within two weeks, and similar places are kept apart where they can be.\n`,m='';
+ const N=Object.keys(C.courses).length,made=Object.keys(info).filter(c=>C.courses[c]).length;let o=`# The Daily calendar\n\nMade by \`node tools/courses.mjs\` from \`tools/calendar.json\`: change that file, not this one.\n\n- **${START} to ${C.until}:** ${Object.keys(ideal).length} days. The ${builtIn.length} built-in courses take turns${N?`, with ${N} new ${N===1?'one':'ones'} mixed in (${made} built so far)`:''}.\n- The built-in courses have four scenes each; a course goes round until 120 points.\n- **New** is a first showing. **Back** is a course coming round again with a new layout of gaps.\n- Nothing comes back within two weeks, and similar places are kept apart where they can be.\n`,m='';
  const seen=new Set();for(const d in ideal){const c=ideal[d],D=new Date(d),k=D.getUTCFullYear()+M[D.getUTCMonth()];if(k!==m){m=k;o+=`\n## ${M[D.getUTCMonth()]} ${D.getUTCFullYear()}\n\n| Day | Course | | Why that day |\n|---|---|---|---|\n`}
   const nw=C.courses[c]&&!seen.has(c);seen.add(c);o+=`| ${W[D.getUTCDay()]} ${D.getUTCDate()} | ${nw?`**${name(c)}**`:name(c)} | ${nw?'New'+(info[c]?', built':''):'Back'} | ${nw?C.courses[c].why||'':C.back[d]?.[1]||''} |\n`}
  fs.writeFileSync(new URL('docs/calendar.md',root),o);console.log(`Calendar: ${Object.keys(live).length} days to ${C.until}; ${made} of ${N} new courses built`)}

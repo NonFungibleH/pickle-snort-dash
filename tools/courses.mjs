@@ -21,7 +21,7 @@ for(const c of packs){if(only.length&&!only.includes(c))continue;const s=rd('pac
  const emo=s.replace(/flag:'[^']*'/,'').match(/\p{Extended_Pictographic}/u);if(emo)say(c,'emoji outside flag: '+emo[0]);
  let k=null;try{k=new Function('course','with0',`'use strict';let ctx,t=0,LW=400,TOP=0,scrollX=0;const GH=600,GROUND=540,hash=i=>{const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v)},mod=(a,n)=>((a%n)+n)%n,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const usSkin=['#5a3420','#8a5636','#c98a5a','#f1c9a0','#e0a878'];\n{${s}\n}`);let made;k(o=>made=o);k=made}catch(e){say(c,'does not load: '+e.message);continue}
  if(!k){say(c,'never calls course()');continue}
- if(k.c!==c)say(c,'c must be '+c);if(k.zones?.length!==8)say(c,'needs eight scenes, has '+k.zones?.length);
+ if(k.c!==c)say(c,'c must be '+c);if(!(k.zones?.length>=4&&k.zones.length<=8))say(c,'needs four to eight scenes, has '+k.zones?.length);
  for(const z of k.zones||[])if(typeof z!=='string'&&!(z.id||'').startsWith(c+'_'))say(c,'scene ids start with '+c+'_ : '+z.id);
  const old=html.match(new RegExp(`\\{c:'${c}',from:'[^']*',flag:'[^']*',zones:\\[([^\\]]*)`));if(old){for(const z of old[1].match(/\w+/g))if(!k.zones.some(q=>q===z||q.id===z+'2'))say(c,'left out its old scene '+z);for(const z of k.zones)if(typeof z==='string'&&!old[1].includes(z))say(c,'no such scene: '+z)}
  else if(!k.treat?.n||!k.treat.d||!k.bird?.d||!k.bird.say||!k.bird.tip||!k.flag)say(c,'treat, bird (d, say, tip) and flag are all needed');

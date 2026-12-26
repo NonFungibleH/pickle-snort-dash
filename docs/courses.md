@@ -4,7 +4,7 @@ A course is one file, `packs/<code>.js`. The game downloads it on the days befor
 
 ## Keep it calm
 
-The look the user wants is the calm one of the built-in courses: a clear sky, one big landmark, one or two layers behind it, two or three things moving at most, plenty of empty space so Pickle stands out, and surprises that are small and rare. On 12 Dec 2026 every course was made twice as long and packed with crowds, pugs in every corner, striped skies and constant surprises. The user hated it ("far too many easter eggs and over the top") and it was all taken out on 13 Dec. Don't bring that style back. It can be looked up in git at `9b0cc59` (`packs/*.js`, and the USA, Rome and Thailand in `index.html`). New or longer courses: show the user one finished course first, then wait for a yes.
+The look the user wants is the calm one of France (`fr`, the first course) and Hua Hin (`hh`): not Brazil, which the user found far too much on 26 Dec 2026, so several of the courses built on 11-12 Dec are busier than wanted too. That means a clear sky, one big landmark, one or two layers behind it, two or three things moving at most, plenty of empty space so Pickle stands out, and surprises that are small and rare. On 12 Dec 2026 every course was made twice as long and packed with crowds, pugs in every corner, striped skies and constant surprises. The user hated it ("far too many easter eggs and over the top") and it was all taken out on 13 Dec. Don't bring that style back. It can be looked up in git at `9b0cc59` (`packs/*.js`, and the USA, Rome and Thailand in `index.html`). New or longer courses: show the user one finished course first, then wait for a yes.
 
 ## Adding one
 
@@ -26,7 +26,7 @@ function bgSky(z){...}  function grSky(){...}   // a scene: what's behind, and t
 course({c:'code',flag:'🧊',                      // flag: one emoji, only used in share text
  treat:{n:'Cheese cube',d:drawTreat},           // n is in "Catch the cheese cube!"
  bird:{d:flyer,say:'Plop!',tip:'olives'},       // the creature to dodge. tip is in "Dodge the olives!"
- zones:[{id:'code_sky',bg:bgSky,gr:grSky,a:[1600,.22,0],br:4600}, ... eight of them, in flying order]});
+ zones:[{id:'code_sky',bg:bgSky,gr:grSky,a:[1600,.22,0],br:4600}, ... four to eight of them, in flying order]});
 /* the end */
 ```
 
