@@ -7,9 +7,10 @@ const B=(c,x,y,w,h)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
 const P=(c,...p)=>{ctx.fillStyle=c;ctx.beginPath();for(let i=0;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.closePath();ctx.fill()};
 const L=(c,w,...p)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();for(let i=0;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.stroke();ctx.lineCap='butt'};
 const sky2=(a,b)=>usSky([[0,a],[1,b]]);
-/* a landmark that starts in view when its scene begins, scrolls past at its own depth and comes round again, so it never sticks to the screen */
+/* buildings standing on the ground scroll with it (par 1), so they stay put in the town; far-off things scroll slower.
+   a landmark that starts in view when its scene begins, scrolls past at its own depth and comes round again, so it never sticks to the screen */
 const starts={};
-const pass=(z,par,fn)=>{const d=-lm(z,1,0);if(d<1080)starts[z]=scrollX-d;const st=z in starts?starts[z]:scrollX-d,sp=LW+320,x=LW*.75-mod((scrollX-st)*par,sp);fn(x);fn(x+sp)};
+const pass=(z,par,fn,gap)=>{const d=-lm(z,1,0);if(d<1080)starts[z]=scrollX-d;const st=z in starts?starts[z]:scrollX-d,sp=gap||LW+320,x=LW*.75-mod((scrollX-st)*par,sp);fn(x);fn(x+sp)};
 /* little triangle flags on a string, the kind strung up for every fair */
 const bunt=(y,par)=>{ctx.strokeStyle='rgba(80,60,60,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(LW,y);ctx.stroke();rep(par,22,(x,i)=>P(['#ff5a5a','#ffd23f','#3ab0ff','#4fd17a','#ff8ad0'][mod(i,5)],x,y,x+14,y,x+7,y+12))};
 /* a speech bubble */
@@ -23,16 +24,34 @@ const horn=(x,y,d)=>L('#f2c85a',3,x,y,x+d*4,y-8,x+d*9,y-11);
 /* a tiered roof: wide at the eaves, narrow at the ridge */
 const roof=(x,y,w,h,c,e)=>{P(c,x-w/2,y,x+w/2,y,x+w*.32,y-h*.55,x-w*.32,y-h*.55);P(hexMix(c,'#000',.12),x-w*.32,y-h*.55,x+w*.32,y-h*.55,x,y-h);L(e,2,x-w/2,y,x-w*.32,y-h*.55,x,y-h,x+w*.32,y-h*.55,x+w/2,y);horn(x,y-h,1);horn(x-w/2,y,-1);horn(x+w/2,y,1)};
 
-/* ---- 1: the old wooden railway station: a red and cream pavilion with a tiered roof on the platform, palms behind ---- */
+/* ---- 1: the old wooden railway station: the red and cream royal waiting room on the platform, the old steam engine on show, a pedal rickshaw, palms behind ---- */
 function bgStation(z){sky2('#4fb2f2','#fff0c8');sun(LW*.8,100,28,'#fff1b0','rgba(255,240,170,.4)');clouds('rgba(255,255,255,.9)',0);
  hills('#b7d2bf',.04,G-100,10,6);rep(.18,70,(x,i)=>{circ(x+20,G-86,18+hash(i)*8,'#8fbf8a')});rep(.3,150,(x,i)=>palm(x+40,G-50,90+hash(i)*30,i));
  /* the long station building behind the platform */
  rep(.42,96,(x,i)=>{B('#efe2c6',x,G-82,96,34);for(let k=0;k<4;k++)B('#b8473a',x+8+k*22,G-76,12,20);B('#b8473a',x,G-88,96,6)});
- bunt(G-104,.42);pass(z,.6,x=>{const g=G-44;B('#e3d6bd',x-78,g,156,8);
- for(let k=0;k<6;k++)B('#b83a2e',x-62+k*24,g-58,5,58);B('#f3e8d0',x-64,g-30,128,4);for(let k=0;k<12;k++)B('#f3e8d0',x-60+k*11,g-28,2,26);
- roof(x,g-58,168,40,'#c0412f','#f3e8d0');roof(x,g-90,104,44,'#b23a2b','#f3e8d0');
- L('#5a5a64',3,x+110,g+8,x+110,g-70);circ(x+110,g-74,6,'#fff6d0')});
- if(egg(1)){const tx=usCross(110),ty=G-24;B('#2f5d9a',tx-110,ty-30,70,30);B('#f3e8d0',tx-104,ty-24,58,10);B('#2f5d9a',tx-36,ty-26,70,26);B('#f3e8d0',tx-30,ty-20,58,8);B('#b83a2e',tx+38,ty-32,72,32);B('#f3e8d0',tx+44,ty-26,26,10);B('#3a3a44',tx+96,ty-44,8,14);for(const k of[-100,-60,-26,6,46,90])circ(tx+k,ty,5,'#33333b');circ(tx+100,ty-52,6+S(t*8)*1.5,'rgba(255,255,255,.8)')}
+ bunt(G-104,.42);
+ if(egg(1)){const tx=usCross(110),ty=G-44;B('#2f5d9a',tx-110,ty-30,70,30);B('#f3e8d0',tx-104,ty-24,58,10);B('#2f5d9a',tx-36,ty-26,70,26);B('#f3e8d0',tx-30,ty-20,58,8);B('#b83a2e',tx+38,ty-32,72,32);B('#f3e8d0',tx+44,ty-26,26,10);B('#3a3a44',tx+96,ty-44,8,14);circ(tx+100,ty-52,6+S(t*8)*1.5,'rgba(255,255,255,.8)')}
+ /* the platform: it scrolls with the ground, and everything on it stays where it stands */
+ B('#e6d9c0',0,G-44,LW,44);B('#cbbd9f',0,G-44,LW,4);rep(1,48,(x)=>B('rgba(90,70,50,.1)',x,G-40,2,40));
+ pass(z,1,x=>{const g=G-44;
+  /* the royal waiting room: a red and cream pavilion with a tiered roof */
+  for(let k=0;k<6;k++)B('#b83a2e',x-62+k*24,g-58,5,58);B('#f3e8d0',x-64,g-30,128,4);for(let k=0;k<12;k++)B('#f3e8d0',x-60+k*11,g-28,2,26);
+  roof(x,g-58,168,40,'#c0412f','#f3e8d0');roof(x,g-90,104,44,'#b23a2b','#f3e8d0');
+  /* an old lamp, a red and cream bench, pots of pink flowers */
+  L('#5a5a64',3,x+110,g+8,x+110,g-70);L('#5a5a64',3,x+110,g-66,x+120,g-70);circ(x+120,g-74,6,'#fff6d0');
+  B('#b83a2e',x-170,g-18,52,6);B('#f3e8d0',x-170,g-30,52,8);B('#5a4a3a',x-166,g-12,4,12);B('#5a4a3a',x-126,g-12,4,12);
+  for(const k of[-210,-100,96,150]){P('#c0603a',x+k-9,g-14,x+k+9,g-14,x+k+6,g,x+k-6,g);for(let q=0;q<5;q++)circ(x+k-8+q*4,g-18-(q%2)*5,4.5,q%2?'#ff4fa3':'#ff7fc0')}
+  /* the old black steam engine kept on show beside the platform, behind a little white fence */
+  const e=x+280;B('#6a5a48',e-80,g-4,170,4);B('#1e2228',e-64,g-46,100,26);B('#1e2228',e+30,g-62,46,42);B('#c0392b',e-64,g-24,140,4);B('#1e2228',e-58,g-66,12,20);B('#c9a040',e-60,g-68,16,4);ell(e-20,g-48,8,5,'#c9a040');
+  B('#f3e8d0',e+36,g-56,14,12);B('#f3e8d0',e+54,g-56,14,12);P('#1e2228',e-64,g-26,e-80,g-10,e-64,g-10);
+  for(const[k,rr2]of[[-46,9],[-20,9],[14,13],[48,13]]){circ(e+k,g-4-rr2,rr2,'#c0392b');circ(e+k,g-4-rr2,rr2*.45,'#1e2228')}L('#9a9aa4',3,e-46,g-13,e+48,g-17);
+  for(let k=0;k<12;k++)B('#fbf6ec',e-90+k*16,g-14,3,14);B('#fbf6ec',e-90,g-12,180,3)},LW*2+560);
+ /* a pedal rickshaw rides slowly along the platform road */
+ {const sx=mod(LW*.4-scrollX+t*34,LW*2+600)-300,g=G-6,pd=t*6;ctx.save();ctx.translate(sx,g);
+  circ(-30,-10,10,'#2a2a30');circ(-30,-10,5,'#cfcfd4');circ(22,-10,10,'#2a2a30');circ(22,-10,5,'#cfcfd4');
+  B('#c0392b',-42,-34,30,14);B('#ffd23f',-46,-50,38,4);L('#5a5a64',2,-44,-48,-44,-30);L('#5a5a64',2,-10,-48,-10,-30);P('#c0392b',-48,-52,-6,-52,-10,-60,-44,-60);
+  circ(-28,-42,6,usSkin[3]);B('#ff8ad0',-34,-36,12,8);L('#5a5a64',3,-12,-22,22,-10);L('#5a5a64',3,8,-24,16,-38);
+  circ(12,-50,6,usSkin[1]);L('#3ab0ff',8,12,-44,10,-30);L('#2a2a40',4,10,-28,6+S(pd)*5,-14+Math.cos(pd)*4);L('#2a2a40',4,10,-28,6-S(pd)*5,-14-Math.cos(pd)*4);ctx.restore()}
  thFlock('rgba(70,80,100,.55)',130,5)}
 function grStation(){B('#d9d0c0',0,G,LW,GH-G);B('#f2c94c',0,G+4,LW,4);B('#9a8f80',0,G+30,LW,30);rep(1,22,(x)=>B('#6a5a48',x,G+34,12,22));B('#5a5a64',0,G+38,LW,3);B('#5a5a64',0,G+50,LW,3)}
 
@@ -72,7 +91,7 @@ function grStreet(){B('#6a6a72',0,G,LW,GH-G);B('#d8d0c4',0,G,LW,10);rep(1,40,(x,
 
 /* ---- 3: the corner shop that never shuts: white front, three bright stripes, a sleepy dog on the step ---- */
 function bgShop(z){town();
- pass(z,.55,x=>{const g=G-8,w=200,h=104;B('#f7f7f2',x-w/2,g-h,w,h);B('#ff8a1e',x-w/2,g-h,w,9);B('#22a05a',x-w/2,g-h+9,w,9);B('#ee3030',x-w/2,g-h+18,w,9);
+ pass(z,1,x=>{const g=G-8,w=200,h=104;B('#f7f7f2',x-w/2,g-h,w,h);B('#ff8a1e',x-w/2,g-h,w,9);B('#22a05a',x-w/2,g-h+9,w,9);B('#ee3030',x-w/2,g-h+18,w,9);
   B('#bfe8f6',x-w/2+10,g-h+36,w-20,h-36);for(let r=0;r<3;r++)for(let k=0;k<9;k++)B(['#ffd23f','#ff5a5a','#3ab0ff','#4fd17a','#ff8ad0','#ffffff'][mod(k+r*2,6)],x-w/2+18+k*19,g-h+44+r*18,13,10);
   B('#f7f7f2',x-3,g-h+36,6,h-36);B('#f7f7f2',x-w/2+10,g-h+90,w-20,3);
   B('#a8a8a2',x+w/2+28,g-150,5,150);B('#f7f7f2',x+w/2+8,g-176,46,40);B('#ff8a1e',x+w/2+8,g-176,46,7);B('#22a05a',x+w/2+8,g-169,46,7);B('#ee3030',x+w/2+8,g-162,46,7);usWord('24',x+w/2+31,g-140,19,'#ee3030');
@@ -82,7 +101,7 @@ function bgShop(z){town();
 
 /* ---- 4: a street massage shop: reclining chairs out front, feet up, and the lady at the door who has a word for everyone ---- */
 function bgMassage(z){town();
- pass(z,.55,x=>{const g=G-8,w=230,h=96;B('#b06a3c',x-w/2,g-h,w,h);B('#f6dcb0',x-w/2+10,g-h+16,w-20,h-16);B('#8a4e2c',x-w/2,g-h,w,8);
+ pass(z,1,x=>{const g=G-8,w=230,h=96;B('#b06a3c',x-w/2,g-h,w,h);B('#f6dcb0',x-w/2+10,g-h+16,w-20,h-16);B('#8a4e2c',x-w/2,g-h,w,8);
   for(let k=0;k<4;k++){const cx=x-w/2+30+k*50;B('#d9473c',cx-14,g-h+16,28,40);B('#ffcf5a',cx-14,g-h+16,28,6)}
   B('#2e8a5a',x-w/2-8,g-h-32,w+16,30);B('#ffd23f',x-w/2-8,g-h-6,w+16,3);usWord('THAI MASSAGE',x,g-h-9,19,'#fff6dc');
   for(let k=0;k<3;k++){const cx=x-80+k*58;B('#4a6ad0',cx-24,g-16,48,8);P('#4a6ad0',cx+16,g-16,cx+26,g-16,cx+30,g-40,cx+22,g-40);L('#3a3a44',3,cx-20,g-8,cx-20,g);L('#3a3a44',3,cx+20,g-8,cx+20,g);
@@ -93,7 +112,7 @@ function bgMassage(z){town();
 
 /* ---- 6: a bright corner gym with big windows: someone on the chest press inside, a rack of dumbbells ---- */
 function bgGym(z){town();
- pass(z,.55,x=>{const g=G-8,w=250,h=118;B('#2c3240',x-w/2,g-h,w,h);B('#d4f4f2',x-w/2+10,g-h+32,w-20,h-32);B('#b8e6e2',x-w/2+10,g-30,w-20,30);
+ pass(z,1,x=>{const g=G-8,w=250,h=118;B('#2c3240',x-w/2,g-h,w,h);B('#d4f4f2',x-w/2+10,g-h+32,w-20,h-32);B('#b8e6e2',x-w/2+10,g-30,w-20,30);
   B('#2dd4bf',x-w/2,g-h,w,28);usWord('GYM',x,g-h+22,24,'#fff','#1a8a7c',4);
   const cx=x-40,p=(S(t*2.4)+1)/2;B('#3a3a44',cx+34,g-96,8,96);B('#3a3a44',cx+42,g-96,20,6);for(let k=0;k<7;k++)B(k%2?'#5a5a66':'#2a2a34',cx+44,g-86+k*8,16,7);L('#9a9aa4',2,cx+52,g-96,cx+52,g-86+(1-p)*6);
   B('#ff6b5e',cx-8,g-34,30,8);B('#3a3a44',cx+4,g-26,6,26);B('#ff6b5e',cx+22,g-78,9,44);
