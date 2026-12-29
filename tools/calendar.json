@@ -2,7 +2,8 @@
  "until": "2027-04-30",
  "courses": {
   "hh": {"n": "Hua Hin, Thailand", "kind": "real", "tag": "east", "day": "2026-12-27", "why": "Asked for: the royal seaside town"},
-  "bk": {"n": "Bangkok, Thailand", "kind": "real", "tag": "east", "day": "2026-12-28", "why": "Asked for: the big city, from the old-town lane to the rooftop bar"}
+  "bk": {"n": "Bangkok, Thailand", "kind": "real", "tag": "east", "day": "2026-12-28", "why": "Asked for: the big city, from the old-town lane to the rooftop bar"},
+  "lv": {"n": "Las Vegas, USA", "kind": "real", "tag": "us", "day": "2026-12-30", "why": "Asked for: the desert city, from the welcome sign to the tower at night"}
  },
  "ideas": {
   "fridge": {"n": "The Fridge After Midnight", "kind": "made-up", "day": "2026-12-30", "why": "Leftovers season"},
@@ -44,7 +45,7 @@
   "rabbit": {"n": "Down the Rabbit Hole", "kind": "made-up", "day": "2027-04-28"}
  },
  "back": {
-  "2026-12-29": ["ax"], "2026-12-30": ["bt", "Moved from the 28th for Bangkok"], "2027-02-06": ["cn", "Chinese New Year"], "2027-02-08": ["bz", "Carnival week"], "2027-04-13": ["th", "Thai New Year"]
+  "2026-12-29": ["ax"], "2027-01-02": ["bt", "Moved from the 30th for Las Vegas"], "2027-02-06": ["cn", "Chinese New Year"], "2027-02-08": ["bz", "Carnival week"], "2027-04-13": ["th", "Thai New Year"]
  },
  "tags": {"arc": "ice", "sea": "sea", "bt": "sea", "jp": "east", "cn": "east", "vn": "east", "th": "east", "az": "jungle", "ke": "africa", "sd": "desert", "eg": "desert", "namib": "africa", "mx": "latin", "bz": "latin", "andes": "latin", "galap": "sea", "sp": "space", "ax": "space", "fr": "europe", "de": "europe", "gr": "europe", "ro": "europe", "venice": "europe", "ireland": "europe", "nether": "europe", "jm": "sea"}
 }
