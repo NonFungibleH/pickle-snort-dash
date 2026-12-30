@@ -15,89 +15,89 @@ Made by `node tools/courses.mjs` from `tools/calendar.json`: change that file, n
 | Mon 28 | **Bangkok, Thailand** | New, built | Asked for: the big city, from the old-town lane to the rooftop bar |
 | Tue 29 | Area 51 | Back |  |
 | Wed 30 | **Las Vegas, USA** | New, built | Asked for: the desert city, from the welcome sign to the tower at night |
-| Thu 31 | France | Back |  |
+| Thu 31 | France | Back | Round two starts: every course again, in order |
 
 ## January 2027
 
 | Day | Course | | Why that day |
 |---|---|---|---|
-| Fri 1 | Egypt | Back |  |
-| Sat 2 | Bermuda Triangle | Back | Moved from the 30th for Las Vegas |
-| Sun 3 | Japan | Back |  |
-| Mon 4 | Greece | Back |  |
-| Tue 5 | Under the sea | Back |  |
-| Wed 6 | Mexico | Back |  |
-| Thu 7 | The Arctic | Back |  |
-| Fri 8 | The USA | Back |  |
-| Sat 9 | Ancient Rome | Back |  |
-| Sun 10 | Thailand | Back |  |
-| Mon 11 | Jamaica | Back |  |
-| Tue 12 | The Amazon | Back |  |
-| Wed 13 | China | Back |  |
-| Thu 14 | Germany | Back |  |
-| Fri 15 | Kenya | Back |  |
-| Sat 16 | Vietnam | Back |  |
-| Sun 17 | Outer space | Back |  |
-| Mon 18 | The Sahara | Back |  |
-| Tue 19 | Brazil | Back |  |
-| Wed 20 | Hua Hin, Thailand | Back |  |
-| Thu 21 | Las Vegas, USA | Back |  |
-| Fri 22 | Area 51 | Back |  |
-| Sat 23 | Bangkok, Thailand | Back |  |
-| Sun 24 | France | Back |  |
-| Mon 25 | Egypt | Back |  |
-| Tue 26 | Bermuda Triangle | Back |  |
+| Fri 1 | Egypt | Back | Round two |
+| Sat 2 | Japan | Back | Round two |
+| Sun 3 | Under the sea | Back | Round two |
+| Mon 4 | Mexico | Back | Round two |
+| Tue 5 | The Arctic | Back | Round two |
+| Wed 6 | Greece | Back | Round two |
+| Thu 7 | The USA | Back | Round two |
+| Fri 8 | Ancient Rome | Back | Round two |
+| Sat 9 | Thailand | Back | Round two |
+| Sun 10 | Jamaica | Back | Round two |
+| Mon 11 | China | Back | Round two |
+| Tue 12 | Vietnam | Back | Round two |
+| Wed 13 | The Amazon | Back | Round two |
+| Thu 14 | Kenya | Back | Round two |
+| Fri 15 | Germany | Back | Round two |
+| Sat 16 | Outer space | Back | Round two |
+| Sun 17 | Brazil | Back | Round two |
+| Mon 18 | The Sahara | Back | First showing, moved for Hua Hin |
+| Tue 19 | Bermuda Triangle | Back | First showing, moved for Bangkok and Las Vegas |
+| Wed 20 | Hua Hin, Thailand | Back | Round two |
+| Thu 21 | Bangkok, Thailand | Back | Round two |
+| Fri 22 | Area 51 | Back | Round two |
+| Sat 23 | Las Vegas, USA | Back | Round two |
+| Sun 24 | Under the sea | Back |  |
+| Mon 25 | France | Back |  |
+| Tue 26 | Egypt | Back |  |
 | Wed 27 | The Arctic | Back |  |
 | Thu 28 | Japan | Back |  |
-| Fri 29 | Greece | Back |  |
-| Sat 30 | Under the sea | Back |  |
-| Sun 31 | Mexico | Back |  |
+| Fri 29 | Mexico | Back |  |
+| Sat 30 | Greece | Back |  |
+| Sun 31 | The USA | Back |  |
 
 ## February 2027
 
 | Day | Course | | Why that day |
 |---|---|---|---|
-| Mon 1 | The USA | Back |  |
+| Mon 1 | Thailand | Back |  |
 | Tue 2 | Ancient Rome | Back |  |
-| Wed 3 | Thailand | Back |  |
-| Thu 4 | Jamaica | Back |  |
-| Fri 5 | The Amazon | Back |  |
+| Wed 3 | Jamaica | Back |  |
+| Thu 4 | The Amazon | Back |  |
+| Fri 5 | Germany | Back |  |
 | Sat 6 | China | Back | Chinese New Year |
-| Sun 7 | Germany | Back |  |
+| Sun 7 | Kenya | Back |  |
 | Mon 8 | Brazil | Back | Carnival week |
-| Tue 9 | Kenya | Back |  |
-| Wed 10 | Vietnam | Back |  |
-| Thu 11 | Outer space | Back |  |
-| Fri 12 | The Sahara | Back |  |
+| Tue 9 | Vietnam | Back |  |
+| Wed 10 | Outer space | Back |  |
+| Thu 11 | The Sahara | Back |  |
+| Fri 12 | Bermuda Triangle | Back |  |
 | Sat 13 | Hua Hin, Thailand | Back |  |
 | Sun 14 | Las Vegas, USA | Back |  |
 | Mon 15 | Area 51 | Back |  |
 | Tue 16 | Bangkok, Thailand | Back |  |
 | Wed 17 | France | Back |  |
-| Thu 18 | The Arctic | Back |  |
+| Thu 18 | Under the sea | Back |  |
 | Fri 19 | Egypt | Back |  |
-| Sat 20 | Bermuda Triangle | Back |  |
+| Sat 20 | The Arctic | Back |  |
 | Sun 21 | Japan | Back |  |
-| Mon 22 | Greece | Back |  |
-| Tue 23 | Under the sea | Back |  |
-| Wed 24 | Mexico | Back |  |
-| Thu 25 | The USA | Back |  |
-| Fri 26 | Thailand | Back |  |
-| Sat 27 | Ancient Rome | Back |  |
-| Sun 28 | Jamaica | Back |  |
+| Mon 22 | Mexico | Back |  |
+| Tue 23 | Greece | Back |  |
+| Wed 24 | The USA | Back |  |
+| Thu 25 | Thailand | Back |  |
+| Fri 26 | Ancient Rome | Back |  |
+| Sat 27 | Jamaica | Back |  |
+| Sun 28 | The Amazon | Back |  |
 
 ## March 2027
 
 | Day | Course | | Why that day |
 |---|---|---|---|
-| Mon 1 | The Amazon | Back |  |
+| Mon 1 | Germany | Back |  |
 | Tue 2 | China | Back |  |
-| Wed 3 | Germany | Back |  |
+| Wed 3 | Kenya | Back |  |
 | Thu 4 | Brazil | Back |  |
-| Fri 5 | Kenya | Back |  |
-| Sat 6 | Vietnam | Back |  |
-| Sun 7 | Outer space | Back |  |
-| Mon 8 | The Sahara | Back |  |
+| Fri 5 | Vietnam | Back |  |
+| Sat 6 | Outer space | Back |  |
+| Sun 7 | The Sahara | Back |  |
+| Mon 8 | Bermuda Triangle | Back |  |
 | Tue 9 | Hua Hin, Thailand | Back |  |
 | Wed 10 | Las Vegas, USA | Back |  |
 | Thu 11 | Area 51 | Back |  |
@@ -107,26 +107,26 @@ Made by `node tools/courses.mjs` from `tools/calendar.json`: change that file, n
 | Mon 15 | Under the sea | Back |  |
 | Tue 16 | Japan | Back |  |
 | Wed 17 | The Arctic | Back |  |
-| Thu 18 | Bermuda Triangle | Back |  |
+| Thu 18 | Mexico | Back |  |
 | Fri 19 | Greece | Back |  |
 | Sat 20 | The USA | Back |  |
-| Sun 21 | Mexico | Back |  |
+| Sun 21 | Thailand | Back |  |
 | Mon 22 | Ancient Rome | Back |  |
-| Tue 23 | Thailand | Back |  |
-| Wed 24 | Jamaica | Back |  |
-| Thu 25 | The Amazon | Back |  |
+| Tue 23 | Jamaica | Back |  |
+| Wed 24 | The Amazon | Back |  |
+| Thu 25 | Germany | Back |  |
 | Fri 26 | China | Back |  |
-| Sat 27 | Germany | Back |  |
+| Sat 27 | Kenya | Back |  |
 | Sun 28 | Brazil | Back |  |
-| Mon 29 | Kenya | Back |  |
+| Mon 29 | Outer space | Back |  |
 | Tue 30 | Vietnam | Back |  |
-| Wed 31 | Outer space | Back |  |
+| Wed 31 | The Sahara | Back |  |
 
 ## April 2027
 
 | Day | Course | | Why that day |
 |---|---|---|---|
-| Thu 1 | The Sahara | Back |  |
+| Thu 1 | Bermuda Triangle | Back |  |
 | Fri 2 | Hua Hin, Thailand | Back |  |
 | Sat 3 | Las Vegas, USA | Back |  |
 | Sun 4 | Area 51 | Back |  |
@@ -136,21 +136,21 @@ Made by `node tools/courses.mjs` from `tools/calendar.json`: change that file, n
 | Thu 8 | Egypt | Back |  |
 | Fri 9 | Japan | Back |  |
 | Sat 10 | The Arctic | Back |  |
-| Sun 11 | Bermuda Triangle | Back |  |
-| Mon 12 | Greece | Back |  |
+| Sun 11 | Greece | Back |  |
+| Mon 12 | Mexico | Back |  |
 | Tue 13 | Thailand | Back | Thai New Year |
 | Wed 14 | The USA | Back |  |
-| Thu 15 | Mexico | Back |  |
-| Fri 16 | Ancient Rome | Back |  |
-| Sat 17 | Jamaica | Back |  |
-| Sun 18 | The Amazon | Back |  |
+| Thu 15 | Ancient Rome | Back |  |
+| Fri 16 | Jamaica | Back |  |
+| Sat 17 | The Amazon | Back |  |
+| Sun 18 | Germany | Back |  |
 | Mon 19 | China | Back |  |
-| Tue 20 | Brazil | Back |  |
-| Wed 21 | Germany | Back |  |
-| Thu 22 | Kenya | Back |  |
+| Tue 20 | Kenya | Back |  |
+| Wed 21 | Brazil | Back |  |
+| Thu 22 | Outer space | Back |  |
 | Fri 23 | Vietnam | Back |  |
-| Sat 24 | Outer space | Back |  |
-| Sun 25 | The Sahara | Back |  |
+| Sat 24 | The Sahara | Back |  |
+| Sun 25 | Bermuda Triangle | Back |  |
 | Mon 26 | Hua Hin, Thailand | Back |  |
 | Tue 27 | Las Vegas, USA | Back |  |
 | Wed 28 | Area 51 | Back |  |

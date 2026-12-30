@@ -1,5 +1,6 @@
 {
  "until": "2027-04-30",
+ "peek": "2027-01-16",
  "courses": {
   "hh": {"n": "Hua Hin, Thailand", "kind": "real", "tag": "east", "day": "2026-12-27", "why": "Asked for: the royal seaside town"},
   "bk": {"n": "Bangkok, Thailand", "kind": "real", "tag": "east", "day": "2026-12-28", "why": "Asked for: the big city, from the old-town lane to the rooftop bar"},
@@ -45,7 +46,32 @@
   "rabbit": {"n": "Down the Rabbit Hole", "kind": "made-up", "day": "2027-04-28"}
  },
  "back": {
-  "2026-12-29": ["ax"], "2027-01-02": ["bt", "Moved from the 30th for Las Vegas"], "2027-02-06": ["cn", "Chinese New Year"], "2027-02-08": ["bz", "Carnival week"], "2027-04-13": ["th", "Thai New Year"]
+  "2026-12-29": ["ax"],
+  "2026-12-31": ["fr", "Round two starts: every course again, in order"],
+  "2027-01-01": ["eg", "Round two"],
+  "2027-01-02": ["jp", "Round two"],
+  "2027-01-03": ["sea", "Round two"],
+  "2027-01-04": ["mx", "Round two"],
+  "2027-01-05": ["arc", "Round two"],
+  "2027-01-06": ["gr", "Round two"],
+  "2027-01-07": ["us", "Round two"],
+  "2027-01-08": ["ro", "Round two"],
+  "2027-01-09": ["th", "Round two"],
+  "2027-01-10": ["jm", "Round two"],
+  "2027-01-11": ["cn", "Round two"],
+  "2027-01-12": ["vn", "Round two"],
+  "2027-01-13": ["az", "Round two"],
+  "2027-01-14": ["ke", "Round two"],
+  "2027-01-15": ["de", "Round two"],
+  "2027-01-16": ["sp", "Round two"],
+  "2027-01-17": ["bz", "Round two"],
+  "2027-01-18": ["sd", "First showing, moved for Hua Hin"],
+  "2027-01-19": ["bt", "First showing, moved for Bangkok and Las Vegas"],
+  "2027-01-20": ["hh", "Round two"],
+  "2027-01-21": ["bk", "Round two"],
+  "2027-01-22": ["ax", "Round two"],
+  "2027-01-23": ["lv", "Round two"],
+  "2027-02-06": ["cn", "Chinese New Year"], "2027-02-08": ["bz", "Carnival week"], "2027-04-13": ["th", "Thai New Year"]
  },
  "tags": {"arc": "ice", "sea": "sea", "bt": "sea", "jp": "east", "cn": "east", "vn": "east", "th": "east", "az": "jungle", "ke": "africa", "sd": "desert", "eg": "desert", "namib": "africa", "mx": "latin", "bz": "latin", "andes": "latin", "galap": "sea", "sp": "space", "ax": "space", "fr": "europe", "de": "europe", "gr": "europe", "ro": "europe", "venice": "europe", "ireland": "europe", "nether": "europe", "jm": "sea"}
 }

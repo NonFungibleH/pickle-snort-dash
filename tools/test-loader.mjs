@@ -22,7 +22,8 @@ const sched=(days,courses)=>({v:1,days,courses:Object.fromEntries(Object.entries
 try{
 S.sched=sched({[D]:'aaa','2026-12-31':'fr','2027-01-01':'bbb'},{aaa:{},bbb:{from:'2027-01-01'}});S.packs={aaa:pack('aaa'),bbb:pack('bbb')};
 await open('2026-12-12');ok('before the calendar starts, the built-in course runs',await ev('DAILY.c')==='sea',await ev('DAILY.c'));
-ok('sneak preview lists what is coming',JSON.stringify((await ev('peekCourses().map(k=>k.c)')).slice(-2))==='["aaa","bbb"]',await ev('peekCourses()'));
+ok('sneak preview lists what is coming',JSON.stringify((await ev('peekCourses().map(k=>k.c)')).filter(c=>c==='aaa'||c==='bbb'||c==='fr'))==='["aaa","bbb"]',await ev('peekCourses()'));
+ok('up to its peek day, it also lists courses coming round again',await ev("SCHED.peek='2026-12-31';const L=peekCourses();SCHED.peek='';L.some(k=>k.c==='fr'&&k.from==='2026-12-31')"),await ev('peekCourses()'));
 await ev("openPeek();[...document.querySelectorAll('#peekList .go')].find(b=>b.dataset.c==='bbb').click()");await sleep(400);ok('a coming course can be practised',await ev("state==='ready'&&peek&&DAILY.c==='bbb'"),await ev('[state,peek,DAILY.c]'));
 await open(D);ok("today's downloaded course is today's Daily",await ev("DAILY.c==='aaa'&&DAILY.zones.length===2&&DAILY.zones.every(z=>ZONES[z].id.startsWith('aaa_'))"),await ev('[DAILY.c,DAILY.zones]'));
 ok('the next days are kept on the phone',await ev("!!localStorage.getItem('picklePack:aaa')&&!!localStorage.getItem('picklePack:bbb')"));
